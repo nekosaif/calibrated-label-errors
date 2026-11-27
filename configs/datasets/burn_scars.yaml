@@ -1,4 +1,4 @@
-# GEO-Bench-2 HLS Burn Scars (geobench_v2.datasets.GeoBenchBurnScars). Read by src/geocv/config.py.
+# GEO-Bench-2 HLS Burn Scars (geobench_v2.datasets.GeoBenchBurnScars). Read by src/cle/config.py.
 name: burn_scars
 source: geobench_v2
 root: ${GEOCV_DATA}/burn_scars          # holds geobench_burn_scars.tortilla (read in place)
@@ -11,7 +11,7 @@ n_tiles_per_axis: 3                     # 3x3 tiled inference on 512 px tiles
 resolution_m: 30.0
 boundary_d_px: 3                        # C21: d_px = max(3, w_L2); w_L2 is filled in after calibration.
 eval_batch_size: 8
-num_workers: 4                          # overridden by GEOCV_NUM_WORKERS
+num_workers: 4                          # overridden by CLE_NUM_WORKERS
 
 # Dataset band names are the GB-2 canonical ids (DatasetBandRegistry.BURNSCARS.default_order).
 all_bands: [B02, B03, B04, B8A, B11, B12]

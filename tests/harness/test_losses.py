@@ -1,4 +1,4 @@
-"""N14 mitigation losses (geocv.losses) and the loss override's run_id rule."""
+"""N14 mitigation losses (cle.losses) and the loss override's run_id rule."""
 from __future__ import annotations
 
 import math
@@ -10,8 +10,8 @@ import pytest
 torch = pytest.importorskip("torch")
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from geocv import losses as L  # noqa: E402
-from geocv.config import ConfigError, Overrides  # noqa: E402
+from cle import losses as L  # noqa: E402
+from cle.config import ConfigError, Overrides  # noqa: E402
 
 
 def _batch(c=4, ign=255):

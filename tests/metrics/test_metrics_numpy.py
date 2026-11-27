@@ -1,10 +1,10 @@
-"""Hand-computed toy cases for geocv.metrics (numpy path)."""
+"""Hand-computed toy cases for cle.metrics (numpy path)."""
 import math
 
 import numpy as np
 import pytest
 
-from geocv import metrics as M
+from cle import metrics as M
 
 IGN = 255
 

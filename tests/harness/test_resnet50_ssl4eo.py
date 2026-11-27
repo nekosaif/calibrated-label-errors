@@ -10,7 +10,7 @@ import pytest
 
 from harness_helpers import ROOT, make_job, requires_torch
 
-from geocv.config import ConfigError, Job, config_hash, load_yaml, resolve
+from cle.config import ConfigError, Job, config_hash, load_yaml, resolve
 
 S2 = ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B9", "B10", "B11", "B12"]
 MAPS = {
@@ -118,7 +118,7 @@ def test_selected_conv_slices_equal_pretrained(dataset):
     import timm
     import torch
 
-    from geocv.models.encoders import load_selected_pretrained
+    from cle.models.encoders import load_selected_pretrained
 
     cfg = _resolve("resnet50_ssl4eo", dataset)
     sd = _fake_checkpoint()
@@ -147,7 +147,7 @@ def test_selected_conv_slices_equal_pretrained(dataset):
 def test_flair_mapping_is_rgbn_to_s2_b4_b3_b2_b8():
     import timm
 
-    from geocv.models.encoders import load_selected_pretrained
+    from cle.models.encoders import load_selected_pretrained
 
     cfg = _resolve("resnet50_ssl4eo", "flair2")
     sd = _fake_checkpoint(1)
@@ -163,7 +163,7 @@ def test_flair_mapping_is_rgbn_to_s2_b4_b3_b2_b8():
 def test_select_first_conv_shape_errors():
     import torch
 
-    from geocv.models.encoders import select_first_conv
+    from cle.models.encoders import select_first_conv
 
     with pytest.raises(ValueError):
         select_first_conv(torch.zeros(64, 12, 7, 7), torch.zeros(64, 6, 7, 7), S2, ["B2"] * 6)
@@ -180,7 +180,7 @@ WEIGHTS = Path(os.environ.get("TORCH_HOME", str(Path.home() / "hf" / "torch"))) 
 def test_real_checkpoint_builds_and_matches(monkeypatch):
     import torch
 
-    from geocv.models import build_model
+    from cle.models import build_model
 
     monkeypatch.setenv("TORCH_HOME", str(WEIGHTS.parents[2]))
     cfg = _resolve("resnet50_ssl4eo", "burn_scars")

@@ -1,4 +1,4 @@
-"""Extension-dataset build loaders (geocv.data.dfc2020 / enviroatlas / openearthmap) on tiny synthetic rasters."""
+"""Extension-dataset build loaders (cle.data.dfc2020 / enviroatlas / openearthmap) on tiny synthetic rasters."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from harness_helpers import ROOT, requires_torch  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "src"))
 
-from geocv.data import dfc2020 as D, enviroatlas as E, openearthmap as O  # noqa: E402
-from geocv.data.chips import band_stats  # noqa: E402
+from cle.data import dfc2020 as D, enviroatlas as E, openearthmap as O  # noqa: E402
+from cle.data.chips import band_stats  # noqa: E402
 
 
 def _tif(path: Path, arr: np.ndarray, dtype=None) -> None:

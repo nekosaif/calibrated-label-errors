@@ -13,8 +13,8 @@ pytestmark = requires_torch
 
 
 def _toy_pyramid():
-    from geocv.config import EncoderSpec
-    from geocv.models.encoders import EncoderPyramid, ToyConvEncoder
+    from cle.config import EncoderSpec
+    from cle.models.encoders import EncoderPyramid, ToyConvEncoder
 
     spec = EncoderSpec(registry="toy", id="toy_conv", kwargs={}, feature_format="nchw", embed_dims=[8, 16, 32, 64],
                        pyramid="none", band_kwarg={"style": "in_chans"})
@@ -22,8 +22,8 @@ def _toy_pyramid():
 
 
 def _model(num_classes: int = 3, num_queries: int = 8):
-    from geocv.models.decoder import build_decoder
-    from geocv.models.segmodel import SegModel
+    from cle.models.decoder import build_decoder
+    from cle.models.segmodel import SegModel
 
     enc = _toy_pyramid()
     dec = build_decoder("mask2former_full", enc.channels, [64], num_classes=num_classes, num_queries=num_queries,
@@ -82,7 +82,7 @@ def test_hungarian_matches_brute_force():
     """The assignment is the minimum-cost one; with the identity assignment deliberately bad it is not chosen."""
     import torch
 
-    from geocv.models.decoder_m2f_full import _hungarian
+    from cle.models.decoder_m2f_full import _hungarian
 
     torch.manual_seed(1)
     cost = torch.tensor([[5.0, 1.0, 9.0], [1.0, 5.0, 9.0]])   # 2 queries, 2 targets (3rd column padding)
@@ -126,8 +126,8 @@ def test_resolve_override_and_run_ids():
 
     import torch
 
-    from geocv.config import DECODER_OVERRIDES, Job, Overrides, compute_run_id, decoder_queries, resolve
-    from geocv.models import build_model
+    from cle.config import DECODER_OVERRIDES, Job, Overrides, compute_run_id, decoder_queries, resolve
+    from cle.models import build_model
 
     assert "mask2former_full" in DECODER_OVERRIDES
     job = Job.from_dict(make_job("toy", "toy"))
@@ -144,7 +144,7 @@ def test_resolve_override_and_run_ids():
 
 
 def test_smoke_run_with_matching_loss(job_file, tmp_path):
-    from geocv.run import RESULT_FILES, run_job
+    from cle.run import RESULT_FILES, run_job
 
     out = tmp_path / "run"
     job = make_job("toy", "toy", max_epochs=2, early_stopping=False)

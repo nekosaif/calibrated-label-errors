@@ -1,6 +1,6 @@
 # Calibrated Label Errors
 
-Code and result tables of a benchmark of geospatial foundation models trained with calibrated label errors.
+Code and result tables of the paper [Benchmarking Geospatial Foundation Models under Calibrated Label Errors](https://arxiv.org/abs/2611.30215).
 
 The study fine-tunes pretrained encoders for semantic segmentation of Earth-observation imagery with corrupted training labels. Four spatially structured error types are calibrated to the same label mIoU, so their effects can be compared at equal label quality. The types are shift, coarse, boundary and omission. Every model runs on the same corrupted masks and seeds, and every contrast is paired and read against an equivalence margin.
 
@@ -8,7 +8,7 @@ The study fine-tunes pretrained encoders for semantic segmentation of Earth-obse
 
 | Path | Contents |
 |---|---|
-| `src/geocv/` | Training harness, encoders and decoder heads, data loaders, label corruption and its calibration, noise-robust losses, metrics, run grid generator |
+| `src/cle/` | Training harness, encoders and decoder heads, data loaders, label corruption and its calibration, noise-robust losses, metrics, run grid generator |
 | `analysis/` | Aggregation of run results, paired statistics with Holm correction, equivalence tests, minimum detectable effects, mixed models and figures |
 | `configs/` | Experiment grid, model and dataset configs, fixed tile subsets, calibration records of every error type and level, data manifest |
 | `fleet/queues/` | Run lists with one JSON line per training run |
@@ -36,6 +36,25 @@ The two core datasets are HLS Burn Scars and FLAIR-2 from GEO-Bench-2. The exten
 ## Reproducing the Study
 
 [INSTRUCTIONS.md](INSTRUCTIONS.md) covers the setup, the data, the label corruption, single runs, the full grid, the statistics and the figures.
+
+## Citation
+
+Work that uses this code or the result tables should cite the paper.
+
+```bibtex
+@misc{saif2026calibrated,
+  title         = {Benchmarking Geospatial Foundation Models under Calibrated Label Errors},
+  author        = {Saif, Mollah Md and Rahman, Showrin and Majumder, Anindya and Rahman, Sowad and Alam, Md. Golam Rabiul},
+  year          = {2026},
+  eprint        = {2611.30215},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2611.30215},
+  url           = {https://arxiv.org/abs/2611.30215}
+}
+```
+
+GitHub also reads the same reference from [CITATION.cff](CITATION.cff).
 
 ## License
 

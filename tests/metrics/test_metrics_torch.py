@@ -1,9 +1,9 @@
-"""Torch path of geocv.metrics (skipped when torch is not importable)."""
+"""Torch path of cle.metrics (skipped when torch is not importable)."""
 import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
-from geocv import metrics as M  # noqa: E402
+from cle import metrics as M  # noqa: E402
 
 T3 = [[0, 0, 1], [0, 1, 1], [2, 2, 2]]
 P3 = [[0, 1, 1], [0, 1, 2], [2, 2, 2]]

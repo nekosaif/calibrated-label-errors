@@ -17,8 +17,8 @@ def test_harness_and_analysis_agree_on_the_new_names():
     from pathlib import Path
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-    from geocv import config as H
-    from geocv.noise.rng import VARIANT_OF
+    from cle import config as H
+    from cle.noise.rng import VARIANT_OF
 
     assert dict(C.VARIANT_TYPES) == VARIANT_OF and tuple(VARIANT_OF) == H.VARIANT_CONDITIONS
     assert C.MATCHED_LEVEL in H.LEVELS and set(VARIANT_OF) <= set(H.CONDITIONS)

@@ -19,10 +19,10 @@ python -m pytest -q tests
 
 ## 2. Data
 
-Set `GEOCV_DATA` to the directory that will hold the datasets. The download script fetches each dataset and verifies its checksums.
+Set `GEOCV_DATA` to the directory that will hold the datasets. The variable keeps its original name because the dataset configs record it, and the run ids depend on those configs. The download script fetches each dataset and verifies its checksums.
 
 ```
-export GEOCV_DATA=$HOME/data/geocv
+export GEOCV_DATA=$HOME/data/cle
 tools/download_data.sh                       # HLS Burn Scars and FLAIR-2, the core datasets
 tools/download_data.sh cloudsen12 spacenet2 kuro_siwo
 tools/download_data.sh chesapeake enviroatlas dfc2020 openearthmap cloudsen12_real kuro_siwo_real
@@ -39,14 +39,14 @@ Each error type is calibrated so that the corrupted training and validation labe
 The calibration records of every dataset, type and level are in `configs/noise/calibration_<dataset>.json`. The corrupted masks are not shipped because of their size. They are regenerated deterministically from the records.
 
 ```
-python -m geocv.noise.calibrate --help
-python -m geocv.noise.calibrate --dataset burn_scars --masks-dir <directory of clean .npy masks> \
+python -m cle.noise.calibrate --help
+python -m cle.noise.calibrate --dataset burn_scars --masks-dir <directory of clean .npy masks> \
     --types all --levels L1,L2 --realisations 1-8 --out $GEOCV_DATA/masks
 ```
 
 Each mask is written as `<sha256>.npz` with a link named `<dataset>_<type>_<level>_r<realization>.npz`. A run reads the masks from `$GEOCV_DATA/masks`, or from `$GEOCV_MASKS` when that is set. The file `configs/hashes.txt` lists their checksums, and a run refuses a mask whose checksum does not match.
 
-The real label pairs of the extension datasets are scored with `python -m geocv.noise.real_pairs --help`. Their measured label quality is in `configs/noise/real_<dataset>_<label>.json`.
+The real label pairs of the extension datasets are scored with `python -m cle.noise.real_pairs --help`. Their measured label quality is in `configs/noise/real_<dataset>_<label>.json`.
 
 ## 4. A Single Run
 
@@ -54,8 +54,8 @@ A run is one line of a run list, handed to the harness as a job file.
 
 ```
 head -1 fleet/queues/grid.jsonl > job.json
-python -m geocv.run --job job.json --out results/runs/demo --smoke    # two batches, to check the setup
-python -m geocv.run --job job.json --out results/runs/demo            # the full run
+python -m cle.run --job job.json --out results/runs/demo --smoke    # two batches, to check the setup
+python -m cle.run --job job.json --out results/runs/demo            # the full run
 ```
 
 The run directory receives `metrics.json`, `per_class.csv`, `curves.csv`, `config_resolved.yaml` and `manifest.json`. The run id is a hash of the job, the configs and the mask and subset checksums, so the same job always gets the same id.
@@ -65,7 +65,7 @@ The run directory receives `metrics.json`, `per_class.csv`, `curves.csv`, `confi
 `configs/grid.yaml` defines every block of runs. The run lists in `fleet/queues/` are the record of the study. They hold 10,067 distinct jobs. The run table lists 10,127 finished runs, which include 60 timing probes, and 10,017 of them enter the analysis. The runs left out are the 60 probes and the 50 hardware replicates.
 
 ```
-python src/geocv/grid.py generate --out jobs.jsonl
+python src/cle/grid.py generate --out jobs.jsonl
 ```
 
 The generator rebuilds the blocks up to N15 from `configs/grid.yaml` and checks their counts. The lists of blocks N16 to N20 are shipped as they ran. Any scheduler can work through the lists, because each line is an independent job.

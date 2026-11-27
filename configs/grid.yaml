@@ -1,12 +1,12 @@
-# GeoCV RUN-GRID parameters (plan sections §B4/§B7 and §7).
-# Consumed by src/geocv/grid.py. Block enumeration lives in grid.py; this file holds
+# CLE RUN-GRID parameters (plan sections §B4/§B7 and §7).
+# Consumed by src/cle/grid.py. Block enumeration lives in grid.py; this file holds
 # every parameter the enumeration needs plus the lane and timing tables.
 
 version: "2.1"
 
 # Placeholder config hash hashed into run_id until the harness config is frozen.
 # Replace with `grid.py bind-masks ... --config-hash auto` (one sha per model/dataset pair from
-# `python -m geocv.config --hash --model M --dataset D`, so a toy/stretch YAML edit never re-keys
+# `python -m cle.config --hash --model M --dataset D`, so a toy/stretch YAML edit never re-keys
 # core jobs) or a single `--config-hash <sha>` (recomputes every run_id).
 config_hash: cfg-v1
 
@@ -154,7 +154,7 @@ blocks:
   n13_models: [dofa_l, terramind_l, resnet50]
   n13_dataset: burn_scars
   n13_seeds: [6, 7, 8]
-  # N14: noisy-label mitigation baselines on the A1 setting (geocv.losses),
+  # N14: noisy-label mitigation baselines on the A1 setting (cle.losses),
   # 5 models x 2 datasets x (clean + 4 L2 types) x 5 seeds per loss = 250 each; loss -> job tag.
   n14_losses: {gce: gce, bootstrap: boot}
   n14_models: [dinov3_sat, dinov3_lvd, dofa_l, terramind_l, resnet50]
@@ -245,7 +245,7 @@ lanes:
   # the scheduler and by grid.py validate (a job on an excluded lane
   # is a schema error, so such a file is never enqueued).
   exclude_models:
-    rtx3080ti-bf16: [dinov3_sat, dinov3_lvd, terramind_l, vitl_random, dinov3_convnext_l, prithvi_300m_tl]   # dofa_l burn_scars: GPU fits with GEOCV_ACCUMULATE=2, but test-time tiled inference on the 6-band HLS tiles exceeds the
+    rtx3080ti-bf16: [dinov3_sat, dinov3_lvd, terramind_l, vitl_random, dinov3_convnext_l, prithvi_300m_tl]   # dofa_l burn_scars: GPU fits with CLE_ACCUMULATE=2, but test-time tiled inference on the 6-band HLS tiles exceeds the
     # 14 GB host RAM of the 12 GB-card hosts (kernel OOM-killer, 2026-11-08), so its HLS cells are pinned to pro6000 by job lane
     rtx3080-bf16: [dinov3_sat, dinov3_lvd, terramind_l, vitl_random, dinov3_convnext_l, prithvi_300m_tl]
   # Effective ViT-L full-fine-tune minutes per run, incl. startup.
@@ -383,7 +383,7 @@ queue:
 # Artefact naming used by `grid.py bind-masks configs/hashes.txt` (P6). hashes.txt is in
 # `sha256sum` format: "<sha256>  <path relative to configs/>". The paths are exactly the files the
 # harness hashes (configs/datasets/*.yaml `subsets.train_val` / `subsets.clean25`, config.py) and
-# that `python -m geocv.noise.calibrate` / `python -m geocv.data.subsets` append to hashes.txt.
+# that `python -m cle.noise.calibrate` / `python -m cle.data.subsets` append to hashes.txt.
 artefacts:
   mask_path: "masks/{dataset}_{type}_{level}_r{noise_seed}.npz"
   subset_paths:

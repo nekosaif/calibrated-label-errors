@@ -9,7 +9,7 @@ import pytest
 
 from harness_helpers import ROOT, make_job, requires_torch
 
-from geocv.data import subsets as S
+from cle.data import subsets as S
 
 
 def test_flair2_split_is_deterministic_and_disjoint():
@@ -45,7 +45,7 @@ def test_clean25_and_memcrops_generators(tmp_path):
 
 
 def test_shipped_toy_lists_match_generator():
-    from geocv.data.toy import ToyTiles
+    from cle.data.toy import ToyTiles
 
     ids = ToyTiles("train", ["c0"], {"n_train": 24}, tile_size=64, num_classes=3, ignore_index=255).tile_ids
     assert S.read_id_list(ROOT / "configs/datasets/subsets/toy_clean25.txt") == S.clean25("toy", ids)
@@ -55,7 +55,7 @@ def test_shipped_toy_lists_match_generator():
 
 @requires_torch
 def test_toy_tiles_deterministic():
-    from geocv.data.toy import ToyTiles
+    from cle.data.toy import ToyTiles
 
     t = ToyTiles("train", ["c0", "c1", "c2", "c3"], {"n_train": 5}, tile_size=64, num_classes=3, ignore_index=255)
     img, mask, src_noisy = t[3]
@@ -69,11 +69,11 @@ def test_toy_tiles_deterministic():
 def test_label_replacement_crops_and_targets(toy_masks):
     import torch
 
-    from geocv.config import Job, resolve
-    from geocv.data.datamodule import GeoCVDataModule, TileDataset
+    from cle.config import Job, resolve
+    from cle.data.datamodule import CLEDataModule, TileDataset
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy", condition="shift", level="L2")), ROOT)
-    dm = GeoCVDataModule(cfg)
+    dm = CLEDataModule(cfg)
     dm.setup("fit")
     assert dm.noisy is not None and len(dm.train_idx) == 24 and len(dm.val_idx) == 6 and len(dm.memcrops) == 64
     # train items: 32 px crops, noisy target, both labels carried
@@ -89,7 +89,7 @@ def test_label_replacement_crops_and_targets(toy_masks):
     batch = next(iter(v))
     assert batch["image"].shape[-2:] == (64, 64) and torch.equal(batch["mask"], batch["noisy"])
     cfg_c = resolve(Job.from_dict(make_job("toy", "toy", condition="shift", level="L2", val_labels="clean")), ROOT)
-    dm_c = GeoCVDataModule(cfg_c)
+    dm_c = CLEDataModule(cfg_c)
     dm_c.setup("fit")
     bc = next(iter(dm_c.val_dataloader()))
     assert torch.equal(bc["mask"], bc["clean"]) and not torch.equal(bc["mask"], bc["noisy"])
@@ -106,11 +106,11 @@ def test_label_replacement_crops_and_targets(toy_masks):
 def test_clean_condition_has_identical_labels_and_class_weights():
     import torch
 
-    from geocv.config import Job, resolve
-    from geocv.data.datamodule import GeoCVDataModule
+    from cle.config import Job, resolve
+    from cle.data.datamodule import CLEDataModule
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy", class_weighted=True, train_subset="clean25")), ROOT)
-    dm = GeoCVDataModule(cfg)
+    dm = CLEDataModule(cfg)
     dm.setup("fit")
     assert dm.noisy is None and len(dm.train_idx) == 6
     assert all(c.tile_id in set(dm.train_ids) for c in dm.memcrops) and dm.n_memcrops_dropped > 0
@@ -118,16 +118,16 @@ def test_clean_condition_has_identical_labels_and_class_weights():
     assert torch.equal(b["clean"], b["noisy"])
     w = dm.class_weights()
     assert w is not None and w.shape == (3,) and (w > 0).all()
-    plain = GeoCVDataModule(resolve(Job.from_dict(make_job("toy", "toy")), ROOT))
+    plain = CLEDataModule(resolve(Job.from_dict(make_job("toy", "toy")), ROOT))
     plain.setup("fit")
     assert plain.class_weights() is None and len(plain.train_idx) == 24
 
 
 @requires_torch
 def test_missing_tile_in_mask_file_is_an_error(toy_masks, tmp_path, monkeypatch):
-    from geocv.config import Job, resolve
-    from geocv.data.datamodule import GeoCVDataModule
-    from geocv.noise.pack import build_header, pack_masks, write_npz
+    from cle.config import Job, resolve
+    from cle.data.datamodule import CLEDataModule
+    from cle.noise.pack import build_header, pack_masks, write_npz
 
     partial = {k: v for k, v in list(toy_masks["noisy"].items())[:10]}
     hdr = build_header(partial, dataset="toy", noise_type="coarse", level="L1", knob=1.0, noise_seed=1,
@@ -136,15 +136,15 @@ def test_missing_tile_in_mask_file_is_an_error(toy_masks, tmp_path, monkeypatch)
     write_npz(toy_masks["data"] / "masks", hdr, packed)
     cfg = resolve(Job.from_dict(make_job("toy", "toy", condition="coarse", level="L1")), ROOT)
     with pytest.raises(KeyError, match="lacks"):
-        GeoCVDataModule(cfg).setup("fit")
+        CLEDataModule(cfg).setup("fit")
 
 
 @requires_torch
 def test_normaliser_and_tiled_offsets():
     import torch
 
-    from geocv.data.labels import Normaliser
-    from geocv.models.tiled import crop_offsets, tiled_logits
+    from cle.data.labels import Normaliser
+    from cle.models.tiled import crop_offsets, tiled_logits
 
     n = Normaliser([0.5, 0.5], [0.25, 0.5], [1.0, 2.0])
     x = torch.ones(2, 4, 4)
@@ -168,14 +168,14 @@ def test_normaliser_and_tiled_offsets():
 
 @requires_torch
 def test_subsets_cli_appends_grid_artefact_lines_to_hashes_txt(tmp_path):
-    """`python -m geocv.data.subsets` records `<sha256>  <path relative to configs/>` exactly under the
+    """`python -m cle.data.subsets` records `<sha256>  <path relative to configs/>` exactly under the
     names configs/grid.yaml `artefacts.subset_paths` expects, so bind-masks needs no hand-written lines."""
     import hashlib
     import shutil
 
     import yaml
 
-    from geocv import grid as G
+    from cle import grid as G
 
     root = tmp_path / "repo"
     shutil.copytree(ROOT / "configs", root / "configs")

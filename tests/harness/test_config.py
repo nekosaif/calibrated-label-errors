@@ -10,7 +10,7 @@ import pytest
 
 from harness_helpers import ROOT, make_job
 
-from geocv.config import (RUN_ID_OVERRIDE_KEYS, ConfigError, Job, compute_run_id, config_hash, file_sha256,
+from cle.config import (RUN_ID_OVERRIDE_KEYS, ConfigError, Job, compute_run_id, config_hash, file_sha256,
                           load_yaml, resolve)
 
 # Unrounded GB-2 values: (lr, batch) for full fine-tuning and the frozen-encoder arm (A3).
@@ -131,7 +131,7 @@ def test_early_stopping_and_max_epochs_overrides():
 
 
 def _grid_run_id(job: dict, cfg_hash: str, mask_sha, subset_sha) -> str:
-    """The formula of geocv.grid.Grid.run_id, re-implemented here as the contract."""
+    """The formula of cle.grid.Grid.run_id, re-implemented here as the contract."""
     canon = {"model": job["model"], "dataset": job["dataset"], "condition": job["condition"], "level": job["level"],
              "seed": job["seed"], "noise_seed": job["noise_seed"],
              "overrides": {k: job["overrides"][k] for k in sorted(RUN_ID_OVERRIDE_KEYS)},

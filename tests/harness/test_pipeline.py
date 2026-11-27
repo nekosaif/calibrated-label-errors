@@ -22,8 +22,8 @@ def _files_in_order(out_dir):
 
 
 def test_smoke_run_writes_results_in_protocol_order(job_file, tmp_path):
-    from geocv.run import MANIFEST_KEYS, METRICS_KEYS, RESULT_FILES, run_job
-    from geocv.train import CURVES_COLUMNS, parse_progress
+    from cle.run import MANIFEST_KEYS, METRICS_KEYS, RESULT_FILES, run_job
+    from cle.train import CURVES_COLUMNS, parse_progress
 
     out = tmp_path / "run"
     stream = io.StringIO()
@@ -72,7 +72,7 @@ def test_smoke_run_writes_results_in_protocol_order(job_file, tmp_path):
 
 
 def test_noisy_run_memorisation_and_no_checkpoint(toy_masks, job_file, tmp_path):
-    from geocv.run import run_job
+    from cle.run import run_job
 
     out = tmp_path / "noisy"
     stream = io.StringIO()
@@ -96,7 +96,7 @@ def test_noisy_run_memorisation_and_no_checkpoint(toy_masks, job_file, tmp_path)
 
 
 def test_failure_leaves_log_and_no_done(job_file, tmp_path):
-    from geocv.run import run_job
+    from cle.run import run_job
 
     bad = make_job("toy", "toy")
     bad["model"] = "no_such_model"
@@ -106,7 +106,7 @@ def test_failure_leaves_log_and_no_done(job_file, tmp_path):
 
 
 def test_cli_exit_codes(job_file, tmp_path, capsys):
-    from geocv.run import main
+    from cle.run import main
 
     code = main(["--job", str(job_file(make_job("toy", "toy"))), "--out", str(tmp_path / "cli"), "--smoke", "--accelerator", "cpu"])
     assert code == 0 and (tmp_path / "cli" / "DONE").exists()
@@ -119,8 +119,8 @@ def test_cli_exit_codes(job_file, tmp_path, capsys):
 def test_frozen_encoder_requires_grad_and_bn_eval():
     import torch
 
-    from geocv.config import Job, resolve
-    from geocv.models import build_model
+    from cle.config import Job, resolve
+    from cle.models import build_model
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy", frozen_encoder=True)), ROOT, require_artefacts=False)
     assert cfg.train.lr == pytest.approx(2e-3)  # frozen hparams row
@@ -140,9 +140,9 @@ def test_frozen_encoder_requires_grad_and_bn_eval():
 def test_unfrozen_model_trains_all_params_and_handles_odd_sizes():
     import torch
 
-    from geocv.config import Job, resolve
-    from geocv.models import build_model
-    from geocv.models.tiled import tiled_logits
+    from cle.config import Job, resolve
+    from cle.models import build_model
+    from cle.models.tiled import tiled_logits
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy")), ROOT, require_artefacts=False)
     model = build_model(cfg)
@@ -156,11 +156,11 @@ def test_terratorch_unet_decoder_with_toy_encoder():
     pytest.importorskip("terratorch")
     import torch
 
-    from geocv.models.decoder import build_decoder
-    from geocv.models.encoders import ToyConvEncoder
-    from geocv.models.segmodel import SegModel
-    from geocv.config import EncoderSpec
-    from geocv.models.encoders import EncoderPyramid
+    from cle.models.decoder import build_decoder
+    from cle.models.encoders import ToyConvEncoder
+    from cle.models.segmodel import SegModel
+    from cle.config import EncoderSpec
+    from cle.models.encoders import EncoderPyramid
 
     spec = EncoderSpec(registry="toy", id="toy_conv", kwargs={}, feature_format="nchw", embed_dims=[8, 16, 32, 64],
                        pyramid="none", band_kwarg={"style": "in_chans"})
@@ -174,8 +174,8 @@ def test_tokens_to_nchw_and_learned_pyramid():
     pytest.importorskip("terratorch")
     import torch
 
-    from geocv.config import EncoderSpec
-    from geocv.models.encoders import EncoderPyramid, tokens_to_nchw
+    from cle.config import EncoderSpec
+    from cle.models.encoders import EncoderPyramid, tokens_to_nchw
 
     x = torch.randn(2, 1 + 16, 6)
     assert tokens_to_nchw(x, drop_leading=1).shape == (2, 6, 4, 4)
@@ -199,10 +199,10 @@ def test_segformer_mlp_decoder_with_toy_encoder():
     """N7 second decoder: SegFormer all-MLP head over the 4-level toy pyramid, output at the input size."""
     import torch
 
-    from geocv.config import EncoderSpec
-    from geocv.models.decoder import build_decoder
-    from geocv.models.encoders import EncoderPyramid, ToyConvEncoder
-    from geocv.models.segmodel import SegModel
+    from cle.config import EncoderSpec
+    from cle.models.decoder import build_decoder
+    from cle.models.encoders import EncoderPyramid, ToyConvEncoder
+    from cle.models.segmodel import SegModel
 
     spec = EncoderSpec(registry="toy", id="toy_conv", kwargs={}, feature_format="nchw", embed_dims=[8, 16, 32, 64],
                        pyramid="none", band_kwarg={"style": "in_chans"})
@@ -218,7 +218,7 @@ def test_decoder_override_changes_run_id_only_when_set():
     """A null decoder override leaves every pre-N7 run_id unchanged; segformer_mlp gives a different id."""
     from dataclasses import replace
 
-    from geocv.config import Job, Overrides, compute_run_id
+    from cle.config import Job, Overrides, compute_run_id
 
     job = Job.from_dict({"job_id": "j", "run_id": None, "block": "A1", "model": "toy", "dataset": "toy",
                          "condition": "clean", "level": "clean", "seed": 1, "noise_seed": 1, "overrides": {}})
@@ -234,8 +234,8 @@ def test_decoder_override_changes_run_id_only_when_set():
 # ----------------------------------------------------------------------------- N9 / N10 query-based decoders
 
 def _toy_pyramid():
-    from geocv.config import EncoderSpec
-    from geocv.models.encoders import EncoderPyramid, ToyConvEncoder
+    from cle.config import EncoderSpec
+    from cle.models.encoders import EncoderPyramid, ToyConvEncoder
 
     spec = EncoderSpec(registry="toy", id="toy_conv", kwargs={}, feature_format="nchw", embed_dims=[8, 16, 32, 64],
                        pyramid="none", band_kwarg={"style": "in_chans"})
@@ -250,8 +250,8 @@ def test_query_decoders_shapes_and_backward(impl, kw):
     (identity head), with a gradient on every decoder parameter after one cross-entropy step."""
     import torch
 
-    from geocv.models.decoder import build_decoder
-    from geocv.models.segmodel import SegModel
+    from cle.models.decoder import build_decoder
+    from cle.models.segmodel import SegModel
 
     enc = _toy_pyramid()
     dec = build_decoder(impl, enc.channels, [64], num_classes=5, **kw)
@@ -277,8 +277,8 @@ def test_decoder_param_counts_printed():
     """Decoder parameter counts over the ViT-L (4 x 1024) and ResNet-50 pyramids at 2 and 13 classes, printed for the
     report (pytest -s); the query-based heads stay within an order of magnitude of the SegFormer head and far below the
     UNet decoder (about 15 M)."""
-    from geocv.models.decoder import build_decoder
-    from geocv.models.encoders import count_params
+    from cle.models.decoder import build_decoder
+    from cle.models.encoders import count_params
 
     for name, ch in (("ViT-L", [1024] * 4), ("ResNet-50", [256, 512, 1024, 2048])):
         segf = count_params(build_decoder("segformer_mlp", ch, [256]))
@@ -296,8 +296,8 @@ def test_resolve_query_decoders_and_run_id_distinct_across_decoders():
 
     import torch
 
-    from geocv.config import DECODER_OVERRIDES, Job, Overrides, compute_run_id, decoder_queries, resolve
-    from geocv.models import build_model
+    from cle.config import DECODER_OVERRIDES, Job, Overrides, compute_run_id, decoder_queries, resolve
+    from cle.models import build_model
 
     assert DECODER_OVERRIDES == ("segformer_mlp", "mask2former_lite", "sam_lite", "mask2former_full",
                                  "sam_pretrained")   # N11 added later, N15
@@ -312,7 +312,7 @@ def test_resolve_query_decoders_and_run_id_distinct_across_decoders():
         if dec in ("mask2former_lite", "mask2former_full"):
             assert cfg.model.decoder["num_queries"] == decoder_queries(cfg.data.num_classes)
         if dec == "sam_pretrained":   # N15: needs the pinned SAM ViT-B weights in the local HF cache
-            from geocv.models.sam_weights import SAMWeightsNotCachedError, sam_checkpoint_path
+            from cle.models.sam_weights import SAMWeightsNotCachedError, sam_checkpoint_path
             try:
                 sam_checkpoint_path(local_files_only=True)
             except SAMWeightsNotCachedError:

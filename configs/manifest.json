@@ -6015,7 +6015,7 @@
  },
  "generated": "2026-10-08T01:04:09+00:00",
  "roots": {
-  "data": "/home/user/data/geocv",
+  "data": "/home/user/data/cle",
   "home": "/home/user",
   "hub": "/home/user/hf/hub",
   "masks": "/home/user/repo/configs/masks"

@@ -1648,16 +1648,16 @@ def otsu_label_quality(data_root: Path | None = None, split_dir: str = "v1.1/spl
     """Label mIoU and flip rate of the Sen1Floods11 Otsu labels against the hand labels (existing masks only).
 
     Scores the S1OtsuLabelHand masks of the training and validation tiles (the labels the S1 Otsu arm trains and
-    validates on) against the LabelHand masks with the agreement metrics of the calibration (geocv.noise.metrics):
+    validates on) against the LabelHand masks with the agreement metrics of the calibration (cle.noise.metrics):
     class-averaged IoU over the two classes and the fraction of labeled pixels whose label changed. Pixels without a
     label in either product are excluded. Rows: train, valid and both; empty when the data or rasterio is absent.
     """
     import os
 
-    root = Path(data_root or os.environ.get("GEOCV_DATA", os.path.expanduser("~/data/geocv"))) / "sen1floods11"
+    root = Path(data_root or os.environ.get("GEOCV_DATA", os.path.expanduser("~/data/cle"))) / "sen1floods11"
     try:
         import rasterio
-        from geocv.noise.metrics import AgreementStats
+        from cle.noise.metrics import AgreementStats
     except Exception:  # noqa: BLE001 - optional dependency on the training environment
         return pd.DataFrame()
     if not (root / split_dir).is_dir():

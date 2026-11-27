@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "geocv"
+name = "calibrated-label-errors"
 version = "1.0.0"
 description = "Geospatial foundation models under calibrated label errors: training harness, label corruption, grid and statistics"
 license = "MIT"
@@ -32,11 +32,11 @@ analysis = [
 test = ["pytest>=8"]
 
 [project.scripts]
-cv-run = "geocv.run:main"
+cle-run = "cle.run:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["geocv*"]
+include = ["cle*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

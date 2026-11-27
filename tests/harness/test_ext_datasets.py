@@ -1,5 +1,5 @@
 """Extension datasets: chesapeake build + tiles on tiny rasters, GB-2 tile fitting / remap, config validation of
-the REAL / LR levels, dataset-YAML hparams and encoder band kwargs, the GEOCV_ACCUMULATE lane option."""
+the REAL / LR levels, dataset-YAML hparams and encoder band kwargs, the CLE_ACCUMULATE lane option."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from harness_helpers import ROOT, SRC, make_job, requires_torch  # noqa: E402
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from geocv.config import EXTENSION_DATASETS, REAL_LABELS, ConfigError, Job, load_yaml, resolve  # noqa: E402
+from cle.config import EXTENSION_DATASETS, REAL_LABELS, ConfigError, Job, load_yaml, resolve  # noqa: E402
 
 
 # ----------------------------------------------------------------------------- chesapeake build on synthetic rasters
@@ -54,7 +54,7 @@ def chesapeake_raw(tmp_path):
 
 def test_chesapeake_build_and_tiles(chesapeake_raw, tmp_path):
     pytest.importorskip("rasterio")
-    from geocv.data import chesapeake as C
+    from cle.data import chesapeake as C
 
     out = tmp_path / "chips"
     assert C.main(["build", "--raw", str(chesapeake_raw), "--out", str(out), "--chip", "8",
@@ -75,7 +75,7 @@ def test_chesapeake_build_and_tiles(chesapeake_raw, tmp_path):
 
 @requires_torch
 def test_chesapeake_tiles_serve_clean_and_real(chesapeake_raw, tmp_path):
-    from geocv.data import chesapeake as C
+    from cle.data import chesapeake as C
 
     out = tmp_path / "chips"
     C.main(["build", "--raw", str(chesapeake_raw), "--out", str(out), "--chip", "8", "--n-train", "4", "--n-val", "2", "--n-test", "3"])
@@ -91,7 +91,7 @@ def test_chesapeake_tiles_serve_clean_and_real(chesapeake_raw, tmp_path):
     with pytest.raises(ValueError):
         C.ChesapeakeTiles(out, "train", ["swir"], {}, 255)
     # the generic chips source through make_tiles / tiles_from_yaml (as the calibration and the datamodule read it)
-    from geocv.data.tiles import tiles_from_yaml
+    from cle.data.tiles import tiles_from_yaml
 
     ds_y = load_yaml(ROOT / "configs" / "datasets" / "chesapeake.yaml")
     ds_y["root"] = str(out)
@@ -100,7 +100,7 @@ def test_chesapeake_tiles_serve_clean_and_real(chesapeake_raw, tmp_path):
     src2 = tiles_from_yaml(ds_y, "validation", label_condition="nlcd")
     assert len(src2) == 2 and src2[0][2] is not None
     # real_pairs reads the same ids and writes a REAL mask file + report from the YAML
-    from geocv.noise import real_pairs as RP
+    from cle.noise import real_pairs as RP
 
     pairs = list(RP.iter_pairs_from_yaml(ds_y, "nlcd", ("train", "validation")))
     assert len(pairs) == 6 and all(w is not None for _, _, w in pairs)
@@ -113,7 +113,7 @@ def test_chesapeake_tiles_serve_clean_and_real(chesapeake_raw, tmp_path):
 def test_fit_tile_and_remap_labels():
     import torch
 
-    from geocv.data.tiles import GB2_LABEL_REMAP, fit_tile, remap_labels
+    from cle.data.tiles import GB2_LABEL_REMAP, fit_tile, remap_labels
 
     img = torch.arange(3 * 10 * 10, dtype=torch.float32).reshape(3, 10, 10)
     mask = torch.randint(0, 4, (10, 10))
@@ -166,14 +166,14 @@ def test_real_and_lr_levels_validate():
         Job.from_dict(make_job("toy", "sen1floods11", condition="otsu", level="REAL"))  # otsu stays at L2 (S1)
     assert Job.from_dict(make_job("toy", "sen1floods11", condition="otsu", level="L2")).condition == "otsu"
     # the REAL job's mask file name follows artefacts.mask_path with noise_seed 0
-    from geocv.config import mask_file_name
+    from cle.config import mask_file_name
 
     assert mask_file_name(ok, ROOT) == "masks/chesapeake_nlcd_REAL_r0.npz"
 
 
 def test_main_grid_config_hashes_unchanged_by_the_extension():
     """The extension touched no model YAML and no main-grid dataset YAML: the per-pair config hashes of the live grid hold."""
-    from geocv.config import config_hash
+    from cle.config import config_hash
 
     live = json.loads((ROOT / "fleet" / "queues" / "grid.jsonl.resolutions.json").read_text())["config_hash"]
     for key, sha in live.items():
@@ -183,20 +183,20 @@ def test_main_grid_config_hashes_unchanged_by_the_extension():
 
 @requires_torch
 def test_grad_accumulation_lane_option(monkeypatch, toy_masks):
-    from geocv.train import grad_accumulation, make_trainer
+    from cle.train import grad_accumulation, make_trainer
 
-    monkeypatch.delenv("GEOCV_ACCUMULATE", raising=False)
+    monkeypatch.delenv("CLE_ACCUMULATE", raising=False)
     assert grad_accumulation() == 1
-    monkeypatch.setenv("GEOCV_ACCUMULATE", "2")
+    monkeypatch.setenv("CLE_ACCUMULATE", "2")
     assert grad_accumulation() == 2
     cfg = resolve(Job.from_dict(make_job("toy", "toy")), ROOT, require_artefacts=False)
     tr = make_trainer(cfg, accelerator="cpu", smoke=True)
     assert tr.accumulate_grad_batches == 2
-    from geocv.data import build_datamodule
+    from cle.data import build_datamodule
 
     dm = build_datamodule(cfg, smoke=True)
     dm.setup("fit")
     assert dm.train_dataloader().batch_size == max(1, cfg.train.batch_size // 2)
-    monkeypatch.setenv("GEOCV_ACCUMULATE", "0")
+    monkeypatch.setenv("CLE_ACCUMULATE", "0")
     with pytest.raises(ValueError):
         grad_accumulation()

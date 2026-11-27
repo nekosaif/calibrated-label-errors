@@ -1,4 +1,4 @@
-# Model x dataset pairs that neither the model YAML nor the dataset YAML covers (block N19). Read by the harness (geocv.config.pair_entry / apply_pair_entry) as if the rows
+# Model x dataset pairs that neither the model YAML nor the dataset YAML covers (block N19). Read by the harness (cle.config.pair_entry / apply_pair_entry) as if the rows
 # were written into the two YAMLs, and hashed into config_hash for THAT pair only. Both YAMLs are config_hash inputs of
 # finished and queued runs (D1..D7 on the extension datasets, S3..S6 on burn_scars / flair2), so editing them would move
 # those run ids; this file moves none (tests/harness/test_pairs.py checks every existing pair's hash).

@@ -39,7 +39,7 @@ from .constants import (DATASETS, EXCLUDED_BLOCKS, GB2_BACKBONE, MATCHED_ARMS, M
                         LATER_BLOCKS)
 from .stats import t_ci
 
-# The run grid (src/geocv/grid.py reads the same file): the source of every fixed learning rate (main_lr_mults).
+# The run grid (src/cle/grid.py reads the same file): the source of every fixed learning rate (main_lr_mults).
 GRID_YAML = Path(__file__).resolve().parents[1] / "configs" / "grid.yaml"
 
 IDENTITY = ("model", "dataset", "condition", "level", "seed", "block", "overrides")

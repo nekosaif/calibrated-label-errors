@@ -43,7 +43,7 @@ band_divisor: {}                        # constant_scale 1e-4 already puts refle
 
 source_kwargs:
   split_dir: v1.1/splits/flood_handlabeled   # flood_{train,valid,test}_data.txt, one location id per line, written by
-                                             # geocv.data.sen1floods11.convert_gcs_splits from the GCS v1.1 .csv (C20): 252 / 89 / 90
+                                             # cle.data.sen1floods11.convert_gcs_splits from the GCS v1.1 .csv (C20): 252 / 89 / 90
   otsu_label_dir: v1.1/data/flood_events/HandLabeled/S1OtsuLabelHand
   otsu_label_suffix: _S1OtsuLabelHand.tif
   otsu_nodata_value: -1                 # C20 verified 2026-10-08 on all 446 GCS v1.1 tiles: S1OtsuLabelHand is int16 with

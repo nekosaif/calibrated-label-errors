@@ -18,7 +18,7 @@
 # Raw extension archives: each function prints the exact
 # commands, downloads what needs no registration, verifies the archive against the sha256 recorded in
 # configs/datasets/raw_sha256.txt (empty until the first download; a missing line is reported, never guessed),
-# and leaves the chip build (`python -I -m geocv.data.<name> build`) to the master. Archives that need a registration or a
+# and leaves the chip build (`python -I -m cle.data.<name> build`) to the master. Archives that need a registration or a
 # licence acceptance (OpenEarthMap xBD images: xview2.org; DFC2020: IEEE DataPort login; Chesapeake: LILA, no login but
 # 11 GB; EnviroAtlas: Zenodo, no login; Kuro Siwo annotations: GitHub) are listed as MANUAL STEP and the function exits 2.
 # The GB10 runs nothing above 5 GB: every extension archive is above it, so this script downloads on the
@@ -26,8 +26,8 @@
 set -uo pipefail
 export HF_HOME=${HF_HOME:-$HOME/hf}
 export HF_XET_CHUNK_CACHE_SIZE_BYTES=0
-ROOT=${GEOCV_DATA:-$HOME/data/geocv}
-RAW=${GEOCV_RAW:-$HOME/data/geocv_raw}
+ROOT=${GEOCV_DATA:-$HOME/data/cle}
+RAW=${CLE_RAW:-$HOME/data/cle_raw}
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 RAW_SHA_FILE=$REPO/configs/datasets/raw_sha256.txt
 declare -A FILE=( [burn_scars]=geobench_burn_scars.tortilla [flair2]=geobench_flair2.tortilla
@@ -85,7 +85,7 @@ need_space() {  # dataset dir -> warn when the free space is below the archive s
 }
 
 write_manifest() {  # configs/manifest.json after a download (sha256 of every dataset file the workers verify)
-  ( cd "$REPO" && python -I -m geocv.manifest --out configs/manifest.json --data "$ROOT" --no-weights ) \
+  ( cd "$REPO" && python -I -m cle.manifest --out configs/manifest.json --data "$ROOT" --no-weights ) \
     && echo "manifest: configs/manifest.json rewritten" || { echo "manifest: FAILED"; return 1; }
 }
 
@@ -129,8 +129,8 @@ chesapeake (D1): LILA BC 'Chesapeake Land Cover' CVPR 2019 release, Delaware sub
   source  https://lila.science/datasets/chesapeakelandcover
   cmd     azcopy copy "https://lilablobssc.blob.core.windows.net/lcmcvpr2019/cvpr_chesapeake_landcover/de_1m_2013_extended-debuffered-*_tiles" "$d" --recursive
           (or: python -I -c "from torchgeo.datasets import ChesapeakeCVPR; ChesapeakeCVPR('$d', splits=['de-train','de-val','de-test'], layers=['naip-new','lc','nlcd'], download=True)")
-  build   python -I -m geocv.data.chesapeake build --raw $d --out $ROOT/chesapeake --state de
-  pair    python -I -m geocv.noise.real_pairs build --dataset chesapeake --condition nlcd
+  build   python -I -m cle.data.chesapeake build --raw $d --out $ROOT/chesapeake --state de
+  pair    python -I -m cle.noise.real_pairs build --dataset chesapeake --condition nlcd
 EOF
   need_space chesapeake "$d" || return 1
   if ls "$d"/de_1m_*_extended-debuffered-train_tiles/*_lc.tif >/dev/null 2>&1; then
@@ -153,8 +153,8 @@ download_enviroatlas() {  # D4: Zenodo 10.5281/zenodo.5778193 (CC BY 4.0, no reg
   cat <<EOF
 enviroatlas (D4): Rolf et al. 2022, Zenodo record 5778193 (CC BY 4.0, ~11.8 GB), no registration.
   cmd     python -I -c "from torchgeo.datasets import EnviroAtlas; EnviroAtlas('$d', download=True, checksum=True)"
-  build   python -I -m geocv.data.enviroatlas build --raw $d --out $ROOT/enviroatlas
-  pair    python -I -m geocv.noise.real_pairs build --dataset enviroatlas --condition nlcd
+  build   python -I -m cle.data.enviroatlas build --raw $d --out $ROOT/enviroatlas
+  pair    python -I -m cle.noise.real_pairs build --dataset enviroatlas --condition nlcd
 EOF
   need_space enviroatlas "$d" || return 1
   if [ -d "$d/enviroatlas_lotp" ]; then echo "enviroatlas: raw tiles present under $d"; return 0; fi
@@ -180,8 +180,8 @@ dfc2020 (D3): IEEE GRSS DFC2020, CC BY 4.0. source https://ieee-dataport.org/ope
   unpack  cd $d && unzip -q DFC_Public_Dataset.zip && mkdir -p ROIs0000_validation/dfc_validation \
           && unzip -q dfc_validation.zip -d ROIs0000_validation/dfc_validation \
           && for k in s1 s2 lc; do unzip -q \${k}_validation.zip -x '__MACOSX/*' -d ROIs0000_validation; done
-  build   python -I -m geocv.data.dfc2020 build --raw $d --out $ROOT/dfc2020 --n-test 2000
-  pair    python -I -m geocv.noise.real_pairs build --dataset dfc2020 --condition modis
+  build   python -I -m cle.data.dfc2020 build --raw $d --out $ROOT/dfc2020 --n-test 2000
+  pair    python -I -m cle.noise.real_pairs build --dataset dfc2020 --condition modis
 EOF
   local ok=1 z
   for z in "${zips[@]}"; do [ -f "$d/$z" ] || ok=0; done
@@ -201,7 +201,7 @@ openearthmap (D7): Zenodo record 7223446, OpenEarthMap.zip (~9.1 GB; labels CC B
   unpack  unzip -q $d/OpenEarthMap.zip -d $d        (gives OpenEarthMap_wo_xBD/<region>/{images,labels} + train/val/test.txt)
   xBD     the xBD-sourced images are NOT in the zip: register at https://xview2.org, download the xBD tier-1 imagery and run
           the release's xbd_image_copy script; the build reads the zip without them and skips the listed xBD tiles.
-  build   python -I -m geocv.data.openearthmap build --raw $d --out $ROOT/openearthmap
+  build   python -I -m cle.data.openearthmap build --raw $d --out $ROOT/openearthmap
 EOF
   need_space openearthmap "$d" || return 1
   if [ -d "$d/OpenEarthMap_wo_xBD" ]; then echo "openearthmap: raw folder present under $d"; return 0; fi
@@ -221,8 +221,8 @@ cloudsen12_real (D2 pair): the algorithmic masks of the CloudSEN12 release (CC0)
   high-quality L1C subset (10,000 ROIs x 509 px). The GB-2 tortilla keeps the ROI id in its sample id, so the s2cloudless
   layer of each GB-2 train / validation patch is read by ROI id and written to $d/<tile_id>.npy.
   cmd     hf download tacofoundation/cloudsen12 --repo-type dataset --include "cloudsen12-l1c/*" --local-dir $d/taco
-  align   python -I -m geocv.data.cloudsen12_real --src-dir $d/taco --out $d/s2cloudless
-  pair    python -I -m geocv.noise.real_pairs build --dataset cloudsen12 --condition s2cloudless --weak-dir $d/s2cloudless
+  align   python -I -m cle.data.cloudsen12_real --src-dir $d/taco --out $d/s2cloudless
+  pair    python -I -m cle.noise.real_pairs build --dataset cloudsen12 --condition s2cloudless --weak-dir $d/s2cloudless
 EOF
   echo "cloudsen12_real: the release is 248 GB (L1C parts 95 GB): do NOT download it; the alignment script streams the mask columns of the 1,250 GB-2 ROIs with tacoreader"
 }
@@ -234,8 +234,8 @@ kuro_siwo_real (D6 pair): the CEMS activation polygons the Kuro Siwo experts sta
   source  https://github.com/Orion-AI-Lab/KuroSiwo (annotations folder) and the CEMS activation vectors (EMSR ids per event,
           https://emergency.copernicus.eu/mapping/list-of-activations-rapid, public, no login)
   cmd     git clone --depth 1 https://github.com/Orion-AI-Lab/KuroSiwo $d/KuroSiwo
-  align   python -I -m geocv.data.kuro_siwo_real --kurosiwo $d/KuroSiwo --out $d/cems
-  pair    python -I -m geocv.noise.real_pairs build --dataset kuro_siwo --condition cems --weak-dir $d/cems
+  align   python -I -m cle.data.kuro_siwo_real --kurosiwo $d/KuroSiwo --out $d/cems
+  pair    python -I -m cle.noise.real_pairs build --dataset kuro_siwo --condition cems --weak-dir $d/cems
 EOF
   manual_step kuro_siwo_real "confirm the Kuro Siwo licence (MIT in the repo, CC BY in the README, CC BY 4.0 on HF)"
 }

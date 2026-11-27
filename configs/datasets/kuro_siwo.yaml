@@ -4,7 +4,7 @@
 # study. Train on the fixed seed-0 subset of 1,000 train / 250 validation ids (configs/datasets/kuro_siwo_subset_1000_250.json),
 # test on the 2,000 GB-2 test patches. Real pair: the expert re-annotation (clean) against the Copernicus EMS activation
 # polygons the experts started from (condition 'cems', level REAL, masks/kuro_siwo_cems_REAL_r0.npz, rasterised onto the
-# patch grid by geocv.noise.real_pairs from Orion-AI-Lab/KuroSiwo-annotations). GB-2 mask: 0 no-data -> ignore 255,
+# patch grid by cle.noise.real_pairs from Orion-AI-Lab/KuroSiwo-annotations). GB-2 mask: 0 no-data -> ignore 255,
 # 1 no-water -> 0, 2 permanent water -> 1, 3 flood -> 2. The DINOv3 pair reads the SAR false-colour composite
 # [VV, VH, VV] (three channels, no optical RGB exists).
 name: kuro_siwo
@@ -54,6 +54,6 @@ subsets:
   clean25: configs/datasets/subsets/kuro_siwo_clean25.txt
   memcrops: configs/datasets/subsets/kuro_siwo_memcrops64.json
   realcov: configs/datasets/subsets/kuro_siwo_realcov.json      # the CEMS-covered train/val tiles (REAL arm)
-# Per-dataset encoder band kwargs (geocv.config._encoder_spec): TerraMind reads its S1GRD modality here.
+# Per-dataset encoder band kwargs (cle.config._encoder_spec): TerraMind reads its S1GRD modality here.
 encoder_band_kwarg:
   terramind_l: {modality: S1GRD}

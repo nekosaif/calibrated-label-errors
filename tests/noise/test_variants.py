@@ -8,11 +8,11 @@ import hashlib
 import numpy as np
 import pytest
 
-from geocv.noise import GENERATORS, KNOB_BOUNDS, NOISE_TYPES, VARIANT_GENERATORS, VARIANT_TYPES, corrupt
-from geocv.noise.calibrate import TileSet, calibrate
-from geocv.noise.generators import _translate, boundary, shift
-from geocv.noise.pack import build_header, pack_masks
-from geocv.noise.rng import ALL_TYPES, VARIANT_OF, fixed_direction, realise_knob, tile_rng
+from cle.noise import GENERATORS, KNOB_BOUNDS, NOISE_TYPES, VARIANT_GENERATORS, VARIANT_TYPES, corrupt
+from cle.noise.calibrate import TileSet, calibrate
+from cle.noise.generators import _translate, boundary, shift
+from cle.noise.pack import build_header, pack_masks
+from cle.noise.rng import ALL_TYPES, VARIANT_OF, fixed_direction, realise_knob, tile_rng
 from noise_testlib import BURN_IGNORE, FLAIR_CLASSES, FLAIR_IGNORE
 
 # sha256 over the four original types' outputs on the synthetic fixtures, recorded (before the
@@ -169,8 +169,8 @@ def test_run_with_a_tile_list_a_custom_level_and_a_raised_bound(binary_tiles, tm
     list only (--tiles-from), with a raised knob bound (--knob-max); the mask files cover exactly those tiles."""
     import json
 
-    from geocv.noise.calibrate import DatasetSpec, run
-    from geocv.noise.pack import PackedMasks
+    from cle.noise.calibrate import DatasetSpec, run
+    from cle.noise.pack import PackedMasks
 
     src = tmp_path / "masks"
     src.mkdir()

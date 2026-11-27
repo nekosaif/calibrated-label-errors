@@ -11,7 +11,7 @@ import yaml
 
 from harness_helpers import ROOT, make_job
 
-from geocv.config import PAIRS_FILE, ConfigError, Job, apply_pair_entry, config_hash, load_yaml, pair_entry, resolve
+from cle.config import PAIRS_FILE, ConfigError, Job, apply_pair_entry, config_hash, load_yaml, pair_entry, resolve
 
 N19_MODELS = ("prithvi_300m_tl", "resnet50_ssl4eo", "vitl_random", "dinov3_convnext_l")
 EXT = ("chesapeake", "cloudsen12", "dfc2020", "enviroatlas", "spacenet2", "kuro_siwo", "openearthmap")

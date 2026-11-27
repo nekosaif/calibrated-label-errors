@@ -5,9 +5,9 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from geocv.noise import NOISE_TYPES, corrupt, realise_knob, tile_rng
-from geocv.noise.generators import boundary, coarse, omission, shift
-from geocv.noise.metrics import AgreementStats
+from cle.noise import NOISE_TYPES, corrupt, realise_knob, tile_rng
+from cle.noise.generators import boundary, coarse, omission, shift
+from cle.noise.metrics import AgreementStats
 
 from noise_testlib import BURN_IGNORE, FLAIR_CLASSES, FLAIR_IGNORE
 

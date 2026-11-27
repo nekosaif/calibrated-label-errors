@@ -11,7 +11,7 @@ import pytest
 
 from harness_helpers import ROOT, make_job, requires_torch
 
-from geocv.config import ConfigError, Job, resolve
+from cle.config import ConfigError, Job, resolve
 
 RGB = {"burn_scars": ["B04", "B03", "B02"], "flair2": ["red", "green", "blue"]}
 
@@ -82,7 +82,7 @@ def test_dwconv_hook_gives_contiguous_input_and_same_output():
     import torch
     from torch import nn
 
-    from geocv.models.encoders import make_dwconv_inputs_contiguous
+    from cle.models.encoders import make_dwconv_inputs_contiguous
 
     torch.manual_seed(0)
     net = nn.Sequential(nn.Conv2d(8, 8, 3, padding=1), nn.Conv2d(8, 8, 7, padding=3, groups=8))
@@ -100,7 +100,7 @@ def test_vitl_random_builds_without_download():
     import timm
     import torch
 
-    from geocv.models import build_model
+    from cle.models import build_model
 
     cfg = _resolve("vitl_random", "burn_scars", init="random")
     model = build_model(cfg)
@@ -121,7 +121,7 @@ CNX = HF_HOME / "hub" / "models--timm--convnext_large.dinov3_lvd1689m"
 def test_real_convnext_checkpoint_builds(monkeypatch):
     import torch
 
-    from geocv.models import build_model
+    from cle.models import build_model
 
     monkeypatch.setenv("HF_HOME", str(HF_HOME))
     monkeypatch.setenv("HF_HUB_OFFLINE", "1")

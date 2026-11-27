@@ -33,9 +33,9 @@ def toy_masks(tmp_path, monkeypatch):
     pytest.importorskip("torch")
     import numpy as np
 
-    from geocv.config import REPO_ROOT, load_yaml
-    from geocv.data.tiles import iter_clean_masks
-    from geocv.noise.pack import build_header, clean_mask_sha, pack_masks, write_npz
+    from cle.config import REPO_ROOT, load_yaml
+    from cle.data.tiles import iter_clean_masks
+    from cle.noise.pack import build_header, clean_mask_sha, pack_masks, write_npz
 
     data = tmp_path / "data"
     (data / "masks").mkdir(parents=True)

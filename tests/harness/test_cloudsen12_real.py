@@ -1,4 +1,4 @@
-"""CloudSEN12 s2cloudless weak layer (geocv.data.cloudsen12_real): threshold rule, class mapping, pad handling,
+"""CloudSEN12 s2cloudless weak layer (cle.data.cloudsen12_real): threshold rule, class mapping, pad handling,
 grid alignment and the tortilla range-read path, on synthetic arrays and an in-memory fake tortilla (no network)."""
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from rasterio.transform import Affine  # noqa: E402
 
-from geocv.data import cloudsen12_real as C  # noqa: E402
+from cle.data import cloudsen12_real as C  # noqa: E402
 
 GT = (790000.0, 10.0, 0.0, 3116900.0, 0.0, -10.0)   # GDAL geotransform of a GB-2 tile (STAC order)
 CRS = "EPSG:32645"
@@ -123,7 +123,7 @@ def test_matches_reference_scipy_skimage_pipeline():
 
 
 def test_weak_label_classes_pad_and_invalid():
-    from geocv.config import load_yaml
+    from cle.config import load_yaml
 
     names = load_yaml(ROOT / "configs" / "datasets" / "cloudsen12.yaml")["class_names"]
     assert names[C.CLEAR] == "clear" and names[C.THICK_CLOUD] == "thick_cloud" and C.IGNORE == 255
@@ -232,7 +232,7 @@ def test_process_tile_writes_checks_and_resumes(tmp_path):
 
 
 def test_real_pairs_reads_the_npy_and_scores_pad_as_agreement(tmp_path):
-    from geocv.noise.real_pairs import _read_weak, measure_pair
+    from cle.noise.real_pairs import _read_weak, measure_pair
 
     clean = np.zeros((512, 512), np.int64)
     clean[100:200, 100:200] = 1                             # thick cloud

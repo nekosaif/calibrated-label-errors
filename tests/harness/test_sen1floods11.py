@@ -46,7 +46,7 @@ def s1f_root(tmp_path):
     (gcs / "flood_train_data.csv").write_text("".join(f"{l}_S1Hand.tif,{l}_LabelHand.tif\n" for l in LOCS[:2]))
     (gcs / "flood_valid_data.csv").write_text(f"{LOCS[2]}_S1Hand.tif,{LOCS[2]}_LabelHand.tif\n")
     (gcs / "flood_test_data.csv").write_text(f"{LOCS[2]}_S1Hand.tif,{LOCS[2]}_LabelHand.tif\n")
-    from geocv.data.sen1floods11 import convert_gcs_splits
+    from cle.data.sen1floods11 import convert_gcs_splits
 
     written = convert_gcs_splits(gcs, splits)
     assert sorted(p.name for p in written) == ["flood_test_data.txt", "flood_train_data.txt", "flood_valid_data.txt"]
@@ -63,7 +63,7 @@ def s1f_root(tmp_path):
 def test_otsu_tiles_swap_labels_and_keep_hand_labels(s1f_root):
     import torch
 
-    from geocv.data.sen1floods11 import Sen1Floods11Tiles
+    from cle.data.sen1floods11 import Sen1Floods11Tiles
 
     kw = {"split_dir": "v1.1/splits/flood_handlabeled", "otsu_nodata_value": 255, "label_condition": "otsu"}
     bands = ["BLUE", "GREEN", "RED", "NIR_NARROW", "SWIR_1", "SWIR_2"]
@@ -82,7 +82,7 @@ def test_otsu_tiles_swap_labels_and_keep_hand_labels(s1f_root):
 
 
 def test_split_dir_is_configurable_and_datamodule_subclass(s1f_root):
-    from geocv.data.sen1floods11 import Sen1Floods11OtsuDataModule, Sen1Floods11Tiles
+    from cle.data.sen1floods11 import Sen1Floods11OtsuDataModule, Sen1Floods11Tiles
 
     kw = {"split_dir": "my_splits", "label_condition": "otsu", "otsu_nodata_value": 255}
     assert Sen1Floods11Tiles(s1f_root, "train", ["RED"], kw, -1).tile_ids == [LOCS[0]]
@@ -100,7 +100,7 @@ def test_split_dir_is_configurable_and_datamodule_subclass(s1f_root):
 def test_missing_otsu_folder_is_a_clear_error(s1f_root):
     import shutil
 
-    from geocv.data.sen1floods11 import Sen1Floods11Tiles
+    from cle.data.sen1floods11 import Sen1Floods11Tiles
 
     shutil.rmtree(s1f_root / "v1.1" / "data" / "flood_events" / "HandLabeled" / "S1OtsuLabelHand")
     with pytest.raises(FileNotFoundError, match="Otsu"):

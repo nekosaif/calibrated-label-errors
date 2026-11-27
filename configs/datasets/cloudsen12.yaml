@@ -67,7 +67,7 @@ hparams:                                    # GB-2 publishes CloudSEN12 rates pe
     dofa_l: {lr: 3.63e-5, batch: 16}
     terramind_l: {lr: 1.07e-4, batch: 16}
 subsets:
-  train_val: configs/datasets/cloudsen12_subset_1000_250.json   # python -I -m geocv.data.subsets trainval --dataset cloudsen12
+  train_val: configs/datasets/cloudsen12_subset_1000_250.json   # python -I -m cle.data.subsets trainval --dataset cloudsen12
   clean25: configs/datasets/subsets/cloudsen12_clean25.txt
   memcrops: configs/datasets/subsets/cloudsen12_memcrops64.json
 encoder_band_kwarg:                         # TerraMind: S2 L2A modality (the data is L2A; changed from S2L1C,

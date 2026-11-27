@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Work that uses this code or the result tables should cite the paper."
+title: "Calibrated Label Errors"
+type: software
+license: MIT
+authors:
+  - family-names: Saif
+    given-names: Mollah Md
+  - family-names: Rahman
+    given-names: Showrin
+  - family-names: Majumder
+    given-names: Anindya
+  - family-names: Rahman
+    given-names: Sowad
+  - family-names: Alam
+    given-names: Md. Golam Rabiul
+preferred-citation:
+  type: article
+  title: "Benchmarking Geospatial Foundation Models under Calibrated Label Errors"
+  authors:
+    - family-names: Saif
+      given-names: Mollah Md
+    - family-names: Rahman
+      given-names: Showrin
+    - family-names: Majumder
+      given-names: Anindya
+    - family-names: Rahman
+      given-names: Sowad
+    - family-names: Alam
+      given-names: Md. Golam Rabiul
+  year: 2026
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.30215"
+  doi: 10.48550/arXiv.2611.30215
+  url: "https://arxiv.org/abs/2611.30215"

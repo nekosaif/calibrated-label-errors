@@ -19,7 +19,7 @@ NECK = {"neck.0.weight", "neck.1.weight", "neck.1.bias"}
 
 @pytest.fixture(scope="module")
 def sam():
-    from geocv.models.sam_weights import SAMWeightsNotCachedError, read_sam_tensors
+    from cle.models.sam_weights import SAMWeightsNotCachedError, read_sam_tensors
 
     try:
         return read_sam_tensors()
@@ -30,7 +30,7 @@ def sam():
 def _decoder(nc: int, seed: int = 0, channels=VIT_L, **kw):
     import torch
 
-    from geocv.models.decoder import build_decoder
+    from cle.models.decoder import build_decoder
 
     torch.manual_seed(seed)
     return build_decoder("sam_lite", channels, [256], num_classes=nc, **(kw or SAM_EXACT))
@@ -60,7 +60,7 @@ def test_sam_init_tensors_equal_checkpoint(sam, nc):
     encoder-specific neck stays as initialised; every SAM mask-decoder tensor with a sam_lite role is used."""
     import torch
 
-    from geocv.models.sam_weights import load_sam_decoder_weights
+    from cle.models.sam_weights import load_sam_decoder_weights
 
     dec = _decoder(nc)
     before = _state(dec)
@@ -108,10 +108,10 @@ def test_sam_init_forward_logits(sam, nc):
     with a gradient on every decoder parameter (the loaded tensors stay trainable)."""
     import torch
 
-    from geocv.models.encoders import EncoderPyramid, ToyConvEncoder
-    from geocv.config import EncoderSpec
-    from geocv.models.sam_weights import load_sam_decoder_weights
-    from geocv.models.segmodel import SegModel
+    from cle.models.encoders import EncoderPyramid, ToyConvEncoder
+    from cle.config import EncoderSpec
+    from cle.models.sam_weights import load_sam_decoder_weights
+    from cle.models.segmodel import SegModel
 
     dec = _decoder(nc)
     load_sam_decoder_weights(dec)
@@ -138,7 +138,7 @@ def test_sam_init_deterministic(sam):
     the global RNG is untouched, and two same-seed builds give bit-identical states and logits."""
     import torch
 
-    from geocv.models.sam_weights import load_sam_decoder_weights
+    from cle.models.sam_weights import load_sam_decoder_weights
 
     a, b = _decoder(13, seed=0), _decoder(13, seed=123)
     rng = torch.random.get_rng_state()
@@ -166,7 +166,7 @@ def test_sam_init_n10_mlp_mismatch_reported(sam):
     ``strict`` before anything is copied; everything else still loads."""
     import torch
 
-    from geocv.models.sam_weights import load_sam_decoder_weights
+    from cle.models.sam_weights import load_sam_decoder_weights
 
     dec = _decoder(13, **N10)
     before = _state(dec)
@@ -195,7 +195,7 @@ def test_sam_init_deviations_and_optional_tensors(sam):
     and no deviation left. ``neck_norm`` sets the neck LayerNorm2d to SAM's image-embedding norm + no-mask prompt."""
     import torch
 
-    from geocv.models.sam_weights import load_sam_decoder_weights
+    from cle.models.sam_weights import load_sam_decoder_weights
 
     rep = load_sam_decoder_weights(_decoder(2))
     assert [d["what"] for d in rep["deviations"]] == ["first-block self-attention residual", "image positional encoding",
@@ -233,8 +233,8 @@ def test_sam_init_deviations_and_optional_tensors(sam):
 def test_sam_init_missing_cache_and_wrong_decoder(tmp_path):
     """No checkpoint in the cache -> a clear SAMWeightsNotCachedError naming the pinned revision and the fetch command
     (offline, no network); a non-sam_lite decoder -> TypeError. Runs without the SAM cache."""
-    from geocv.models.decoder import build_decoder
-    from geocv.models.sam_weights import SAM_REVISION, SAMWeightsNotCachedError, load_sam_decoder_weights
+    from cle.models.decoder import build_decoder
+    from cle.models.sam_weights import SAM_REVISION, SAMWeightsNotCachedError, load_sam_decoder_weights
 
     with pytest.raises(SAMWeightsNotCachedError, match=SAM_REVISION) as ei:
         load_sam_decoder_weights(_decoder(2), cache_dir=tmp_path / "empty_hub")
@@ -248,9 +248,9 @@ def test_sam_pretrained_builder_config_n15():
     """N15's decoder config: SAM transformer and upscaling loaded, neck norm from SAM, class heads fresh and distinct."""
     import torch
 
-    from geocv.config import DECODER_CFG
-    from geocv.models.decoder import build_decoder
-    from geocv.models.sam_weights import read_sam_tensors
+    from cle.config import DECODER_CFG
+    from cle.models.decoder import build_decoder
+    from cle.models.sam_weights import read_sam_tensors
 
     try:
         sam = read_sam_tensors(local_files_only=True)

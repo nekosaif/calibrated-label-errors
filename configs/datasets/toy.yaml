@@ -1,4 +1,4 @@
-# Synthetic dataset for the CPU smoke / unit tests (geocv.data.toy). No files, no weights.
+# Synthetic dataset for the CPU smoke / unit tests (cle.data.toy). No files, no weights.
 # Tiles are deterministic functions of (split, index); masks are 3-class blobs with an ignore border.
 name: toy
 source: toy

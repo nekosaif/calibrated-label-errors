@@ -1,1 +1,1 @@
-"""Analysis code for GeoCV. Run modules from the repo root: ``python -m analysis.aggregate``."""
+"""Analysis code for CLE. Run modules from the repo root: ``python -m analysis.aggregate``."""

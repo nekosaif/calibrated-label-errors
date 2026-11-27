@@ -1,4 +1,4 @@
-"""geocv.noise.real_pairs on tiny synthetic rasters: pair metrics, packing as a REAL mask file, alignment helpers, LR level."""
+"""cle.noise.real_pairs on tiny synthetic rasters: pair metrics, packing as a REAL mask file, alignment helpers, LR level."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ if str(SRC) not in sys.path:
 
 pytest.importorskip("scipy")
 
-from geocv.noise import real_pairs as RP  # noqa: E402
-from geocv.noise.pack import PackedMasks  # noqa: E402
+from cle.noise import real_pairs as RP  # noqa: E402
+from cle.noise.pack import PackedMasks  # noqa: E402
 
 
 def _pairs(n: int = 4, h: int = 32, ignore: int = 255):
@@ -70,7 +70,7 @@ def test_write_real_pair_packs_a_real_level_mask_file(tmp_path):
     link = tmp_path / "masks" / "toy_nlcd_REAL_r0.npz"
     assert link.is_symlink() and link.resolve() == path.resolve()
     # served and fetched by file sha (the server's masks/<sha>.npz route), like every calibrated mask
-    from geocv.noise.pack import file_sha256
+    from cle.noise.pack import file_sha256
     assert path.name == f"{sha}.npz" and file_sha256(path) == sha
     assert sorted(p.name for p in (tmp_path / "masks").iterdir()) == sorted([path.name, link.name])
     line = hashes.read_text().strip().split("\n")[-1]
@@ -79,7 +79,7 @@ def test_write_real_pair_packs_a_real_level_mask_file(tmp_path):
     assert doc["level"] == "REAL" and doc["mask_sha"] == h["mask_sha"] and doc["file_sha256"] == sha
     assert doc["label_miou"] == rep.label_miou and doc["grid_name"] == "masks/toy_nlcd_REAL_r0.npz"
     # the harness resolves this file by its header: dataset / type / level / noise_seed of a REAL job
-    from geocv.config import ConfigError, Job, check_mask_header
+    from cle.config import ConfigError, Job, check_mask_header
 
     job = Job.from_dict({"job_id": "d1-x", "model": "toy", "dataset": "chesapeake", "condition": "nlcd", "level": "REAL",
                          "seed": 3, "noise_seed": 0, "overrides": {}})
@@ -117,7 +117,7 @@ def test_lr_level_median_rule(tmp_path):
     assert doc2["target_miou"] == pytest.approx(0.46) and doc2["n_pairs"] == 2
     with pytest.raises(ValueError):
         RP.lr_level([], otsu_miou=None)
-    from geocv.noise.calibrate import lr_target
+    from cle.noise.calibrate import lr_target
 
     assert lr_target(tmp_path / "missing.json") == 0.55
     (tmp_path / "lr.json").write_text(json.dumps(doc))

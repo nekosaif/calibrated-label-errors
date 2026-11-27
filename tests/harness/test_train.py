@@ -15,21 +15,21 @@ pytestmark = requires_torch
 
 
 def _task(cfg, tmp_path, dm):
-    from geocv.models import build_model
-    from geocv.train import CurvesWriter, GeoCVTask
+    from cle.models import build_model
+    from cle.train import CurvesWriter, CLETask
 
     model = build_model(cfg)
     curves = CurvesWriter(tmp_path / "curves.csv")
-    return GeoCVTask(model, cfg, curves=curves, memcrops_loader=dm.memcrops_dataloader, progress_stream=io.StringIO()), curves
+    return CLETask(model, cfg, curves=curves, memcrops_loader=dm.memcrops_dataloader, progress_stream=io.StringIO()), curves
 
 
 def test_early_stopping_patience_is_five_checks(tmp_path):
-    from geocv.config import Job, resolve
-    from geocv.data.datamodule import GeoCVDataModule
-    from geocv.train import make_trainer
+    from cle.config import Job, resolve
+    from cle.data.datamodule import CLEDataModule
+    from cle.train import make_trainer
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy", max_epochs=40)), ROOT)
-    dm = GeoCVDataModule(cfg)
+    dm = CLEDataModule(cfg)
     dm.setup("fit")
     task, _ = _task(cfg, tmp_path, dm)
     trainer = make_trainer(cfg, accelerator="cpu")
@@ -52,12 +52,12 @@ def test_early_stopping_patience_is_five_checks(tmp_path):
 
 
 def test_no_early_stopping_runs_to_max_epochs(tmp_path):
-    from geocv.config import Job, resolve
-    from geocv.data.datamodule import GeoCVDataModule
-    from geocv.train import make_trainer
+    from cle.config import Job, resolve
+    from cle.data.datamodule import CLEDataModule
+    from cle.train import make_trainer
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy", max_epochs=6, early_stopping=False)), ROOT)
-    dm = GeoCVDataModule(cfg)
+    dm = CLEDataModule(cfg)
     dm.setup("fit")
     task, _ = _task(cfg, tmp_path, dm)
     trainer = make_trainer(cfg, accelerator="cpu")
@@ -69,13 +69,13 @@ def test_no_early_stopping_runs_to_max_epochs(tmp_path):
 @pytest.mark.parametrize("sched", [{"type": "cosine", "warmup_epochs": 1, "min_lr_ratio": 0.0},
                                    {"type": "plateau", "factor": 0.5, "patience_checks": 1}])
 def test_lr_schedules_run(tmp_path, sched):
-    from geocv.config import Job, resolve
-    from geocv.data.datamodule import GeoCVDataModule
-    from geocv.train import make_trainer
+    from cle.config import Job, resolve
+    from cle.data.datamodule import CLEDataModule
+    from cle.train import make_trainer
 
     base = resolve(Job.from_dict(make_job("toy", "toy", max_epochs=4, early_stopping=False)), ROOT)
     cfg = dataclasses.replace(base, train=dataclasses.replace(base.train, lr_schedule=sched))
-    dm = GeoCVDataModule(cfg)
+    dm = CLEDataModule(cfg)
     dm.setup("fit")
     task, _ = _task(cfg, tmp_path, dm)
     trainer = make_trainer(cfg, accelerator="cpu")
@@ -89,11 +89,11 @@ def test_lr_schedules_run(tmp_path, sched):
 def test_adamw_only_over_trainable_params(tmp_path):
     import torch
 
-    from geocv.config import Job, resolve
-    from geocv.data.datamodule import GeoCVDataModule
+    from cle.config import Job, resolve
+    from cle.data.datamodule import CLEDataModule
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy", frozen_encoder=True)), ROOT)
-    dm = GeoCVDataModule(cfg)
+    dm = CLEDataModule(cfg)
     dm.setup("fit")
     task, _ = _task(cfg, tmp_path, dm)
     opt = task.configure_optimizers()
@@ -103,7 +103,7 @@ def test_adamw_only_over_trainable_params(tmp_path):
 
 
 def test_progress_line_roundtrip():
-    from geocv.train import emit_progress, parse_progress
+    from cle.train import emit_progress, parse_progress
 
     buf = io.StringIO()
     line = emit_progress({"epoch": 2, "step": 10, "val_miou_noisy": 0.5, "val_miou_clean": float("nan"),
@@ -115,7 +115,7 @@ def test_progress_line_roundtrip():
 
 def test_geobench_tiles_need_the_tortilla(tmp_path):
     pytest.importorskip("geobench_v2")
-    from geocv.data.tiles import GeoBenchTiles
+    from cle.data.tiles import GeoBenchTiles
 
     with pytest.raises(FileNotFoundError, match="from the machine that built it"):
         GeoBenchTiles("burn_scars", tmp_path, "train", ["B04", "B03", "B02"])

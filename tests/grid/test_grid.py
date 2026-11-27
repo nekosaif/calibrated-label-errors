@@ -1,4 +1,4 @@
-"""Tests for the RUN-GRID generator (src/geocv/grid.py). Pure Python + pyyaml; no torch needed."""
+"""Tests for the RUN-GRID generator (src/cle/grid.py). Pure Python + pyyaml; no torch needed."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from geocv import grid as G  # noqa: E402
+from cle import grid as G  # noqa: E402
 
 CFG = G.load_config(REPO / "configs" / "grid.yaml")
 PLACEHOLDERS = set(CFG["placeholders"].values())
@@ -638,7 +638,7 @@ def test_config_hash_auto_is_per_model_dataset_pair(tmp_path):
     depends only on its own two YAMLs (an edit to toy/sen1floods11/prithvi leaves core run_ids alone)."""
     import shutil
 
-    from geocv.config import config_hash as harness_hash
+    from cle.config import config_hash as harness_hash
 
     out = _generate(tmp_path)
     g = G.Grid(CFG, G.Resolutions.load(G.resolutions_path(out)))
@@ -734,7 +734,7 @@ def test_unknown_block_filter_is_rejected(tmp_path):
 def test_new_model_pairs_fill_config_hash_without_moving_existing(tmp_path):
     """A per-pair config_hash table bound before S4 existed lacks resnet50_ssl4eo/*: regeneration adds
     those entries and leaves every existing entry (hence every existing run_id) unchanged."""
-    from geocv.config import config_hash as harness_hash
+    from cle.config import config_hash as harness_hash
 
     res = G.Resolutions(config_hash={"resnet50/burn_scars": "x" * 40})
     added = G.fill_missing_config_hashes(res, CFG, REPO)

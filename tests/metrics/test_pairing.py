@@ -8,7 +8,7 @@ training. Every cell (model, dataset, condition, level, variant) has one baselin
 
 The small tables below are built from job dicts the way the fleet writes them (``overrides`` as in grid.py) and go
 through ``job_rows`` and ``variant_key`` with ``main_lr_mults``, so they pin the whole path a finished run takes. The
-last test enumerates the full grid with src/geocv/grid.py and checks the invariant for every job.
+last test enumerates the full grid with src/cle/grid.py and checks the invariant for every job.
 """
 from __future__ import annotations
 
@@ -262,12 +262,12 @@ def test_matched_arms_cover_every_matched_block_of_the_grid():
 # ------------------------------------------------------------------ the full grid
 
 def test_every_grid_job_pairs_with_a_clean_run_of_its_own_training_setup(decisions):
-    """Every job of the live grid (src/geocv/grid.py on configs/grid.yaml, the fleet's worst-type and lr resolutions)
+    """Every job of the live grid (src/cle/grid.py on configs/grid.yaml, the fleet's worst-type and lr resolutions)
     as a run row: no noisy job lacks a clean baseline, each pairs with a clean run whose training overrides equal its
     own apart from the noisy-side treatments (N2's own learning rates, A5's validation labels, N3's stopping rule), and
     every cell pairs all its runs with clean runs of one training setup. The last check is the one that sees an N2 run
     sitting in a rate arm's cell at another rate (the N2 learning-rate exemption alone cannot)."""
-    G = pytest.importorskip("geocv.grid")
+    G = pytest.importorskip("cle.grid")
     res_path = REPO / "fleet" / "queues" / "grid.jsonl.resolutions.json"
     r0 = G.Resolutions.load(res_path) if res_path.exists() else G.Resolutions()
     if not r0.worst:

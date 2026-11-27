@@ -196,8 +196,8 @@ def noise_examples_data(masks_dir: Path, configs: Path, datasets: tuple[str, ...
     """Load one train tile per dataset (RGB + clean + the 4 noisy masks). CPU only, read-only."""
     import yaml
 
-    from geocv.data.tiles import tiles_from_yaml
-    from geocv.noise.pack import PackedMasks
+    from cle.data.tiles import tiles_from_yaml
+    from cle.noise.pack import PackedMasks
 
     out: dict[str, dict[str, Any]] = {}
     for ds in datasets:

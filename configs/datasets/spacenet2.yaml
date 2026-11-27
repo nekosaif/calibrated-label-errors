@@ -1,9 +1,9 @@
 # GEO-Bench-2 SpaceNet 2 (geobench_v2.datasets.GeoBenchSpaceNet2; Van Etten et al. 2018, CC BY-SA 4.0), block D5 (added
 # 2026). WorldView-3 pansharpened 8-band at 0.3 m, building footprints, GB-2 split 5,186 / 1,461 / 2,961 chips
-# (650 px, centre-cropped to 512 by geocv.data.tiles). Train on the fixed seed-0 subset of 1,000 train / 250 validation
+# (650 px, centre-cropped to 512 by cle.data.tiles). Train on the fixed seed-0 subset of 1,000 train / 250 validation
 # ids (configs/datasets/spacenet2_subset_1000_250.json), test on the 2,961 GB-2 test chips. No real pair: the RQ1 block at
 # DINOv3-SAT's native sub-metre satellite resolution, with shift and boundary as the documented footprint error types.
-# GB-2 mask: 0 no-data (-> ignore 255), 1 no-building -> 0, 2 building -> 1 (geocv.data.tiles GB2_LABEL_REMAP).
+# GB-2 mask: 0 no-data (-> ignore 255), 1 no-building -> 0, 2 building -> 1 (cle.data.tiles GB2_LABEL_REMAP).
 name: spacenet2
 source: geobench_v2
 root: ${GEOCV_DATA}/spacenet2              # geobench_spacenet2.tortilla (43.4 GB)

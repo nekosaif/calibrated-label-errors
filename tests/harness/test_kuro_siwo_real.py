@@ -1,4 +1,4 @@
-"""Kuro Siwo CEMS weak labels (geocv.data.kuro_siwo_real): catalogue parsing, product selection, the class mapping
+"""Kuro Siwo CEMS weak labels (cle.data.kuro_siwo_real): catalogue parsing, product selection, the class mapping
 and the rasterisation onto a tile grid, on synthetic geometry and synthetic CEMS packages (no network)."""
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import shapely.ops  # noqa: E402
 from shapely.geometry import box  # noqa: E402
 
-from geocv.data import kuro_siwo_real as K  # noqa: E402
+from cle.data import kuro_siwo_real as K  # noqa: E402
 
 # A 20 x 20 px tile at 10 m in EPSG:3857, upper-left corner (1000, 2000): x 1000..1200, y 1800..2000.
 X0, Y0, PX, N = 1000.0, 2000.0, 10.0, 20

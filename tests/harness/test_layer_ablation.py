@@ -1,5 +1,5 @@
 """N20 layer ablation: partial freezing (overrides.freeze_blocks) and the per-layer diagnostics
-(overrides.layer_diag, geocv.layer_diag), and the rule that neither changes any job that does not set them."""
+(overrides.layer_diag, cle.layer_diag), and the rule that neither changes any job that does not set them."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def vit_repo(tmp_path, monkeypatch):
 
 
 def _resolve(root, **ov):
-    from geocv.config import Job, resolve
+    from cle.config import Job, resolve
 
     return resolve(Job.from_dict(make_job("toy_vit", "toy", **ov)), root, require_artefacts=False)
 
@@ -64,7 +64,7 @@ def _resolve(root, **ov):
 # --------------------------------------------------------------------------- the default is unchanged
 
 def test_overrides_default_off_and_validated():
-    from geocv.config import ConfigError, Overrides
+    from cle.config import ConfigError, Overrides
 
     ov = Overrides.from_dict({})
     assert ov.freeze_blocks is None and ov.layer_diag is False
@@ -79,7 +79,7 @@ def test_overrides_default_off_and_validated():
 def test_run_id_and_resolved_config_move_only_when_an_override_is_set():
     """A job without the two overrides has the run id and the resolved-config keys it had before them; setting either
     gives a new run id (its own result directory), as the decoder and loss overrides do."""
-    from geocv.config import Job, compute_run_id, resolve
+    from cle.config import Job, compute_run_id, resolve
 
     base = make_job("toy", "toy")
     job = Job.from_dict(base)
@@ -100,7 +100,7 @@ def test_run_id_and_resolved_config_move_only_when_an_override_is_set():
 def test_every_queued_job_keeps_its_run_id():
     """Run-id stability of every job file: the harness's run id of each job equals the one in the file, for every block
     whose (model, dataset) config hash is still the one it was bound with (all of them today)."""
-    from geocv.config import Job, compute_run_id, config_hash
+    from cle.config import Job, compute_run_id, config_hash
 
     hashes: dict[tuple[str, str], str] = {}
     n = moved = 0
@@ -129,9 +129,9 @@ def test_every_queued_job_keeps_its_run_id():
 def test_freeze_blocks_trainable_parameter_counts_per_depth(vit_repo):
     import torch
 
-    from geocv.layer_diag import check_freeze
-    from geocv.models import build_model
-    from geocv.models.encoders import find_vit
+    from cle.layer_diag import check_freeze
+    from cle.models import build_model
+    from cle.models.encoders import find_vit
 
     full = build_model(_resolve(vit_repo))
     vit = find_vit(full.encoder.raw)
@@ -177,8 +177,8 @@ def test_freeze_blocks_trainable_parameter_counts_per_depth(vit_repo):
 
 @requires_torch
 def test_check_freeze_catches_a_model_that_is_not_what_the_job_asks(vit_repo):
-    from geocv.layer_diag import check_freeze
-    from geocv.models import build_model
+    from cle.layer_diag import check_freeze
+    from cle.models import build_model
 
     full = build_model(_resolve(vit_repo))
     with pytest.raises(RuntimeError, match="freeze_blocks=2"):      # what an old worker would have built: all trainable
@@ -195,8 +195,8 @@ def test_check_freeze_catches_a_model_that_is_not_what_the_job_asks(vit_repo):
 
 @requires_torch
 def test_freeze_blocks_needs_a_vit():
-    from geocv.config import Job, resolve
-    from geocv.models import build_model
+    from cle.config import Job, resolve
+    from cle.models import build_model
 
     cfg = resolve(Job.from_dict(make_job("toy", "toy", freeze_blocks=1)), ROOT, require_artefacts=False)
     with pytest.raises(ValueError, match="ViT"):
@@ -208,7 +208,7 @@ def test_freeze_blocks_needs_a_vit():
 def test_linear_cka_properties():
     np = pytest.importorskip("numpy")
     pytest.importorskip("torch")
-    from geocv.layer_diag import linear_cka
+    from cle.layer_diag import linear_cka
 
     rng = np.random.default_rng(0)
     for n, d in ((200, 16), (40, 64)):                 # feature form and Gram form
@@ -235,7 +235,7 @@ def test_boundary_band_matches_the_boundary_iou_construction():
     pytest.importorskip("torch")
     from scipy import ndimage
 
-    from geocv.layer_diag import RegionConfusion, label_boundary_band
+    from cle.layer_diag import RegionConfusion, label_boundary_band
 
     t = np.zeros((1, 12, 12), np.int64)
     t[0, :, 6:] = 1                                     # one vertical class boundary between columns 5 and 6
@@ -249,12 +249,12 @@ def test_boundary_band_matches_the_boundary_iou_construction():
         got = label_boundary_band(lab, 255, d)
         ign = lab == 255
         want = np.zeros_like(got)
-        for c in range(3):                              # geocv.metrics._boundary_band, the tile edge not a contour
+        for c in range(3):                              # cle.metrics._boundary_band, the tile edge not a contour
             mask = lab == c
             eroded = ndimage.binary_erosion(mask | ign, structure=np.ones((1, 3, 3), bool), iterations=d, border_value=1)
             want |= mask & ~eroded
         assert np.array_equal(got, want) and not got[ign].any()
-    from geocv import metrics as M
+    from cle import metrics as M
 
     pred = rng.integers(0, 3, size=lab.shape)
     reg = RegionConfusion(3, 255, 2)
@@ -273,8 +273,8 @@ def test_boundary_band_matches_the_boundary_iou_construction():
 def test_weight_drift_and_cka_on_a_tiny_vit(vit_repo):
     import torch
 
-    from geocv.layer_diag import cka_vs_pretrained, param_groups, snapshot, weight_drift
-    from geocv.models import build_model
+    from cle.layer_diag import cka_vs_pretrained, param_groups, snapshot, weight_drift
+    from cle.models import build_model
 
     torch.manual_seed(0)
     m = build_model(_resolve(vit_repo))
@@ -304,7 +304,7 @@ def test_weight_drift_and_cka_on_a_tiny_vit(vit_repo):
 # --------------------------------------------------------------------------- the real harness, end to end on CPU
 
 def _run(vit_repo, job_file, tmp_path, name, **ov):
-    from geocv.run import run_job
+    from cle.run import run_job
 
     out = tmp_path / name
     res = run_job(job_file(make_job("toy_vit", "toy", max_epochs=2, early_stopping=False, **ov), f"{name}.json"), out,
@@ -316,8 +316,8 @@ def _run(vit_repo, job_file, tmp_path, name, **ov):
 @requires_torch
 def test_harness_run_with_partial_freezing_and_diagnostics(vit_repo, job_file, tmp_path):
     np = pytest.importorskip("numpy")
-    from geocv.layer_diag import MANIFEST_KEYS as LAYER_KEYS
-    from geocv.run import MANIFEST_KEYS, METRICS_KEYS
+    from cle.layer_diag import MANIFEST_KEYS as LAYER_KEYS
+    from cle.run import MANIFEST_KEYS, METRICS_KEYS
 
     met, man, out = _run(vit_repo, job_file, tmp_path, "part", freeze_blocks=2, layer_diag=True)
     assert set(METRICS_KEYS) <= set(met) and tuple(man) == MANIFEST_KEYS + LAYER_KEYS
@@ -338,7 +338,7 @@ def test_harness_run_with_partial_freezing_and_diagnostics(vit_repo, job_file, t
     reg = d["region"]
     assert reg["d_px"] == met["boundary_d_px"] == 2
     total = np.array(reg["band"]["confusion_matrix"]) + np.array(reg["interior"]["confusion_matrix"])
-    from geocv import metrics as M
+    from cle import metrics as M
 
     assert M.miou(total) == pytest.approx(met["test_miou"])                       # the regions add up to the test matrix
     assert 0 < reg["band_fraction"] < 1 and set(d["wall_s"]) == {"drift", "cka", "region", "total"}
@@ -367,7 +367,7 @@ def test_harness_reference_runs_all_trainable_and_frozen(vit_repo, job_file, tmp
 
 @requires_torch
 def test_default_job_writes_no_layer_keys(job_file, tmp_path):
-    from geocv.run import MANIFEST_KEYS, run_job
+    from cle.run import MANIFEST_KEYS, run_job
 
     out = tmp_path / "plain"
     res = run_job(job_file(make_job("toy", "toy")), out, smoke=True, accelerator="cpu")
@@ -379,7 +379,7 @@ def test_default_job_writes_no_layer_keys(job_file, tmp_path):
 
 @requires_torch
 def test_layer_diag_on_a_cnn_fails_loudly(job_file, tmp_path):
-    from geocv.run import run_job
+    from cle.run import run_job
 
     res = run_job(job_file(make_job("toy", "toy", layer_diag=True)), tmp_path / "cnn", smoke=True, accelerator="cpu")
     assert not res.done and "ViT" in (res.error or "")

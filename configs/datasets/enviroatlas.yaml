@@ -1,5 +1,5 @@
 # EnviroAtlas (Rolf et al. 2022, Zenodo 10.5281/zenodo.5778193, torchgeo EnviroAtlas layout), block D4.
-# NAIP 1 m RGBN over four US cities; chips of 256 px drawn once (seed 0, geocv.data.enviroatlas build): train 1,000 and
+# NAIP 1 m RGBN over four US cities; chips of 256 px drawn once (seed 0, cle.data.enviroatlas build): train 1,000 and
 # validation 250 from Pittsburgh, test 1,000 from Durham, Austin and Phoenix (equal thirds), the cross-city setting of
 # Rolf et al. Real pair: the EPA 1 m land-cover label (clean, collapsed to the four Chesapeake classes) against NLCD 30 m
 # (condition 'nlcd', level REAL, masks/enviroatlas_nlcd_REAL_r0.npz); the same NLCD-vs-1 m signal as D1 in four more cities.
@@ -28,7 +28,7 @@ bands_per_model:
   terramind_l: [blue, green, red, nir]
   resnet50: [red, green, blue, nir]
 model_band_names: {red: RED, green: GREEN, blue: BLUE, nir: NIR_BROAD}
-# Per-band stats: PLACEHOLDER until `python -I -m geocv.data.enviroatlas stats --root $GEOCV_DATA/enviroatlas` runs on the
+# Per-band stats: PLACEHOLDER until `python -I -m cle.data.enviroatlas stats --root $GEOCV_DATA/enviroatlas` runs on the
 # master build (NAIP 8-bit counts; the Chesapeake Delaware values stand in). VERIFY on data
 dataset_stats:
   mean: {red: 116.97476019287109, green: 132.75315133666993, blue: 128.03948370361329, nir: 189.65977893066406}

@@ -38,7 +38,7 @@ lane_hours:
   rtx3080ti-bf16: 32.67
 makespan_h: 35.97
 method: 'scheduler assignment enumeration (minutes_table / model_load_table
-  / enumerate_assignments) over the N7 and N8 jobs of src/geocv/grid.py with the three
+  / enumerate_assignments) over the N7 and N8 jobs of src/cle/grid.py with the three
   enabled lanes at one slot each, filtered by the memory constraint; the DINOv3 pair
   stays on one lane. Best feasible map: makespan bound by pro6000-bf16; the alternative
   (DOFA-L on pro6000, TerraMind-L on a 12 GB lane) is infeasible (OOM)'

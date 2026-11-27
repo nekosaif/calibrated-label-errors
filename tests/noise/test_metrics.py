@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from geocv.noise.metrics import (
+from cle.noise.metrics import (
     AgreementStats,
     boundary_band,
     boundary_counts,

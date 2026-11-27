@@ -12,7 +12,7 @@ encoder:
   feature_format: tokens_cls           # (B, 1+N, D) per block, cls token first
   embed_dims: [1024, 1024, 1024, 1024]
   pyramid: learned
-  band_kwarg: {style: model_bands}     # model_bands=[DOFA wave names] (geocv model_band_names)
+  band_kwarg: {style: model_bands}     # model_bands=[DOFA wave names] (cle model_band_names)
   fixed_rgb: false
 normalisation:
   scheme: dataset_zscore               # GB-2 per-band train-split z-score (ds_*.py normalization_stats).

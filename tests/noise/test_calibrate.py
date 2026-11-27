@@ -6,8 +6,8 @@ import sys
 import numpy as np
 import pytest
 
-from geocv.noise import NOISE_TYPES
-from geocv.noise.calibrate import (
+from cle.noise import NOISE_TYPES
+from cle.noise.calibrate import (
     CalibrationError,
     DatasetSpec,
     TileSet,
@@ -18,7 +18,7 @@ from geocv.noise.calibrate import (
     parse_targets,
     run,
 )
-from geocv.noise.pack import PackedMasks, file_sha256
+from cle.noise.pack import PackedMasks, file_sha256
 
 from noise_testlib import BURN_IGNORE, FLAIR_CLASSES, FLAIR_IGNORE
 
@@ -233,9 +233,9 @@ def test_omission_escalation_reaches_l2_and_is_recorded(multiclass_tiles, tmp_pa
 def test_dataset_yaml_source_matches_harness_tile_ids(tmp_path):
     """`--masks-dir configs/datasets/toy.yaml` yields the harness's own tile ids (train + validation)."""
     pytest.importorskip("torch")
-    from geocv.noise.calibrate import iter_dataset_masks, load_tiles
-    from geocv.data.tiles import list_tile_ids
-    from geocv.config import REPO_ROOT, load_yaml
+    from cle.noise.calibrate import iter_dataset_masks, load_tiles
+    from cle.data.tiles import list_tile_ids
+    from cle.config import REPO_ROOT, load_yaml
 
     ds_yaml = REPO_ROOT / "configs" / "datasets" / "toy.yaml"
     ds_y = load_yaml(ds_yaml)

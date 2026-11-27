@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from geocv.noise.pack import (
+from cle.noise.pack import (
     HEADER_KEY,
     PackedMasks,
     bits_for,

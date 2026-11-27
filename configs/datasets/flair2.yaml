@@ -1,4 +1,4 @@
-# GEO-Bench-2 FLAIR-2 aerial (geobench_v2.datasets.GeoBenchFLAIR2). Read by src/geocv/config.py.
+# GEO-Bench-2 FLAIR-2 aerial (geobench_v2.datasets.GeoBenchFLAIR2). Read by src/cle/config.py.
 name: flair2
 source: geobench_v2
 root: ${GEOCV_DATA}/flair2              # holds geobench_flair2.tortilla (read in place)

@@ -1,6 +1,6 @@
 # SEN12MS + IEEE GRSS DFC2020 (Schmitt et al. 2019, 2020; IEEE DataPort 10.21227/rha7-m332), block D3.
 # S2 L1C 13 bands + S1 VV/VH at 10 m, 256 px patches. Train 886 / validation 100 = the 986 DFC2020 validation patches
-# (seeded split, geocv.data.dfc2020 build), test = the 5,128 DFC2020 test patches. Real pair: the 10 m semi-manual DFC2020
+# (seeded split, cle.data.dfc2020 build), test = the 5,128 DFC2020 test patches. Real pair: the 10 m semi-manual DFC2020
 # label (clean) against the MODIS IGBP 500 m label of SEN12MS resampled to 10 m (condition 'modis', level REAL,
 # masks/dfc2020_modis_REAL_r0.npz; published weak-label accuracy 37.2 %, Schmitt 2020 Table 3). Eight DFC2020 classes
 # (forest, shrubland, grassland, wetlands, croplands, urban, barren, water); savanna and snow never occur.
@@ -33,7 +33,7 @@ bands_per_model:                        # sen1floods11 band table (S2 L1C); SAR 
   resnet50: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2, VV, VH]   # S2 six bands + SAR (first conv in_chans=8)
 model_band_names: {}
 # Per-band stats: PLACEHOLDER (the Sen1Floods11 S2 L1C statistics x 1e4, DN units, and SEN12MS S1 dB means) until
-# `python -I -m geocv.data.dfc2020 stats --root $GEOCV_DATA/dfc2020` runs on the master build. VERIFY on data
+# `python -I -m cle.data.dfc2020 stats --root $GEOCV_DATA/dfc2020` runs on the master build. VERIFY on data
 dataset_stats:
   mean: {COASTAL_AEROSOL: 1645.0, BLUE: 1413.0, GREEN: 1380.0, RED: 1235.0, RED_EDGE_1: 1481.0, RED_EDGE_2: 2399.0,
          RED_EDGE_3: 2859.0, NIR_BROAD: 2635.0, NIR_NARROW: 3090.0, WATER_VAPOR: 491.0, CIRRUS: 65.0, SWIR_1: 2045.0,

@@ -60,7 +60,7 @@ def gpu_short(name: str) -> str:
 # dataset's own real pair. N17: hardware control, same-seed replicates of N6-contrast cells on the H100 lane. N18: the
 # one-sided operator variants shift_fixed / boundary_dilate at L2 on the core datasets.
 LATER_BLOCKS = ("N16", "N17", "N18", "N19", "N20")
-MATCHED_LEVEL = "LM"                                   # N16 (src/geocv/config.py LEVELS)
+MATCHED_LEVEL = "LM"                                   # N16 (src/cle/config.py LEVELS)
 VARIANT_TYPES = {"shift_fixed": "shift", "boundary_dilate": "boundary"}   # N18: variant -> the type it is a version of
 HARDWARE_REPLICATE_BLOCK = "N17"
 # The switch that lets a later block into the tables. Until its contrasts are written a later
@@ -108,7 +108,7 @@ N20_DATASETS = ("burn_scars", "flair2")
 N20_CELLS_FILE = "configs/later/n20_cells.json"    # arms, cells and the existing runs each N20 run pairs with by seed
 N20_OVERRIDE_KEYS = ("freeze_blocks", "layer_diag")
 N20_DEPTH = 24                                       # transformer blocks of the DINOv3 ViT-L/16
-N20_METRICS_KEY = "layer_diag"                       # metrics.json key of the per-layer diagnostics (src/geocv/layer_diag.py)
+N20_METRICS_KEY = "layer_diag"                       # metrics.json key of the per-layer diagnostics (src/cle/layer_diag.py)
 # arm tag (job id suffix) -> trainable transformer blocks; the variant of an arm is n20_variant(model, arm)
 N20_ARMS = {"t00": 0, "t06": 6, "t12": 12, "t24": 24}
 # Blocks whose noisy runs pair with the clean run of their own variant and seed, whatever the variant holds.
