@@ -1,0 +1,1963 @@
+{
+  "dataset": "openearthmap",
+  "n_classes": 8,
+  "ignore_index": 255,
+  "n_tiles": 1250,
+  "tile_shape": [
+    512,
+    512
+  ],
+  "boundary_d_px": 14,
+  "targets": {
+    "L1": 0.85,
+    "L2": 0.7
+  },
+  "tolerance": 0.01,
+  "calibrated_on_noise_seed": 1,
+  "realisations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "clean_mask_sha": "82f2d28ca2e7ca00a36be6327358a77213665c9423003f3a1e7ea866b7fac756",
+  "type_params": {},
+  "entries": [
+    {
+      "type": "shift",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 3.25,
+      "params": {},
+      "achieved_miou": 0.8541256223476845,
+      "converged": true,
+      "bisection_iters": 9,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 128.0,
+          "miou": 0.3293253402014689
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.39550870239552927
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.47864989053173224
+        },
+        {
+          "knob": 16.0,
+          "miou": 0.5879728587365718
+        },
+        {
+          "knob": 8.0,
+          "miou": 0.7161894983038509
+        },
+        {
+          "knob": 4.0,
+          "miou": 0.8277096377328697
+        },
+        {
+          "knob": 2.0,
+          "miou": 0.9032094241235189
+        },
+        {
+          "knob": 3.0,
+          "miou": 0.8638131850020478
+        },
+        {
+          "knob": 3.5,
+          "miou": 0.8446176456351808
+        },
+        {
+          "knob": 3.25,
+          "miou": 0.8541256223476845
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8541256223476845,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9236438644774813,
+            "1": 0.8146424744475979,
+            "2": 0.7717529316522617,
+            "3": 0.7635501279678136,
+            "4": 0.828235150690827,
+            "5": 0.9423156855355713,
+            "6": 0.956288891086022,
+            "7": 0.8325758529239015
+          },
+          "pixel_change_rate": 0.08939526152134304,
+          "boundary_miou": 0.7491346221873874,
+          "boundary_miou_drop": 0.25086537781261264,
+          "mask_sha": "1581816f4897f7ffa63ad5ba64ec27c3c16ba5682611f4bef218c92d5433a13d",
+          "file": "0f737c96ffd512c32707acad507e10007f256a4de2b7f713dd2e65830ead7f0e.npz",
+          "alias": "openearthmap_shift_L1_r1.npz",
+          "file_sha256": "0f737c96ffd512c32707acad507e10007f256a4de2b7f713dd2e65830ead7f0e"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8549653589634301,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9248950978066057,
+            "1": 0.8154641013277832,
+            "2": 0.7733138620016703,
+            "3": 0.7661098688029648,
+            "4": 0.8284571752452473,
+            "5": 0.9423285579342282,
+            "6": 0.9562529706051198,
+            "7": 0.8329012379838209
+          },
+          "pixel_change_rate": 0.08895596750146562,
+          "boundary_miou": 0.7506378410806077,
+          "boundary_miou_drop": 0.24936215891939228,
+          "mask_sha": "c346741d334eb936cc1760f977aeeff5829ad64dd3b32dec0e62a591be80095a",
+          "file": "c58d5cff65dc5d1bebef1ce8aab1f8f96409309b472f53b4b3cd9f6a607d5358.npz",
+          "alias": "openearthmap_shift_L1_r2.npz",
+          "file_sha256": "c58d5cff65dc5d1bebef1ce8aab1f8f96409309b472f53b4b3cd9f6a607d5358"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8525239817645609,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9217983294901017,
+            "1": 0.8134307555825911,
+            "2": 0.7694362190846867,
+            "3": 0.7597835049709294,
+            "4": 0.8271145640668766,
+            "5": 0.9414147666013087,
+            "6": 0.9561461021703139,
+            "7": 0.8310676121496787
+          },
+          "pixel_change_rate": 0.09026265843234159,
+          "boundary_miou": 0.7459586417030616,
+          "boundary_miou_drop": 0.2540413582969384,
+          "mask_sha": "3c04441bc02c3ef81a866e19cadcfdc9712e55688728f842a6ead7977dd4238e",
+          "file": "16000fe482462e68cac60f0e513a7f405e459de6e5299d78515ce551315deb15.npz",
+          "alias": "openearthmap_shift_L1_r3.npz",
+          "file_sha256": "16000fe482462e68cac60f0e513a7f405e459de6e5299d78515ce551315deb15"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8538609905027528,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9230569696679725,
+            "1": 0.8154805585204778,
+            "2": 0.7713212920775239,
+            "3": 0.7636756867387131,
+            "4": 0.8281486565992767,
+            "5": 0.9408065322635712,
+            "6": 0.956691082427457,
+            "7": 0.8317071457270294
+          },
+          "pixel_change_rate": 0.08942947045319567,
+          "boundary_miou": 0.7483362313064801,
+          "boundary_miou_drop": 0.2516637686935199,
+          "mask_sha": "eeb535db668192316aa7f683884cb8c2b1c93ee6fe041f9225ba531810d30612",
+          "file": "11e1b73518ea4f8a9a98ea29f1edfe5625f7b77ab2fec157629c347b6f092f58.npz",
+          "alias": "openearthmap_shift_L1_r4.npz",
+          "file_sha256": "11e1b73518ea4f8a9a98ea29f1edfe5625f7b77ab2fec157629c347b6f092f58"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.854738160593167,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9247302355757548,
+            "1": 0.8147896913513444,
+            "2": 0.774163291159569,
+            "3": 0.7641341724652353,
+            "4": 0.8279534276406616,
+            "5": 0.9419974727952797,
+            "6": 0.9564621903784788,
+            "7": 0.8336748033790125
+          },
+          "pixel_change_rate": 0.08899594239759928,
+          "boundary_miou": 0.7498221826802007,
+          "boundary_miou_drop": 0.25017781731979927,
+          "mask_sha": "f2e5d007522d2ca013565e24a9f83c05a1f69385be26676638df8d01c0ccafc8",
+          "file": "4f49592c8786a92636536c2dc6581460501b36bb616f10e3367fc8766c2b5fa0.npz",
+          "alias": "openearthmap_shift_L1_r5.npz",
+          "file_sha256": "4f49592c8786a92636536c2dc6581460501b36bb616f10e3367fc8766c2b5fa0"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8545733408338889,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9236698953997337,
+            "1": 0.8157989450916951,
+            "2": 0.7722056240432269,
+            "3": 0.7646229275058036,
+            "4": 0.8283084022499427,
+            "5": 0.942485704141108,
+            "6": 0.9568930253238245,
+            "7": 0.8326022029157768
+          },
+          "pixel_change_rate": 0.08909476206019205,
+          "boundary_miou": 0.7501855430903486,
+          "boundary_miou_drop": 0.24981445690965143,
+          "mask_sha": "132eaa93e1034f18ac481284c3d32468caafd1988a329078c483ba74996d96b9",
+          "file": "2a984405fcc69eedc9b6508a7f129bb4e1ac2af02c916c3fad16721319aff109.npz",
+          "alias": "openearthmap_shift_L1_r6.npz",
+          "file_sha256": "2a984405fcc69eedc9b6508a7f129bb4e1ac2af02c916c3fad16721319aff109"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8530663394170396,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9237806168067995,
+            "1": 0.8135469054800726,
+            "2": 0.7708744227701666,
+            "3": 0.7612404146368487,
+            "4": 0.8265991978169168,
+            "5": 0.9411425332191563,
+            "6": 0.9554608879371319,
+            "7": 0.8318857366692245
+          },
+          "pixel_change_rate": 0.09005754914384625,
+          "boundary_miou": 0.7470392311151772,
+          "boundary_miou_drop": 0.2529607688848228,
+          "mask_sha": "beeaba1588063ba8403bad1af5d4fcbaa263c1a4012479c0e972fab4b729c6b1",
+          "file": "4e944f5ffef347ded486cf3a43e3af2c9823e9ee27709ea2c6454e97cf032606.npz",
+          "alias": "openearthmap_shift_L1_r7.npz",
+          "file_sha256": "4e944f5ffef347ded486cf3a43e3af2c9823e9ee27709ea2c6454e97cf032606"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.8542421549690663,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9264864730865562,
+            "1": 0.8150824504965928,
+            "2": 0.7710612572691276,
+            "3": 0.7631836193344351,
+            "4": 0.8274300934812399,
+            "5": 0.9424621894730582,
+            "6": 0.956628339876679,
+            "7": 0.8316028167348419
+          },
+          "pixel_change_rate": 0.08954710472128055,
+          "boundary_miou": 0.7498259501092389,
+          "boundary_miou_drop": 0.2501740498907611,
+          "mask_sha": "2b07f7bfc337a4fe1824b9ca1160e6d8b9d4165ba73569cf1e70a30bf3317bf2",
+          "file": "bb0f6a3e0bd3ccf03a96ac1108d1264bbbf856b56a1e134574cf24dac58bc694.npz",
+          "alias": "openearthmap_shift_L1_r8.npz",
+          "file_sha256": "bb0f6a3e0bd3ccf03a96ac1108d1264bbbf856b56a1e134574cf24dac58bc694"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9236438644774813,
+        "1": 0.8146424744475979,
+        "2": 0.7717529316522617,
+        "3": 0.7635501279678136,
+        "4": 0.828235150690827,
+        "5": 0.9423156855355713,
+        "6": 0.956288891086022,
+        "7": 0.8325758529239015
+      },
+      "pixel_change_rate": 0.08939526152134304,
+      "boundary_miou": 0.7491346221873874,
+      "boundary_miou_drop": 0.25086537781261264,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "shift",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 9.0,
+      "params": {},
+      "achieved_miou": 0.6950270638356497,
+      "converged": true,
+      "bisection_iters": 7,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 128.0,
+          "miou": 0.3293253402014689
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.39550870239552927
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.47864989053173224
+        },
+        {
+          "knob": 16.0,
+          "miou": 0.5879728587365718
+        },
+        {
+          "knob": 8.0,
+          "miou": 0.7161894983038509
+        },
+        {
+          "knob": 12.0,
+          "miou": 0.6406434609295742
+        },
+        {
+          "knob": 10.0,
+          "miou": 0.6751188191080838
+        },
+        {
+          "knob": 9.0,
+          "miou": 0.6950270638356497
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6950270638356497,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8279002693591285,
+            "1": 0.6326047699595663,
+            "2": 0.5624728350492801,
+            "3": 0.4865432974680139,
+            "4": 0.6426486902732729,
+            "5": 0.8666475337957711,
+            "6": 0.896203500654377,
+            "7": 0.6451956141257881
+          },
+          "pixel_change_rate": 0.20445284359381918,
+          "boundary_miou": 0.4927400148061841,
+          "boundary_miou_drop": 0.5072599851938159,
+          "mask_sha": "335bc29f0a559ae7dcc10efd0631b974166211bcdcfa2ec86fffbd8a6739411d",
+          "file": "2c4c5adcea2de7fa15e56c4770f4636ec5bcf159b05c496bb7e45fdee8e5f5f7.npz",
+          "alias": "openearthmap_shift_L2_r1.npz",
+          "file_sha256": "2c4c5adcea2de7fa15e56c4770f4636ec5bcf159b05c496bb7e45fdee8e5f5f7"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.6963465370554911,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8297564940309946,
+            "1": 0.6342770623411823,
+            "2": 0.5639153011330491,
+            "3": 0.4893753465170465,
+            "4": 0.642557983411487,
+            "5": 0.8697496421827716,
+            "6": 0.8975841354177313,
+            "7": 0.6435563314096668
+          },
+          "pixel_change_rate": 0.2038286180901615,
+          "boundary_miou": 0.49583922334481045,
+          "boundary_miou_drop": 0.5041607766551895,
+          "mask_sha": "b2c222a0e43dc250f235e219502a45beee6f574819f0d34c43bf8a0086c662a3",
+          "file": "65e28c3072ec83064853ba9b50b172b41b973e0918bdf1dbf1849d6045ef92eb.npz",
+          "alias": "openearthmap_shift_L2_r2.npz",
+          "file_sha256": "65e28c3072ec83064853ba9b50b172b41b973e0918bdf1dbf1849d6045ef92eb"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6927555946589921,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8219336166495407,
+            "1": 0.6314311508020551,
+            "2": 0.5597456076320344,
+            "3": 0.48265717371204575,
+            "4": 0.6417602536368225,
+            "5": 0.8656268566507263,
+            "6": 0.897059253460975,
+            "7": 0.6418308447277364
+          },
+          "pixel_change_rate": 0.2057479258394201,
+          "boundary_miou": 0.48887072558834704,
+          "boundary_miou_drop": 0.5111292744116529,
+          "mask_sha": "ed010ef8a1cf5b8fafa6d425a11df9c21efdff5cf4db255d6766b1b15686b2eb",
+          "file": "21939a85525dd4e51ca67a4d7ce3265c96a24bf0014b4354a73b42d29ba6e386.npz",
+          "alias": "openearthmap_shift_L2_r3.npz",
+          "file_sha256": "21939a85525dd4e51ca67a4d7ce3265c96a24bf0014b4354a73b42d29ba6e386"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6950620520624999,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8240763302845249,
+            "1": 0.633792398852887,
+            "2": 0.5630186132707521,
+            "3": 0.48731572516226407,
+            "4": 0.6432137644890893,
+            "5": 0.8672857213187715,
+            "6": 0.8976605021062295,
+            "7": 0.6441333610154817
+          },
+          "pixel_change_rate": 0.20408979048183662,
+          "boundary_miou": 0.4927408239417409,
+          "boundary_miou_drop": 0.5072591760582591,
+          "mask_sha": "1735f32c7ebac0a269712e084ce73a077d145b5a3998b6a814d996e8898af3e7",
+          "file": "cb91d0c15750049b92631e3d97685797fb4bddb942f4732ce57cd5434f11c710.npz",
+          "alias": "openearthmap_shift_L2_r4.npz",
+          "file_sha256": "cb91d0c15750049b92631e3d97685797fb4bddb942f4732ce57cd5434f11c710"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6960193542119434,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8296592404700435,
+            "1": 0.6333295804170112,
+            "2": 0.5643317631720408,
+            "3": 0.4878035895510976,
+            "4": 0.6425427254919562,
+            "5": 0.8682692409694671,
+            "6": 0.8969528911829606,
+            "7": 0.6452658024409701
+          },
+          "pixel_change_rate": 0.20387545503643792,
+          "boundary_miou": 0.49443294475264427,
+          "boundary_miou_drop": 0.5055670552473557,
+          "mask_sha": "3d6c3c8d3af3476b22314fad57c22d16d1075aa19c1f81e630dd54aa7063de0b",
+          "file": "365598c6b818de184b265d7ff14ba814a332507f93133cd78f038e7550346c07.npz",
+          "alias": "openearthmap_shift_L2_r5.npz",
+          "file_sha256": "365598c6b818de184b265d7ff14ba814a332507f93133cd78f038e7550346c07"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.6946071608362908,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8244058174318182,
+            "1": 0.6332754564757014,
+            "2": 0.5617216478641315,
+            "3": 0.4869187506308239,
+            "4": 0.6420398533436202,
+            "5": 0.8678212274364993,
+            "6": 0.8971874747376045,
+            "7": 0.6434870587701276
+          },
+          "pixel_change_rate": 0.20464605252153,
+          "boundary_miou": 0.49227873136790234,
+          "boundary_miou_drop": 0.5077212686320977,
+          "mask_sha": "d657c6654b72c8b18c0e030a516e622b42d7975bc004fff7112502fd5a7dab05",
+          "file": "e7445d03db6e8cd182cd847ec3b7e851b4c982bab12f2a9026cfefa121fe3b8d.npz",
+          "alias": "openearthmap_shift_L2_r6.npz",
+          "file_sha256": "e7445d03db6e8cd182cd847ec3b7e851b4c982bab12f2a9026cfefa121fe3b8d"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.6940995908561246,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8248053214107409,
+            "1": 0.63246471802248,
+            "2": 0.5607489088732432,
+            "3": 0.4835606490767323,
+            "4": 0.6428017244636516,
+            "5": 0.8675959657789529,
+            "6": 0.8971075996389036,
+            "7": 0.6437118395842921
+          },
+          "pixel_change_rate": 0.20495665623638115,
+          "boundary_miou": 0.49124676466313705,
+          "boundary_miou_drop": 0.5087532353368629,
+          "mask_sha": "699c65f34d06476fa87862f07f0c82f1a255700eeb662d67665b33b33267a8ac",
+          "file": "1bb51b08f2540102248764594d9ee04f2e7c974f12eb3e3865f8714ba28626e1.npz",
+          "alias": "openearthmap_shift_L2_r7.npz",
+          "file_sha256": "1bb51b08f2540102248764594d9ee04f2e7c974f12eb3e3865f8714ba28626e1"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.6941912594749189,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8250862438716601,
+            "1": 0.6332624397714799,
+            "2": 0.5612812763975719,
+            "3": 0.4852603786957149,
+            "4": 0.6420199543992846,
+            "5": 0.8665323831426965,
+            "6": 0.8972786965965713,
+            "7": 0.642808702924372
+          },
+          "pixel_change_rate": 0.20488462466662755,
+          "boundary_miou": 0.4919786094694472,
+          "boundary_miou_drop": 0.5080213905305528,
+          "mask_sha": "db1aa614780687c98a838f99769d9fadaa9b6cb96b7ffd435b9dba745bb96fe4",
+          "file": "c018f64a66cd693c7487bb2385b03236a616577e9fb224a272555bcd8c8e23b5.npz",
+          "alias": "openearthmap_shift_L2_r8.npz",
+          "file_sha256": "c018f64a66cd693c7487bb2385b03236a616577e9fb224a272555bcd8c8e23b5"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.8279002693591285,
+        "1": 0.6326047699595663,
+        "2": 0.5624728350492801,
+        "3": 0.4865432974680139,
+        "4": 0.6426486902732729,
+        "5": 0.8666475337957711,
+        "6": 0.896203500654377,
+        "7": 0.6451956141257881
+      },
+      "pixel_change_rate": 0.20445284359381918,
+      "boundary_miou": 0.4927400148061841,
+      "boundary_miou_drop": 0.5072599851938159,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "coarse",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 9.96484375,
+      "params": {},
+      "achieved_miou": 0.8451670663433984,
+      "converged": true,
+      "bisection_iters": 8,
+      "history": [
+        {
+          "knob": 1.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 256.0,
+          "miou": 0.43759560273363324
+        },
+        {
+          "knob": 128.5,
+          "miou": 0.49776911211694574
+        },
+        {
+          "knob": 64.75,
+          "miou": 0.5788875989326239
+        },
+        {
+          "knob": 32.875,
+          "miou": 0.6746136886294921
+        },
+        {
+          "knob": 16.9375,
+          "miou": 0.7742424202793161
+        },
+        {
+          "knob": 8.96875,
+          "miou": 0.8575159898629051
+        },
+        {
+          "knob": 12.953125,
+          "miou": 0.8118257435644061
+        },
+        {
+          "knob": 10.9609375,
+          "miou": 0.833444186360295
+        },
+        {
+          "knob": 9.96484375,
+          "miou": 0.8451670663433984
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8451670663433984,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9194174991420685,
+            "1": 0.8081989775687592,
+            "2": 0.7635251602606328,
+            "3": 0.739755761999655,
+            "4": 0.8178554379941871,
+            "5": 0.9381301601154904,
+            "6": 0.9527066750889363,
+            "7": 0.8217468585774584
+          },
+          "pixel_change_rate": 0.09459362833130314,
+          "boundary_miou": 0.7164661508596359,
+          "boundary_miou_drop": 0.28353384914036406,
+          "mask_sha": "00ff398117070f56988629693ce79f57d1b998e823ab86fe8cf8e303b7d89465",
+          "file": "0f853dce09833e832ba88975b953214d30b103dd3ac0f42e06a8b8c62e21889b.npz",
+          "alias": "openearthmap_coarse_L1_r1.npz",
+          "file_sha256": "0f853dce09833e832ba88975b953214d30b103dd3ac0f42e06a8b8c62e21889b"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8450084791596953,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9190283339129558,
+            "1": 0.8079219579299587,
+            "2": 0.7631796002714168,
+            "3": 0.7397950866078549,
+            "4": 0.817767349690622,
+            "5": 0.9379596122747728,
+            "6": 0.9527311784703935,
+            "7": 0.8216847141195884
+          },
+          "pixel_change_rate": 0.09468552146811422,
+          "boundary_miou": 0.7163375715877225,
+          "boundary_miou_drop": 0.2836624284122775,
+          "mask_sha": "4cd68bc6c5282583b26187bb2277ec0bb6d3865f4e861525904b90509d7ba36e",
+          "file": "7f566b95b79d757603e9235ab5ab30618aaf49c4491682d74e4a05df7b7abbc9.npz",
+          "alias": "openearthmap_coarse_L1_r2.npz",
+          "file_sha256": "7f566b95b79d757603e9235ab5ab30618aaf49c4491682d74e4a05df7b7abbc9"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8452408528165787,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9190748658479011,
+            "1": 0.8081620752639104,
+            "2": 0.7637221106309025,
+            "3": 0.7402938937240251,
+            "4": 0.8179662414968415,
+            "5": 0.9379572389801296,
+            "6": 0.9526441173608976,
+            "7": 0.8221062792280217
+          },
+          "pixel_change_rate": 0.09452207879370722,
+          "boundary_miou": 0.7167913515064195,
+          "boundary_miou_drop": 0.2832086484935805,
+          "mask_sha": "2fe990135208271711097077786f4ca5d8addedccbb7c7ccfa2593d11c6c4380",
+          "file": "7809375bd0c475ecacd60a1844702938b81f3ff1e474b6926b56a0dced5ea170.npz",
+          "alias": "openearthmap_coarse_L1_r3.npz",
+          "file_sha256": "7809375bd0c475ecacd60a1844702938b81f3ff1e474b6926b56a0dced5ea170"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8448682598361099,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9187090454520579,
+            "1": 0.807905519639541,
+            "2": 0.76336825342138,
+            "3": 0.7392159212629137,
+            "4": 0.8177128193062089,
+            "5": 0.9377660960823554,
+            "6": 0.9525862118778718,
+            "7": 0.8216822116465504
+          },
+          "pixel_change_rate": 0.09471590791565915,
+          "boundary_miou": 0.7160115949574932,
+          "boundary_miou_drop": 0.2839884050425068,
+          "mask_sha": "ac286caa1a1d8c9727e4840fc14b895b8e25a7a78d4a23718670dba488849e35",
+          "file": "f4f7974a9ef027d47ae861e9d7fb0bd29e16747ccc60926b70e247a9e4038b0e.npz",
+          "alias": "openearthmap_coarse_L1_r4.npz",
+          "file_sha256": "f4f7974a9ef027d47ae861e9d7fb0bd29e16747ccc60926b70e247a9e4038b0e"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.8451925745616338,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9192665289327805,
+            "1": 0.8081752438176919,
+            "2": 0.763523378426949,
+            "3": 0.7399481706625427,
+            "4": 0.817812272076922,
+            "5": 0.9379801808150016,
+            "6": 0.9529313654411792,
+            "7": 0.8219034563200032
+          },
+          "pixel_change_rate": 0.09456448534250891,
+          "boundary_miou": 0.7169440963909677,
+          "boundary_miou_drop": 0.2830559036090323,
+          "mask_sha": "57c6ad8db3781d54c4b0a5fffc770b3369357bc27aed768336a266597a674612",
+          "file": "675a7822dcf7dfe2b730e4bc994dec8868040a0dcfd5706168df29feb95ea4a6.npz",
+          "alias": "openearthmap_coarse_L1_r5.npz",
+          "file_sha256": "675a7822dcf7dfe2b730e4bc994dec8868040a0dcfd5706168df29feb95ea4a6"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8452735353883888,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9195040479770094,
+            "1": 0.8082131215528293,
+            "2": 0.7636158418266871,
+            "3": 0.7410180122441428,
+            "4": 0.8179176071295265,
+            "5": 0.9376118076240398,
+            "6": 0.952834791018701,
+            "7": 0.8214730537341743
+          },
+          "pixel_change_rate": 0.0945511112528347,
+          "boundary_miou": 0.7168279185673008,
+          "boundary_miou_drop": 0.28317208143269923,
+          "mask_sha": "4496ec22f93986bccb27c74a412e37e9ee608b2046b790106c5534bee3f5eb04",
+          "file": "b6a77093706374a2ff98638b818023065ca5f9dce1f3184fe9e20502e23af393.npz",
+          "alias": "openearthmap_coarse_L1_r6.npz",
+          "file_sha256": "b6a77093706374a2ff98638b818023065ca5f9dce1f3184fe9e20502e23af393"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8450486333063516,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9190514806299903,
+            "1": 0.8079372790677938,
+            "2": 0.763288335541322,
+            "3": 0.740364648757236,
+            "4": 0.8176744773429159,
+            "5": 0.9379835599542459,
+            "6": 0.9525630203914864,
+            "7": 0.8215262647658221
+          },
+          "pixel_change_rate": 0.09468917508765333,
+          "boundary_miou": 0.7163505825407738,
+          "boundary_miou_drop": 0.2836494174592262,
+          "mask_sha": "3c35cd8d2a26526ec7ee976799b60410648cdae77770e46391497ddf1b2976aa",
+          "file": "796d5a252745bced5b76c2a92132e0e8277a48195a5bdd739ca837c4f7aa31dc.npz",
+          "alias": "openearthmap_coarse_L1_r7.npz",
+          "file_sha256": "796d5a252745bced5b76c2a92132e0e8277a48195a5bdd739ca837c4f7aa31dc"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.8451505990598258,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9188108582721548,
+            "1": 0.8081245577834579,
+            "2": 0.7636607144074608,
+            "3": 0.7403396122149302,
+            "4": 0.8178301543639312,
+            "5": 0.9377208175049645,
+            "6": 0.9528165002441474,
+            "7": 0.8219015776875591
+          },
+          "pixel_change_rate": 0.09455831717305173,
+          "boundary_miou": 0.7167636232541413,
+          "boundary_miou_drop": 0.28323637674585866,
+          "mask_sha": "ab05aad4a5ce8458a67b11420f24dc4f3f1b83efe5f3fef08e7ddae030cf796d",
+          "file": "90644c53b8bedf7af1587b9a3d4a81b9ae59d047014e8268ae5ed9d53c39c5d4.npz",
+          "alias": "openearthmap_coarse_L1_r8.npz",
+          "file_sha256": "90644c53b8bedf7af1587b9a3d4a81b9ae59d047014e8268ae5ed9d53c39c5d4"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9194174991420685,
+        "1": 0.8081989775687592,
+        "2": 0.7635251602606328,
+        "3": 0.739755761999655,
+        "4": 0.8178554379941871,
+        "5": 0.9381301601154904,
+        "6": 0.9527066750889363,
+        "7": 0.8217468585774584
+      },
+      "pixel_change_rate": 0.09459362833130314,
+      "boundary_miou": 0.7164661508596359,
+      "boundary_miou_drop": 0.28353384914036406,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "coarse",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 27.89453125,
+      "params": {},
+      "achieved_miou": 0.699275821614126,
+      "converged": true,
+      "bisection_iters": 8,
+      "history": [
+        {
+          "knob": 1.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 256.0,
+          "miou": 0.43759560273363324
+        },
+        {
+          "knob": 128.5,
+          "miou": 0.49776911211694574
+        },
+        {
+          "knob": 64.75,
+          "miou": 0.5788875989326239
+        },
+        {
+          "knob": 32.875,
+          "miou": 0.6746136886294921
+        },
+        {
+          "knob": 16.9375,
+          "miou": 0.7742424202793161
+        },
+        {
+          "knob": 24.90625,
+          "miou": 0.7165860986567183
+        },
+        {
+          "knob": 28.890625,
+          "miou": 0.6942663525344421
+        },
+        {
+          "knob": 26.8984375,
+          "miou": 0.7050694536200985
+        },
+        {
+          "knob": 27.89453125,
+          "miou": 0.699275821614126
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.699275821614126,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8285074974257176,
+            "1": 0.6554634599743667,
+            "2": 0.5803239670311022,
+            "3": 0.46572745308435165,
+            "4": 0.658012481465595,
+            "5": 0.8677801097647545,
+            "6": 0.8948047286556884,
+            "7": 0.6435868755114321
+          },
+          "pixel_change_rate": 0.1969593589569163,
+          "boundary_miou": 0.4361010786195218,
+          "boundary_miou_drop": 0.5638989213804781,
+          "mask_sha": "52891d99fd45411409b3516688b29091f12c620faeda04de03f36b6bc28a984f",
+          "file": "f6edce58273cb787f0af6b8943fa59033c4300495ca6cd78a0dfeb4487740655.npz",
+          "alias": "openearthmap_coarse_L2_r1.npz",
+          "file_sha256": "f6edce58273cb787f0af6b8943fa59033c4300495ca6cd78a0dfeb4487740655"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.6997007188446928,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8283027039548482,
+            "1": 0.6557848639403673,
+            "2": 0.5803218160968274,
+            "3": 0.46726475221317193,
+            "4": 0.6584430793926271,
+            "5": 0.867924037474754,
+            "6": 0.8955231131977296,
+            "7": 0.6440413844872167
+          },
+          "pixel_change_rate": 0.1966365355733546,
+          "boundary_miou": 0.43707764409645966,
+          "boundary_miou_drop": 0.5629223559035403,
+          "mask_sha": "361fd06b0f0e9fa4b2d99521a8e7ba0db18cdb468f1c4979fb75c58703f0d10c",
+          "file": "e619540ff839fdb2237b9aed9dea5d06516a92f1f778092303e188b9be083fd3.npz",
+          "alias": "openearthmap_coarse_L2_r2.npz",
+          "file_sha256": "e619540ff839fdb2237b9aed9dea5d06516a92f1f778092303e188b9be083fd3"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6997804611652494,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8286953198787421,
+            "1": 0.6556783170127131,
+            "2": 0.5805281541588531,
+            "3": 0.4687692853676001,
+            "4": 0.6581985691931165,
+            "5": 0.8673253639987385,
+            "6": 0.894903692623995,
+            "7": 0.6441449870882365
+          },
+          "pixel_change_rate": 0.19665206192126147,
+          "boundary_miou": 0.43693091589820227,
+          "boundary_miou_drop": 0.5630690841017978,
+          "mask_sha": "2a6ccaefc1113047ef84f1950a22ac86a185ea4d5c251ed2aa8e1bdbba45759c",
+          "file": "c5d9c664ff730fa882ab703355e293b2c38be4766eed934fbbdbb9367004aa86.npz",
+          "alias": "openearthmap_coarse_L2_r3.npz",
+          "file_sha256": "c5d9c664ff730fa882ab703355e293b2c38be4766eed934fbbdbb9367004aa86"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6995377894474016,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8296461752970101,
+            "1": 0.6557627155930482,
+            "2": 0.5804810178632125,
+            "3": 0.46557413038462814,
+            "4": 0.6582586604641909,
+            "5": 0.8681208200636548,
+            "6": 0.8947277735190021,
+            "7": 0.6437310223944668
+          },
+          "pixel_change_rate": 0.19681066278221207,
+          "boundary_miou": 0.4370665881861633,
+          "boundary_miou_drop": 0.5629334118138367,
+          "mask_sha": "011640f2fb63fa5096118562da3f93823faabbff7b32218467c839bad0d88464",
+          "file": "81445c69dcf2c1c2bc3489de7c36e240a517a76d69e7d7f228c4279141cfe10d.npz",
+          "alias": "openearthmap_coarse_L2_r4.npz",
+          "file_sha256": "81445c69dcf2c1c2bc3489de7c36e240a517a76d69e7d7f228c4279141cfe10d"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6997329325417755,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8277100143703088,
+            "1": 0.6558411802135153,
+            "2": 0.5807192411110417,
+            "3": 0.46817674089105404,
+            "4": 0.6579355192067429,
+            "5": 0.8681082952275081,
+            "6": 0.8949855758836146,
+            "7": 0.644386893430419
+          },
+          "pixel_change_rate": 0.1966181170325016,
+          "boundary_miou": 0.43644122565413673,
+          "boundary_miou_drop": 0.5635587743458632,
+          "mask_sha": "6ec4146134f6aa3d5ba955d3414588acc00c4a71cdc376886d9c3d5b4fd0d8c8",
+          "file": "ba64f15e4edd0ea28d43ba3751208f8e2af6470e9f352e3e9f2de1b82ea03e95.npz",
+          "alias": "openearthmap_coarse_L2_r5.npz",
+          "file_sha256": "ba64f15e4edd0ea28d43ba3751208f8e2af6470e9f352e3e9f2de1b82ea03e95"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.6994238952734275,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8288418777273273,
+            "1": 0.655928542412581,
+            "2": 0.5803062433271894,
+            "3": 0.4655689578537485,
+            "4": 0.6579750555646281,
+            "5": 0.8681251381684232,
+            "6": 0.895137078287993,
+            "7": 0.6435082688455297
+          },
+          "pixel_change_rate": 0.19682072405215292,
+          "boundary_miou": 0.43598181295546556,
+          "boundary_miou_drop": 0.5640181870445344,
+          "mask_sha": "cde7072be8cd314b4750c5251da2b7f5d51997fd69ff11d9b46898fb87283941",
+          "file": "7dbde7cbfea7167b8ade53e26b43fd159b3e1551428535f029a8bc1385e048c1.npz",
+          "alias": "openearthmap_coarse_L2_r6.npz",
+          "file_sha256": "7dbde7cbfea7167b8ade53e26b43fd159b3e1551428535f029a8bc1385e048c1"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.6993806131022916,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.828462871976594,
+            "1": 0.6556538611080467,
+            "2": 0.5799730942625342,
+            "3": 0.465610245558565,
+            "4": 0.6581820461447535,
+            "5": 0.8679015166416001,
+            "6": 0.8953520878431463,
+            "7": 0.6439091812830929
+          },
+          "pixel_change_rate": 0.19684496996265732,
+          "boundary_miou": 0.43670713140459033,
+          "boundary_miou_drop": 0.5632928685954097,
+          "mask_sha": "3edca75de83f09b43ef23618bd4828401b576c92c639d21839ac5184a1810dd2",
+          "file": "f81bb97d629c08440f38d26a7f7adebba5708189af517081fd5c88d6b9e5b15e.npz",
+          "alias": "openearthmap_coarse_L2_r7.npz",
+          "file_sha256": "f81bb97d629c08440f38d26a7f7adebba5708189af517081fd5c88d6b9e5b15e"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.699657601611758,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8284283669344081,
+            "1": 0.6558118693026993,
+            "2": 0.580652492966967,
+            "3": 0.4675564730666694,
+            "4": 0.6580805385483686,
+            "5": 0.8678063178033499,
+            "6": 0.8950498243932848,
+            "7": 0.6438749298783172
+          },
+          "pixel_change_rate": 0.1967302708712778,
+          "boundary_miou": 0.43706475730039973,
+          "boundary_miou_drop": 0.5629352426996003,
+          "mask_sha": "c37cc14cd01be45e508adfdfaee37b8874ab78f34f72aa427b7e2f02963bd208",
+          "file": "4dd2812cb5e3a8f53860ee835171be4bec1cd61d76f36135a94b4bcd38618b78.npz",
+          "alias": "openearthmap_coarse_L2_r8.npz",
+          "file_sha256": "4dd2812cb5e3a8f53860ee835171be4bec1cd61d76f36135a94b4bcd38618b78"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.8285074974257176,
+        "1": 0.6554634599743667,
+        "2": 0.5803239670311022,
+        "3": 0.46572745308435165,
+        "4": 0.658012481465595,
+        "5": 0.8677801097647545,
+        "6": 0.8948047286556884,
+        "7": 0.6435868755114321
+      },
+      "pixel_change_rate": 0.1969593589569163,
+      "boundary_miou": 0.4361010786195218,
+      "boundary_miou_drop": 0.5638989213804781,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "boundary",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 7.0,
+      "params": {},
+      "achieved_miou": 0.8486611363511211,
+      "converged": true,
+      "bisection_iters": 6,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.564631010856096
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.6582149357768785
+        },
+        {
+          "knob": 16.0,
+          "miou": 0.7491267147863724
+        },
+        {
+          "knob": 8.0,
+          "miou": 0.8331975053673615
+        },
+        {
+          "knob": 4.0,
+          "miou": 0.9028976079472083
+        },
+        {
+          "knob": 6.0,
+          "miou": 0.8635125125286479
+        },
+        {
+          "knob": 7.0,
+          "miou": 0.8486611363511211
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8486611363511211,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9297627388122829,
+            "1": 0.8061457925267258,
+            "2": 0.7675650683895692,
+            "3": 0.7619251157581777,
+            "4": 0.8155311130841554,
+            "5": 0.9387250086844293,
+            "6": 0.9534354986962511,
+            "7": 0.8161987548573774
+          },
+          "pixel_change_rate": 0.0942415729211601,
+          "boundary_miou": 0.7139060799708848,
+          "boundary_miou_drop": 0.28609392002911516,
+          "mask_sha": "a486e3d166f46e4d06b2aca5dcb92d014fd95b9d1e5363fa0cc00f30675b959a",
+          "file": "68fd4f250202c7536d99d4abbd8592bf05aff25601d92c5481aa86787983be12.npz",
+          "alias": "openearthmap_boundary_L1_r1.npz",
+          "file_sha256": "68fd4f250202c7536d99d4abbd8592bf05aff25601d92c5481aa86787983be12"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8472796744756648,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.919570197574544,
+            "1": 0.7992713003321418,
+            "2": 0.7771481280413152,
+            "3": 0.7649496829018073,
+            "4": 0.8080578950128781,
+            "5": 0.9377460827504225,
+            "6": 0.9531632376295452,
+            "7": 0.8183308715626639
+          },
+          "pixel_change_rate": 0.0948675300562632,
+          "boundary_miou": 0.7117670575751137,
+          "boundary_miou_drop": 0.2882329424248863,
+          "mask_sha": "13a769e278ee5f84859d4889ca75a7afe93ceea00ed537b142226ac0fdd8ce7d",
+          "file": "bdda42071f4a5979b5e3aa3f1de038caa5e58eaa8d2cfdd2896df2b2d9a4bc8b.npz",
+          "alias": "openearthmap_boundary_L1_r2.npz",
+          "file_sha256": "bdda42071f4a5979b5e3aa3f1de038caa5e58eaa8d2cfdd2896df2b2d9a4bc8b"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8466654590567491,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9256029644457753,
+            "1": 0.7971446660142982,
+            "2": 0.7772564502956208,
+            "3": 0.7529660925335173,
+            "4": 0.8068560654090076,
+            "5": 0.9394622069618592,
+            "6": 0.9501512557078805,
+            "7": 0.8238839710860338
+          },
+          "pixel_change_rate": 0.09530125153877636,
+          "boundary_miou": 0.7112088732919333,
+          "boundary_miou_drop": 0.2887911267080667,
+          "mask_sha": "f9a67805463f4f5ea696dc21823b13abc86b6490eff9182a1b231b063088415a",
+          "file": "18f8af8d378f9c02f727323e78f06dece288d653b2516f3a49cf5e81cdd683c2.npz",
+          "alias": "openearthmap_boundary_L1_r3.npz",
+          "file_sha256": "18f8af8d378f9c02f727323e78f06dece288d653b2516f3a49cf5e81cdd683c2"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8462070654228233,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9201844134107723,
+            "1": 0.8012910644360758,
+            "2": 0.7747861665603151,
+            "3": 0.7477369926271876,
+            "4": 0.808836353124297,
+            "5": 0.9488679412064,
+            "6": 0.9469625991726173,
+            "7": 0.8209909928449215
+          },
+          "pixel_change_rate": 0.09533340032045191,
+          "boundary_miou": 0.7101204656715849,
+          "boundary_miou_drop": 0.28987953432841507,
+          "mask_sha": "20aa943d0dc7513dd4ab3494050ecda658cace50fff2024bfa352f86e2d9f1ec",
+          "file": "268dcdf0978ab84f5ce4c8f63b754f39e0566ad6be3b1e6c6193ed1b8f6f7c36.npz",
+          "alias": "openearthmap_boundary_L1_r4.npz",
+          "file_sha256": "268dcdf0978ab84f5ce4c8f63b754f39e0566ad6be3b1e6c6193ed1b8f6f7c36"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.8494891774796007,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.922976095594042,
+            "1": 0.8079612078512799,
+            "2": 0.7753205921145047,
+            "3": 0.7571228356148318,
+            "4": 0.8141245770796328,
+            "5": 0.936650293659138,
+            "6": 0.9489084559947639,
+            "7": 0.8328493619286134
+          },
+          "pixel_change_rate": 0.09248206036730648,
+          "boundary_miou": 0.7156200051868169,
+          "boundary_miou_drop": 0.2843799948131831,
+          "mask_sha": "3090124b17e211ed9bffa5d928e505ab09f051fc526e180d3c6590e7cfbfbf4d",
+          "file": "f9845797036e13fa29e4f353dbee179cf828674ace78856c2cad9db85c748b94.npz",
+          "alias": "openearthmap_boundary_L1_r5.npz",
+          "file_sha256": "f9845797036e13fa29e4f353dbee179cf828674ace78856c2cad9db85c748b94"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8447814947035917,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9041537144936647,
+            "1": 0.8024456976282909,
+            "2": 0.7812769628339179,
+            "3": 0.7436892284870148,
+            "4": 0.8119937471694754,
+            "5": 0.9328905591279896,
+            "6": 0.9580626098774359,
+            "7": 0.8237394380109444
+          },
+          "pixel_change_rate": 0.09369347779573056,
+          "boundary_miou": 0.7045616508287367,
+          "boundary_miou_drop": 0.2954383491712633,
+          "mask_sha": "8b7b86d2ead97879f7674090dbb2205713b6b96cf75c20ccba90fdcc69cb4d16",
+          "file": "4b3c38aa9417207f24c958aaa69384ce74c0151b833d994762db5ace76aac464.npz",
+          "alias": "openearthmap_boundary_L1_r6.npz",
+          "file_sha256": "4b3c38aa9417207f24c958aaa69384ce74c0151b833d994762db5ace76aac464"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8430713463472609,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8949479054073661,
+            "1": 0.8110161958186718,
+            "2": 0.76956420295768,
+            "3": 0.7535563303061324,
+            "4": 0.8140553686055887,
+            "5": 0.9372035482550168,
+            "6": 0.9495640716418242,
+            "7": 0.8146631477858067
+          },
+          "pixel_change_rate": 0.09479958808417857,
+          "boundary_miou": 0.7011995348791091,
+          "boundary_miou_drop": 0.29880046512089087,
+          "mask_sha": "35d23b2259353102a9e27f1df7284c6c75f93abdd645196762acd1197aacecf1",
+          "file": "067bd1b2d44a3f7f695f46551a921ed467ff9f07ca0026e95e987dad6a08bb6c.npz",
+          "alias": "openearthmap_boundary_L1_r7.npz",
+          "file_sha256": "067bd1b2d44a3f7f695f46551a921ed467ff9f07ca0026e95e987dad6a08bb6c"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.8503847525000693,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9257802622761664,
+            "1": 0.8040056602312025,
+            "2": 0.7732550919717767,
+            "3": 0.7701704167684519,
+            "4": 0.8113194302931678,
+            "5": 0.9462502911121665,
+            "6": 0.9534623686924029,
+            "7": 0.8188344986552197
+          },
+          "pixel_change_rate": 0.09371837153289275,
+          "boundary_miou": 0.7208416992537439,
+          "boundary_miou_drop": 0.27915830074625614,
+          "mask_sha": "b6181ac88ef338fec2f014fac62e5ece31427fb11d9c8fe4ba0a3be5c784276c",
+          "file": "b7db4fc99ad4a47df6f117ebf6fc8515f4252891cdb37460d50738ab83930312.npz",
+          "alias": "openearthmap_boundary_L1_r8.npz",
+          "file_sha256": "b7db4fc99ad4a47df6f117ebf6fc8515f4252891cdb37460d50738ab83930312"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9297627388122829,
+        "1": 0.8061457925267258,
+        "2": 0.7675650683895692,
+        "3": 0.7619251157581777,
+        "4": 0.8155311130841554,
+        "5": 0.9387250086844293,
+        "6": 0.9534354986962511,
+        "7": 0.8161987548573774
+      },
+      "pixel_change_rate": 0.0942415729211601,
+      "boundary_miou": 0.7139060799708848,
+      "boundary_miou_drop": 0.28609392002911516,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "boundary",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 24.0,
+      "params": {},
+      "achieved_miou": 0.6969072782923178,
+      "converged": true,
+      "bisection_iters": 3,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.564631010856096
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.6582149357768785
+        },
+        {
+          "knob": 16.0,
+          "miou": 0.7491267147863724
+        },
+        {
+          "knob": 24.0,
+          "miou": 0.6969072782923178
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6969072782923178,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8236363658264759,
+            "1": 0.6342771989514346,
+            "2": 0.583560435626098,
+            "3": 0.5524857907825638,
+            "4": 0.6388081195245708,
+            "5": 0.8436063547170176,
+            "6": 0.8795483817461648,
+            "7": 0.6193355791642171
+          },
+          "pixel_change_rate": 0.203924969256864,
+          "boundary_miou": 0.5367585043600542,
+          "boundary_miou_drop": 0.46324149563994577,
+          "mask_sha": "09035cce80d9cb63ef31da228b6c2cbf35929c098b2f98f86ef5c299b5338b81",
+          "file": "13546f8c0f3fe3f22340d2ba5e2c415b1b8719fa4196b4396c8ac8c66666137a.npz",
+          "alias": "openearthmap_boundary_L2_r1.npz",
+          "file_sha256": "13546f8c0f3fe3f22340d2ba5e2c415b1b8719fa4196b4396c8ac8c66666137a"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.6910121412219434,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8143976122109517,
+            "1": 0.6240160265119943,
+            "2": 0.5993625722939772,
+            "3": 0.5419366132381859,
+            "4": 0.6206443897958861,
+            "5": 0.8387834731968066,
+            "6": 0.8721280479564648,
+            "7": 0.6168283945712806
+          },
+          "pixel_change_rate": 0.20769271374712822,
+          "boundary_miou": 0.5280807601254662,
+          "boundary_miou_drop": 0.47191923987453377,
+          "mask_sha": "ee662eb51a2eeadc3f25ddd2b3fea650ff7a1d1f1f640d8a47aab88264b2d665",
+          "file": "18dfb0bd775ed5cbc29bac448d7aab6b6da226d504bc51bc68cc3ee96263726c.npz",
+          "alias": "openearthmap_boundary_L2_r2.npz",
+          "file_sha256": "18dfb0bd775ed5cbc29bac448d7aab6b6da226d504bc51bc68cc3ee96263726c"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6914961979994065,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8169250896282451,
+            "1": 0.6161548371273666,
+            "2": 0.6070971419330575,
+            "3": 0.5260313841604011,
+            "4": 0.6230308254545167,
+            "5": 0.8409091116347316,
+            "6": 0.8681749893044004,
+            "7": 0.6336462047525336
+          },
+          "pixel_change_rate": 0.20668099272379828,
+          "boundary_miou": 0.5301352143348599,
+          "boundary_miou_drop": 0.4698647856651401,
+          "mask_sha": "3bd21d195278b58dbe27761682171274a2d9e68ac1403e8362b00df2cfd8dfc0",
+          "file": "594d021cf6a21ef1ab354e48fd1d88558a4d07d83ce3121afcc8251fae6c5646.npz",
+          "alias": "openearthmap_boundary_L2_r3.npz",
+          "file_sha256": "594d021cf6a21ef1ab354e48fd1d88558a4d07d83ce3121afcc8251fae6c5646"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6883415728845208,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.808417264582208,
+            "1": 0.622061406577123,
+            "2": 0.5982162198782653,
+            "3": 0.5098592322388131,
+            "4": 0.6234579385766713,
+            "5": 0.8625799687093254,
+            "6": 0.8586564782255938,
+            "7": 0.6234840742881664
+          },
+          "pixel_change_rate": 0.209269097064823,
+          "boundary_miou": 0.5227144452810754,
+          "boundary_miou_drop": 0.47728555471892464,
+          "mask_sha": "c61145cf1876924cb8b1ee181ffb483bf47279e28ecb7cf1ff9a74aa33a40c78",
+          "file": "5fa27fa9f5f23dbf7bb3a501219c6ccd31168aad5efe562236fa5c5674a285d0.npz",
+          "alias": "openearthmap_boundary_L2_r4.npz",
+          "file_sha256": "5fa27fa9f5f23dbf7bb3a501219c6ccd31168aad5efe562236fa5c5674a285d0"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6952875393812206,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8196577602534126,
+            "1": 0.6369400042969787,
+            "2": 0.6009899396301996,
+            "3": 0.5362291486487613,
+            "4": 0.6305243713487112,
+            "5": 0.834137840036945,
+            "6": 0.8629411592721653,
+            "7": 0.6408800915625906
+          },
+          "pixel_change_rate": 0.2023070820493125,
+          "boundary_miou": 0.5355138458174313,
+          "boundary_miou_drop": 0.46448615418256867,
+          "mask_sha": "c44d02ad4692ee6c93695c1219990233221c6b2b5a499e6fa9779efd8744dc4e",
+          "file": "adf3883ec3556ca6b47741972d8071065e716603b5d5f33ea1539ba2777db7aa.npz",
+          "alias": "openearthmap_boundary_L2_r5.npz",
+          "file_sha256": "adf3883ec3556ca6b47741972d8071065e716603b5d5f33ea1539ba2777db7aa"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.6899695480881063,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.7791237238790492,
+            "1": 0.6319665044591267,
+            "2": 0.6154541824294053,
+            "3": 0.513327432402028,
+            "4": 0.6333483570922768,
+            "5": 0.831245273165844,
+            "6": 0.88523352723668,
+            "7": 0.6300573840404404
+          },
+          "pixel_change_rate": 0.20188091649762765,
+          "boundary_miou": 0.5242363057794048,
+          "boundary_miou_drop": 0.47576369422059517,
+          "mask_sha": "b856b13011f40005fc3371fccb1fdf59e1fb1e54e1545b1f05f86f221ffc63be",
+          "file": "129abfde5b95703e976a5f8437623bcd3b9133dff9b5f59f2ce9bf302600062a.npz",
+          "alias": "openearthmap_boundary_L2_r6.npz",
+          "file_sha256": "129abfde5b95703e976a5f8437623bcd3b9133dff9b5f59f2ce9bf302600062a"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.6817067714281282,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.7441078024434812,
+            "1": 0.6385218185238156,
+            "2": 0.5912614472368103,
+            "3": 0.5212812591878135,
+            "4": 0.6326843314112945,
+            "5": 0.8429373409169572,
+            "6": 0.8650712670802008,
+            "7": 0.6177889046246529
+          },
+          "pixel_change_rate": 0.20720025495755415,
+          "boundary_miou": 0.512528127236571,
+          "boundary_miou_drop": 0.48747187276342896,
+          "mask_sha": "3f83434f0423b8e528458733364810068925199e1eede15893452cc203f28275",
+          "file": "f6d90c09cc1e0a30298b8718891726834526bd7cb8da92be9ee423d2d6dd68ac.npz",
+          "alias": "openearthmap_boundary_L2_r7.npz",
+          "file_sha256": "f6d90c09cc1e0a30298b8718891726834526bd7cb8da92be9ee423d2d6dd68ac"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.6968946861696135,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8282404856181678,
+            "1": 0.6257875220467973,
+            "2": 0.5960423438472777,
+            "3": 0.538250827837747,
+            "4": 0.6260503030425676,
+            "5": 0.8633720875396631,
+            "6": 0.8769608923712608,
+            "7": 0.6204530270534261
+          },
+          "pixel_change_rate": 0.20552980475293595,
+          "boundary_miou": 0.5427494247129154,
+          "boundary_miou_drop": 0.45725057528708457,
+          "mask_sha": "6bc6769af31e96f1ffc164b0405a7f860e3a0dded05cc7887d424b7ce607a86b",
+          "file": "2ed37a485abf4f0be33341b9a82a6fd3a93e4ef857f034dd0e74804116a4e753.npz",
+          "alias": "openearthmap_boundary_L2_r8.npz",
+          "file_sha256": "2ed37a485abf4f0be33341b9a82a6fd3a93e4ef857f034dd0e74804116a4e753"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.8236363658264759,
+        "1": 0.6342771989514346,
+        "2": 0.583560435626098,
+        "3": 0.5524857907825638,
+        "4": 0.6388081195245708,
+        "5": 0.8436063547170176,
+        "6": 0.8795483817461648,
+        "7": 0.6193355791642171
+      },
+      "pixel_change_rate": 0.203924969256864,
+      "boundary_miou": 0.5367585043600542,
+      "boundary_miou_drop": 0.46324149563994577,
+      "all_realisations_within_tolerance": false
+    },
+    {
+      "type": "omission",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 0.40625,
+      "params": {},
+      "achieved_miou": 0.8500518799156741,
+      "converged": true,
+      "bisection_iters": 5,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 1.0,
+          "miou": 0.6734687275970266
+        },
+        {
+          "knob": 0.5,
+          "miou": 0.8245052594164599
+        },
+        {
+          "knob": 0.25,
+          "miou": 0.9066093270548083
+        },
+        {
+          "knob": 0.375,
+          "miou": 0.8566168316508254
+        },
+        {
+          "knob": 0.4375,
+          "miou": 0.8433803704995368
+        },
+        {
+          "knob": 0.40625,
+          "miou": 0.8500518799156741
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "probability",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8500518799156741,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8584486058830398,
+            "1": 0.7844753805035478,
+            "2": 0.8174096826318957,
+            "3": 0.8636265336040279,
+            "4": 0.7664140935274164,
+            "5": 0.9181255991415935,
+            "6": 0.9282872531318016,
+            "7": 0.8636278909020699
+          },
+          "pixel_change_rate": 0.09302852518015177,
+          "boundary_miou": 0.8174748642720078,
+          "boundary_miou_drop": 0.18252513572799223,
+          "mask_sha": "294b71f3700024cd297b61f59c8363638301dea7f616366bd02b3914f24bb2bc",
+          "file": "74dbb1c90cd901ee0a5555a7bbb5b858dda4c433fc76daed4892b9a5ef6c3bc7.npz",
+          "alias": "openearthmap_omission_L1_r1.npz",
+          "file_sha256": "74dbb1c90cd901ee0a5555a7bbb5b858dda4c433fc76daed4892b9a5ef6c3bc7"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8707099271534467,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9422793408737729,
+            "1": 0.7950343128896307,
+            "2": 0.8282947225815884,
+            "3": 0.8776214060063926,
+            "4": 0.7883355841804157,
+            "5": 0.9422932699748195,
+            "6": 0.9263112323257282,
+            "7": 0.8655095483952264
+          },
+          "pixel_change_rate": 0.08581614204788894,
+          "boundary_miou": 0.8354683827640166,
+          "boundary_miou_drop": 0.16453161723598342,
+          "mask_sha": "e187326b9bdb4237841d5619d240fd9a88f72e480bee767179dca65530ed6b44",
+          "file": "4218f05bea51b44ba153219701a768af5ba2dcfd0cb37239d0cec251193eeefc.npz",
+          "alias": "openearthmap_omission_L1_r2.npz",
+          "file_sha256": "4218f05bea51b44ba153219701a768af5ba2dcfd0cb37239d0cec251193eeefc"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8594820728848254,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9110682936734021,
+            "1": 0.7822558922458708,
+            "2": 0.8142633788141124,
+            "3": 0.8748958865433516,
+            "4": 0.7880358344290089,
+            "5": 0.9072816753995057,
+            "6": 0.9376861153052597,
+            "7": 0.8603695066680919
+          },
+          "pixel_change_rate": 0.0898428544770307,
+          "boundary_miou": 0.8202721760049391,
+          "boundary_miou_drop": 0.17972782399506093,
+          "mask_sha": "477037e312e997e4e33de91a550ba7950fa4e17f07309366ade2416e4c474175",
+          "file": "9053e10b267210569615804f013250c85a5c2f5e8d2e5aa7b1bbc729e5bdfd67.npz",
+          "alias": "openearthmap_omission_L1_r3.npz",
+          "file_sha256": "9053e10b267210569615804f013250c85a5c2f5e8d2e5aa7b1bbc729e5bdfd67"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8593208944243163,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.852287797167403,
+            "1": 0.7845557273542141,
+            "2": 0.8200286442307073,
+            "3": 0.8953103678638265,
+            "4": 0.7767957869105313,
+            "5": 0.9410965996117193,
+            "6": 0.9388479447280701,
+            "7": 0.8656442875280583
+          },
+          "pixel_change_rate": 0.08901521140283236,
+          "boundary_miou": 0.8236884505663701,
+          "boundary_miou_drop": 0.17631154943362992,
+          "mask_sha": "aeb8a05b9ec000e470f32da3ae142dc5b269263e3160cf49d0c738ff7ca84174",
+          "file": "abcaa1e3f4def84bdd843d56f3413cb4ef4b604d4d3ed6e101e8cfa2caf1651b.npz",
+          "alias": "openearthmap_omission_L1_r4.npz",
+          "file_sha256": "abcaa1e3f4def84bdd843d56f3413cb4ef4b604d4d3ed6e101e8cfa2caf1651b"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.8682332796580681,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9210580654984031,
+            "1": 0.7912806789507126,
+            "2": 0.8142655765884872,
+            "3": 0.8803190328548206,
+            "4": 0.7899220517526634,
+            "5": 0.9496548551448613,
+            "6": 0.9437140100529032,
+            "7": 0.8556519664216939
+          },
+          "pixel_change_rate": 0.08700539213759681,
+          "boundary_miou": 0.8228804437237307,
+          "boundary_miou_drop": 0.1771195562762693,
+          "mask_sha": "5f3db49cec728eb1ad4d1d55a162c094a40fe07c14f4ad8841ba045a43376853",
+          "file": "e4af5469d0af5299e5fc819b8a90d5e1483f06d6e2d92e264e3e8f90379525af.npz",
+          "alias": "openearthmap_omission_L1_r5.npz",
+          "file_sha256": "e4af5469d0af5299e5fc819b8a90d5e1483f06d6e2d92e264e3e8f90379525af"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8602295365945247,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.8555117162239321,
+            "1": 0.8074315082079935,
+            "2": 0.8174630501411132,
+            "3": 0.8845653802972826,
+            "4": 0.794426831703482,
+            "5": 0.9374270446612184,
+            "6": 0.9094346712117317,
+            "7": 0.8755760903094447
+          },
+          "pixel_change_rate": 0.08607631046175791,
+          "boundary_miou": 0.8273093934393778,
+          "boundary_miou_drop": 0.17269060656062218,
+          "mask_sha": "7c14487250d017836b91f3cd91e06ed32d2b1162fc82680381907c5609011fcc",
+          "file": "6c96b4194504206b14026d5d3345fcb59b4a78a8f4affffb58bde23829d36469.npz",
+          "alias": "openearthmap_omission_L1_r6.npz",
+          "file_sha256": "6c96b4194504206b14026d5d3345fcb59b4a78a8f4affffb58bde23829d36469"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8517024685482826,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8569716266926073,
+            "1": 0.7833073689041863,
+            "2": 0.8114494080121947,
+            "3": 0.8905267453431439,
+            "4": 0.7874503406648765,
+            "5": 0.8930650979310897,
+            "6": 0.9225834999988213,
+            "7": 0.8682656608393405
+          },
+          "pixel_change_rate": 0.09116553536636014,
+          "boundary_miou": 0.820803241910872,
+          "boundary_miou_drop": 0.17919675808912805,
+          "mask_sha": "2b6f36174b6ec47bebac8f47c8c351d14a993b499f4af46fcc148a4ad86e591b",
+          "file": "04e2ac1ee0cf880a2baaaa7df22ab32e9c0393e8530e6453a98f9dc06397bc90.npz",
+          "alias": "openearthmap_omission_L1_r7.npz",
+          "file_sha256": "04e2ac1ee0cf880a2baaaa7df22ab32e9c0393e8530e6453a98f9dc06397bc90"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.8435391175551202,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8738587954051098,
+            "1": 0.7788552585546992,
+            "2": 0.8050636200753307,
+            "3": 0.8592087243980606,
+            "4": 0.7528786238113245,
+            "5": 0.8981918385386943,
+            "6": 0.9245581473861063,
+            "7": 0.8556979322716362
+          },
+          "pixel_change_rate": 0.09823154037665152,
+          "boundary_miou": 0.8216399916083135,
+          "boundary_miou_drop": 0.17836000839168653,
+          "mask_sha": "455f1339863ca2011d6530697e0c1947dd2c88e674dffdbcba55b994002d7b20",
+          "file": "2c5f940a7aa8420e439480344d6ebfd81ea63ad19a0a58205765238684f55a25.npz",
+          "alias": "openearthmap_omission_L1_r8.npz",
+          "file_sha256": "2c5f940a7aa8420e439480344d6ebfd81ea63ad19a0a58205765238684f55a25"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.8584486058830398,
+        "1": 0.7844753805035478,
+        "2": 0.8174096826318957,
+        "3": 0.8636265336040279,
+        "4": 0.7664140935274164,
+        "5": 0.9181255991415935,
+        "6": 0.9282872531318016,
+        "7": 0.8636278909020699
+      },
+      "pixel_change_rate": 0.09302852518015177,
+      "boundary_miou": 0.8174748642720078,
+      "boundary_miou_drop": 0.18252513572799223,
+      "all_realisations_within_tolerance": false
+    },
+    {
+      "type": "omission",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 0.90625,
+      "params": {},
+      "achieved_miou": 0.702223393897628,
+      "converged": true,
+      "bisection_iters": 5,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 1.0,
+          "miou": 0.6734687275970266
+        },
+        {
+          "knob": 0.5,
+          "miou": 0.8245052594164599
+        },
+        {
+          "knob": 0.75,
+          "miou": 0.7365996090440262
+        },
+        {
+          "knob": 0.875,
+          "miou": 0.7081648059660748
+        },
+        {
+          "knob": 0.9375,
+          "miou": 0.6895505892375959
+        },
+        {
+          "knob": 0.90625,
+          "miou": 0.702223393897628
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "probability",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.702223393897628,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.6864812117604608,
+            "1": 0.5793761083804312,
+            "2": 0.6432302034081967,
+            "3": 0.7592018401490801,
+            "4": 0.5415865472491787,
+            "5": 0.83449148534895,
+            "6": 0.8523305749464307,
+            "7": 0.7210891799382955
+          },
+          "pixel_change_rate": 0.2034480460260024,
+          "boundary_miou": 0.6186854411057755,
+          "boundary_miou_drop": 0.3813145588942245,
+          "mask_sha": "ca07d8938ea88e7a7fd8f92f4253261fd95d5e078573072652a214ed8430a639",
+          "file": "1c244aaf1d5e11f73b0a024baf28c63b7d20ef80429d69790b8dfc46eeb64f8d.npz",
+          "alias": "openearthmap_omission_L2_r1.npz",
+          "file_sha256": "1c244aaf1d5e11f73b0a024baf28c63b7d20ef80429d69790b8dfc46eeb64f8d"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.7244935047961936,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.8322811071254778,
+            "1": 0.5886646862225456,
+            "2": 0.643606321770133,
+            "3": 0.7642521027409697,
+            "4": 0.5618154169627099,
+            "5": 0.8412061792893223,
+            "6": 0.8388969638833821,
+            "7": 0.7252252603750087
+          },
+          "pixel_change_rate": 0.19743802917056594,
+          "boundary_miou": 0.6370424048844535,
+          "boundary_miou_drop": 0.3629575951155465,
+          "mask_sha": "e2b6572da6ae4b2ff56ce0f2a7de384c40591c5d847beeb037cc0ba92690faf0",
+          "file": "74cd0677c53a6989b597afef013abd8637fa16578bb4c0780e597f457026e418.npz",
+          "alias": "openearthmap_omission_L2_r2.npz",
+          "file_sha256": "74cd0677c53a6989b597afef013abd8637fa16578bb4c0780e597f457026e418"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.7136287874245124,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.7600328293469428,
+            "1": 0.5876459032458328,
+            "2": 0.6378339854889822,
+            "3": 0.754649665075764,
+            "4": 0.5696834541551008,
+            "5": 0.835543821311212,
+            "6": 0.8466429982040131,
+            "7": 0.7169976425682515
+          },
+          "pixel_change_rate": 0.19868074184601694,
+          "boundary_miou": 0.6259439812682062,
+          "boundary_miou_drop": 0.37405601873179384,
+          "mask_sha": "12deef08a1e3f573438be9c3ca80be61926748b0105dd4a48f2195dfd4d5a5d3",
+          "file": "7cc30b611cb5d392056fb9fac0a50daf63a10b759303b60610ddc500d4811e03.npz",
+          "alias": "openearthmap_omission_L2_r3.npz",
+          "file_sha256": "7cc30b611cb5d392056fb9fac0a50daf63a10b759303b60610ddc500d4811e03"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.7134853366830426,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.712520944014284,
+            "1": 0.586191155282066,
+            "2": 0.6395287522937878,
+            "3": 0.7762421130129405,
+            "4": 0.5574521429734896,
+            "5": 0.8596904711276779,
+            "6": 0.8514213640989099,
+            "7": 0.7248357506611854
+          },
+          "pixel_change_rate": 0.19860983706481028,
+          "boundary_miou": 0.6279066289374406,
+          "boundary_miou_drop": 0.37209337106255935,
+          "mask_sha": "35956e4cfa53c0313f798ddebc1709cc596220fc389627daf99dc38249575124",
+          "file": "1ac6aa1c488093d573eb0766a5a9938626e32b781b7bc077614e1ca9c07c474b.npz",
+          "alias": "openearthmap_omission_L2_r4.npz",
+          "file_sha256": "1ac6aa1c488093d573eb0766a5a9938626e32b781b7bc077614e1ca9c07c474b"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.7190820021766834,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.800357657820551,
+            "1": 0.5985002960815746,
+            "2": 0.6212082120540267,
+            "3": 0.7702774092286109,
+            "4": 0.5638016817449641,
+            "5": 0.8231132061592444,
+            "6": 0.8721688265021494,
+            "7": 0.7032287278223457
+          },
+          "pixel_change_rate": 0.19835199898474817,
+          "boundary_miou": 0.6334925770760547,
+          "boundary_miou_drop": 0.36650742292394534,
+          "mask_sha": "dbb8dce831fb8e4948e0cf2c103fa28fef49451b3be44aec38113fac53955f62",
+          "file": "b65319547fc2d3e61516cd0c0b44fadc31d7b17315cb72d13994197f47c11d2a.npz",
+          "alias": "openearthmap_omission_L2_r5.npz",
+          "file_sha256": "b65319547fc2d3e61516cd0c0b44fadc31d7b17315cb72d13994197f47c11d2a"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.6980505782791335,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.700245540974688,
+            "1": 0.6044986242488155,
+            "2": 0.6262383149983579,
+            "3": 0.7591749569298205,
+            "4": 0.5558300685060035,
+            "5": 0.8035472990345484,
+            "6": 0.801608275433528,
+            "7": 0.7332615461073063
+          },
+          "pixel_change_rate": 0.20371117110845638,
+          "boundary_miou": 0.6213509006030171,
+          "boundary_miou_drop": 0.3786490993969829,
+          "mask_sha": "c9fbae9432bf127a9aa0120b55f1253eac04b43122977ac45fd7ec22828c9b28",
+          "file": "e46d76d90f4b8327820a690ff2b729bcbdcb32faa96e545be0e64f3ee5c78edb.npz",
+          "alias": "openearthmap_omission_L2_r6.npz",
+          "file_sha256": "e46d76d90f4b8327820a690ff2b729bcbdcb32faa96e545be0e64f3ee5c78edb"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.698087452551735,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.6794870231028491,
+            "1": 0.5861028637744069,
+            "2": 0.6282918862498935,
+            "3": 0.7729671979595965,
+            "4": 0.5681636350711677,
+            "5": 0.7761412206986879,
+            "6": 0.8539969517400758,
+            "7": 0.7195488418172024
+          },
+          "pixel_change_rate": 0.2015295089141424,
+          "boundary_miou": 0.6217864726819959,
+          "boundary_miou_drop": 0.37821352731800406,
+          "mask_sha": "673144b16b0d80084fcd6aa35c435e2ae56d221af43e881b257bc8b5e2fcb463",
+          "file": "58788fec5b39dcde22ec067539b996d69ac1077252b77b496eb3150d6a8c46a0.npz",
+          "alias": "openearthmap_omission_L2_r7.npz",
+          "file_sha256": "58788fec5b39dcde22ec067539b996d69ac1077252b77b496eb3150d6a8c46a0"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.6982475163346702,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7094742534581393,
+            "1": 0.5979658329890696,
+            "2": 0.6219195330693837,
+            "3": 0.752122571769878,
+            "4": 0.5467940509796639,
+            "5": 0.8065343002814864,
+            "6": 0.8444034683466791,
+            "7": 0.706766119783062
+          },
+          "pixel_change_rate": 0.2056415256838508,
+          "boundary_miou": 0.6320511759544682,
+          "boundary_miou_drop": 0.36794882404553175,
+          "mask_sha": "02e1576a05b20fa5af844903025c6e55f13da629d05cdc6b748b835f28db3331",
+          "file": "60b37281720bb402702c0881fff4e1aa3e3189ad855e219489b0be1321e13c78.npz",
+          "alias": "openearthmap_omission_L2_r8.npz",
+          "file_sha256": "60b37281720bb402702c0881fff4e1aa3e3189ad855e219489b0be1321e13c78"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.6864812117604608,
+        "1": 0.5793761083804312,
+        "2": 0.6432302034081967,
+        "3": 0.7592018401490801,
+        "4": 0.5415865472491787,
+        "5": 0.83449148534895,
+        "6": 0.8523305749464307,
+        "7": 0.7210891799382955
+      },
+      "pixel_change_rate": 0.2034480460260024,
+      "boundary_miou": 0.6186854411057755,
+      "boundary_miou_drop": 0.3813145588942245,
+      "all_realisations_within_tolerance": false
+    }
+  ],
+  "failed": [],
+  "c21": {
+    "w_L2_px": 24.0,
+    "d_px": 24,
+    "d_m": 12.0,
+    "d_2pct_px": 14
+  },
+  "wall_s": 1856.1960899829865
+}

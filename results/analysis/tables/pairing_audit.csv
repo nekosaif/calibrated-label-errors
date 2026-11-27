@@ -1,0 +1,97 @@
+block,arm,kind,n_clean,n_noisy,n_paired,n_unpaired,n_clean_queued,baseline,clean_blocks,setup_mismatch,mixed_cells
+A1,lr_mult=1,finished,2,0,0,0,0,,,0,0
+A1,main,finished,48,400,400,0,0,main x400,A1 x384; A2 x16,0,0
+A2,lr_mult=3,finished,2,0,0,0,0,,,0,0
+A2,main,finished,2,0,0,0,0,,,0,0
+A3,frozen_encoder=true,finished,30,30,30,0,0,frozen_encoder=true x30,A3 x30,0,0
+A4,train_subset=clean25,finished,50,0,0,0,0,,,0,0
+A5,val_labels=clean,finished,0,10,10,0,0,main x10,A1 x10,0,0
+A6,init=random,finished,10,20,20,0,0,init=random x20,A6 x20,0,0
+A6,init=random;lr_mult=3,finished,2,0,0,0,0,,,0,0
+A7,bands=rgb,finished,5,5,5,0,0,bands=rgb x5,A7 x5,0,0
+D1,core,finished,25,200,200,0,0,main x200,D1 x200,0,0
+D1,dec,finished,30,120,120,0,0,decoder=mask2former_lite x40; decoder=sam_lite x40; decoder=segformer_mlp x40,D1 x120,0,0
+D1,mlr,finished,10,40,40,0,0,lr_mult=0.3333 x20; lr_mult=1 x20,D1 x40,0,0
+D1,real,finished,0,25,25,0,0,main x25,D1 x25,0,0
+D2,core,finished,25,200,200,0,0,main x200,D2 x200,0,0
+D2,dec,finished,30,120,120,0,0,decoder=mask2former_lite x40; decoder=sam_lite x40; decoder=segformer_mlp x40,D2 x120,0,0
+D2,mlr,finished,10,40,40,0,0,lr_mult=0.3333 x20; lr_mult=1 x20,D2 x40,0,0
+D2,real,finished,0,25,25,0,0,main x25,D2 x25,0,0
+D3,core,finished,25,200,200,0,0,main x200,D3 x200,0,0
+D3,dec,finished,30,120,120,0,0,decoder=mask2former_lite x40; decoder=sam_lite x40; decoder=segformer_mlp x40,D3 x120,0,0
+D3,mlr,finished,10,40,40,0,0,lr_mult=0.3333 x20; lr_mult=1 x20,D3 x40,0,0
+D3,real,finished,0,25,25,0,0,train_subset=realcov x25,D3 x25,0,0
+D3,realcov,finished,25,0,0,0,0,,,0,0
+D4,core,finished,25,200,200,0,0,main x200,D4 x200,0,0
+D4,dec,finished,30,120,120,0,0,decoder=mask2former_lite x40; decoder=sam_lite x40; decoder=segformer_mlp x40,D4 x120,0,0
+D4,mlr,finished,10,40,40,0,0,lr_mult=0.3333 x20; lr_mult=1 x20,D4 x40,0,0
+D4,real,finished,0,25,25,0,0,main x25,D4 x25,0,0
+D5,core,finished,25,200,200,0,0,main x200,D5 x200,0,0
+D5,dec,finished,30,120,120,0,0,decoder=mask2former_lite x40; decoder=sam_lite x40; decoder=segformer_mlp x40,D5 x120,0,0
+D5,mlr,finished,10,40,40,0,0,lr_mult=0.3333 x20; lr_mult=1 x20,D5 x40,0,0
+D6,core,finished,25,200,200,0,0,main x200,D6 x200,0,0
+D6,dec,finished,30,120,120,0,0,decoder=mask2former_lite x40; decoder=sam_lite x40; decoder=segformer_mlp x40,D6 x120,0,0
+D6,mlr,finished,10,40,40,0,0,lr_mult=0.3333 x20; lr_mult=1 x20,D6 x40,0,0
+D6,real,finished,0,25,25,0,0,train_subset=realcov x25,D6 x25,0,0
+D6,realcov,finished,25,0,0,0,0,,,0,0
+D7,core,finished,25,200,200,0,0,main x200,D7 x200,0,0
+D7,dec,finished,30,120,120,0,0,decoder=mask2former_lite x40; decoder=sam_lite x40; decoder=segformer_mlp x40,D7 x120,0,0
+D7,mlr,finished,10,40,40,0,0,lr_mult=0.3333 x20; lr_mult=1 x20,D7 x40,0,0
+N1,N6 matched lr (lr_mult=0.3333),finished,2,0,0,0,0,,,0,0
+N1,lr_mult=3,finished,2,0,0,0,0,,,0,0
+N10,N10 matched lr (decoder=sam_lite;lr_mult=0.3333),finished,10,40,40,0,0,decoder=sam_lite;lr_mult=0.3333 x40,N10 x40,0,0
+N10,N10 matched lr (decoder=sam_lite;lr_mult=1),finished,10,40,40,0,0,decoder=sam_lite;lr_mult=1 x40,N10 x40,0,0
+N10,decoder=sam_lite,finished,50,400,400,0,0,decoder=sam_lite x400,N10 x400,0,0
+N11,N11 matched lr (decoder=mask2former_full;lr_mult=0.3333),finished,10,40,40,0,0,decoder=mask2former_full;lr_mult=0.3333 x40,N11 x40,0,0
+N11,N11 matched lr (decoder=mask2former_full;lr_mult=1),finished,10,40,40,0,0,decoder=mask2former_full;lr_mult=1 x40,N11 x40,0,0
+N11,decoder=mask2former_full,finished,50,400,400,0,0,decoder=mask2former_full x400,N11 x400,0,0
+N12,N12 matched lr (lr_mult=0.3333),finished,0,40,40,0,0,lr_mult=0.3333 x40,N1 x8; N6 x32,0,0
+N12,N12 matched lr (lr_mult=1),finished,0,40,40,0,0,lr_mult=1 x40,A1 x8; N8 x32,0,0
+N12,main,finished,0,200,200,0,0,main x200,A1 x192; A2 x8,0,0
+N13,main,finished,9,36,36,0,0,main x36,N13 x36,0,0
+N14,loss=bootstrap,finished,50,200,200,0,0,loss=bootstrap x200,N14 x200,0,0
+N14,loss=gce,finished,50,200,200,0,0,loss=gce x200,N14 x200,0,0
+N15,N15 matched lr (decoder=sam_pretrained;lr_mult=0.3333),finished,10,40,40,0,0,decoder=sam_pretrained;lr_mult=0.3333 x40,N15 x40,0,0
+N15,N15 matched lr (decoder=sam_pretrained;lr_mult=1),finished,10,40,40,0,0,decoder=sam_pretrained;lr_mult=1 x40,N15 x40,0,0
+N15,decoder=sam_pretrained,finished,50,400,400,0,0,decoder=sam_pretrained x400,N15 x400,0,0
+N16,main,finished,0,75,75,0,0,main x75,D1 x25; D2 x25; D4 x25,0,0
+N16,train_subset=realcov,finished,0,75,75,0,0,train_subset=realcov x75,D3 x25; D6 x50,0,0
+N18,main,finished,0,100,100,0,0,main x100,A1 x96; A2 x4,0,0
+N19,core,finished,140,1120,1120,0,0,init=random x280; main x840,N19 x1120,0,0
+N19,real,finished,0,100,100,0,0,init=random x15; init=random;train_subset=realcov x10; main x45; train_subset=realcov x30,N19 x100,0,0
+N19,realcov,finished,40,0,0,0,0,,,0,0
+N2,N6 matched lr (lr_mult=0.3333),finished,0,4,4,0,0,lr_mult=0.3333 x4,N1 x2; N6 x2,0,0
+N2,N8 matched lr (lr_mult=1),finished,0,4,4,0,0,lr_mult=1 x4,A1 x2; N8 x2,0,0
+N2,lr_mult=0.1111,finished,0,4,4,0,0,main x4,A1 x2; A2 x2,0,0
+N2,lr_mult=3,finished,0,4,4,0,0,main x4,A1 x4,0,0
+N20,t00,finished,20,40,40,0,0,frozen_encoder=true;layer_diag=true x20; frozen_encoder=true;layer_diag=true;lr_mult=1 x20,N20 x40,0,0
+N20,t06,finished,20,40,40,0,0,freeze_blocks=18;layer_diag=true x20; freeze_blocks=18;layer_diag=true;lr_mult=0.3333 x20,N20 x40,0,0
+N20,t12,finished,20,40,40,0,0,freeze_blocks=12;layer_diag=true x20; freeze_blocks=12;layer_diag=true;lr_mult=0.3333 x20,N20 x40,0,0
+N20,t24,finished,12,24,24,0,0,layer_diag=true x12; layer_diag=true;lr_mult=0.3333 x12,N20 x24,0,0
+N3,early_stopping=false,finished,0,4,4,0,0,main x4,A1 x4,0,0
+N3,early_stopping=false;frozen_encoder=true,finished,0,4,4,0,0,frozen_encoder=true x4,A3 x4,0,0
+N4,bands=rgb,finished,5,5,5,0,0,bands=rgb x5,N4 x5,0,0
+N5,main,finished,12,48,48,0,0,main x48,N5 x48,0,0
+N6,N6 matched lr (lr_mult=0.3333),finished,8,36,36,0,0,lr_mult=0.3333 x36,N1 x6; N6 x30,0,0
+N7,N7 matched lr (decoder=segformer_mlp;lr_mult=0.3333),finished,10,40,40,0,0,decoder=segformer_mlp;lr_mult=0.3333 x40,N7 x40,0,0
+N7,N7 matched lr (decoder=segformer_mlp;lr_mult=1),finished,10,40,40,0,0,decoder=segformer_mlp;lr_mult=1 x40,N7 x40,0,0
+N7,decoder=segformer_mlp,finished,50,400,400,0,0,decoder=segformer_mlp x400,N7 x400,0,0
+N8,N8 matched lr (lr_mult=0.3333),finished,30,120,120,0,0,lr_mult=0.3333 x120,N8 x120,0,0
+N8,N8 matched lr (lr_mult=1),finished,8,36,36,0,0,lr_mult=1 x36,A1 x6; N8 x30,0,0
+N9,N9 matched lr (decoder=mask2former_lite;lr_mult=0.3333),finished,10,40,40,0,0,decoder=mask2former_lite;lr_mult=0.3333 x40,N9 x40,0,0
+N9,N9 matched lr (decoder=mask2former_lite;lr_mult=1),finished,10,40,40,0,0,decoder=mask2former_lite;lr_mult=1 x40,N9 x40,0,0
+N9,decoder=mask2former_lite,finished,50,400,400,0,0,decoder=mask2former_lite x400,N9 x400,0,0
+S1,main,finished,25,25,25,0,0,main x25,S1 x25,0,0
+S2,class_weighted=true,finished,10,10,10,0,0,class_weighted=true x10,S2 x10,0,0
+S3,main,finished,10,80,80,0,0,main x80,S3 x80,0,0
+S3,train_subset=clean25,finished,10,0,0,0,0,,,0,0
+S4,main,finished,10,80,80,0,0,main x80,S4 x80,0,0
+S4,train_subset=clean25,finished,10,0,0,0,0,,,0,0
+S5,init=random,finished,8,80,80,0,0,init=random x80,S5 x64; S5lr x16,0,0
+S5,init=random;train_subset=clean25,finished,10,0,0,0,0,,,0,0
+S5lr,init=random,finished,2,0,0,0,0,,,0,0
+S5lr,init=random;lr_mult=1,finished,1,0,0,0,0,,,0,0
+S5lr,init=random;lr_mult=10,finished,2,0,0,0,0,,,0,0
+S5lr,init=random;lr_mult=3,finished,1,0,0,0,0,,,0,0
+S6,main,finished,10,80,80,0,0,main x80,S6 x80,0,0
+S6,train_subset=clean25,finished,10,0,0,0,0,,,0,0

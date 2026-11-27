@@ -1,0 +1,32 @@
+{
+  "burn_scars": {
+    "applied": true,
+    "applied_at": "2026-10-07T05:10:01+00:00",
+    "decided_at": "2026-10-07T05:10:01+00:00",
+    "jobs": {
+      "1": "a6-r50-burn-clean-s1-rand-lr1",
+      "3": "a6-r50-burn-clean-s1-rand-lr3"
+    },
+    "model": "resnet50",
+    "pick": "1",
+    "val_miou_clean_at_best_pts": {
+      "1": 82.81725110196972,
+      "3": 81.77686585826055
+    }
+  },
+  "flair2": {
+    "applied": true,
+    "applied_at": "2026-10-07T05:40:01+00:00",
+    "decided_at": "2026-10-07T05:40:01+00:00",
+    "jobs": {
+      "1": "a6-r50-flair-clean-s1-rand-lr1",
+      "3": "a6-r50-flair-clean-s1-rand-lr3"
+    },
+    "model": "resnet50",
+    "pick": "1",
+    "val_miou_clean_at_best_pts": {
+      "1": 43.27120388414162,
+      "3": 42.51969513205779
+    }
+  }
+}

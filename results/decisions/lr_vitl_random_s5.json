@@ -1,0 +1,36 @@
+{
+  "burn_scars": {
+    "applied": true,
+    "applied_at": "2026-10-08T13:20:01+00:00",
+    "decided_at": "2026-10-08T13:20:01+00:00",
+    "jobs": {
+      "1": "s5lr-vitr-burn-clean-s1-lr1",
+      "10": "s5lr-vitr-burn-clean-s1-lr10",
+      "3": "s5lr-vitr-burn-clean-s1-lr3"
+    },
+    "model": "vitl_random",
+    "pick": "1",
+    "val_miou_clean_at_best_pts": {
+      "1": 68.53877094474,
+      "10": 63.90597175831617,
+      "3": 66.67897135677363
+    }
+  },
+  "flair2": {
+    "applied": true,
+    "applied_at": "2026-10-08T13:20:01+00:00",
+    "decided_at": "2026-10-08T13:20:01+00:00",
+    "jobs": {
+      "1": "s5lr-vitr-flair-clean-s1-lr1",
+      "10": "s5lr-vitr-flair-clean-s1-lr10",
+      "3": "s5lr-vitr-flair-clean-s1-lr3"
+    },
+    "model": "vitl_random",
+    "pick": "3",
+    "val_miou_clean_at_best_pts": {
+      "1": 29.37781217570897,
+      "10": 30.21883598897729,
+      "3": 32.74511431111558
+    }
+  }
+}

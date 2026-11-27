@@ -1,0 +1,205 @@
+# written by the timing runs; minutes = wall of one ViT-L run measured with
+# single-job minutes; effective = minutes / concurrency_speedup (grid.yaml minutes are effective).
+epochs_per_run: 35
+lanes:
+  gb10-bf16:
+    burn_scars: 14.16
+    concurrency: 2
+    concurrency_speedup: 0.946
+    effective_minutes:
+      burn_scars: 14.16
+      flair2: 29.78
+    factors_measured:
+      dofa_l: 1.129
+      resnet50: 0.413
+      terramind_l: 0.808
+    flair2: 29.78
+    jobs:
+    - q0-gb10-bf16-dofa-flair-1
+    - q0-gb10-bf16-r50-burn-1
+    - q0-gb10-bf16-sat-burn-0
+    - q0-gb10-bf16-sat-burn-1
+    - q0-gb10-bf16-sat-burn-2
+    - q0-gb10-bf16-sat-flair-1
+    - q0-gb10-bf16-tm-burn-1
+    min: 3.0
+    n_copies: 2
+    overhead_s: 70.4
+    per_epoch_s:
+      dinov3_sat/burn_scars: 22.8
+      dinov3_sat/flair2: 37.9
+      dofa_l/flair2: 46.9
+      resnet50/burn_scars: 9.6
+      terramind_l/burn_scars: 18.4
+    sen1floods11: 7.08
+  h100-bf16:
+    burn_scars: 6.41
+    concurrency: 4
+    concurrency_speedup: 3.947
+    effective_minutes:
+      burn_scars: 1.62
+      flair2: 3.46
+    factors_measured:
+      dofa_l: 1.21
+      resnet50: 0.91
+      terramind_l: 0.923
+    flair2: 13.66
+    jobs:
+    - q0-h100-bf16-dofa-flair-1
+    - q0-h100-bf16-r50-burn-1
+    - q0-h100-bf16-sat-burn-0
+    - q0-h100-bf16-sat-burn-1
+    - q0-h100-bf16-sat-burn-2
+    - q0-h100-bf16-sat-burn-3
+    - q0-h100-bf16-sat-burn-4
+    - q0-h100-bf16-sat-flair-1
+    - q0-h100-bf16-tm-burn-1
+    min: 2.0
+    n_copies: 4
+    overhead_s: 48.5
+    per_epoch_s:
+      dinov3_sat/burn_scars: 9.9
+      dinov3_sat/flair2: 10.9
+      dofa_l/flair2: 17.1
+      resnet50/burn_scars: 9.2
+      terramind_l/burn_scars: 8.8
+    sen1floods11: 3.2
+  pro6000-bf16:
+    burn_scars: 2.79
+    concurrency: 3
+    concurrency_speedup: 1.089
+    effective_minutes:
+      burn_scars: 2.56
+      chesapeake: 95.43
+      flair2: 10.23
+    factors_measured:
+      dofa_l: 1.132
+      resnet50: 1.762
+      terramind_l: 1.518
+    flair2: 11.14
+    jobs:
+    - q0-pro6000-bf16-dofa-ches-1
+    - q0-pro6000-bf16-dofa-flair-1
+    - q0-pro6000-bf16-r50-burn-1
+    - q0-pro6000-bf16-r50-ches-1
+    - q0-pro6000-bf16-sat-burn-0
+    - q0-pro6000-bf16-sat-burn-1
+    - q0-pro6000-bf16-sat-burn-2
+    - q0-pro6000-bf16-sat-burn-3
+    - q0-pro6000-bf16-sat-ches-1
+    - q0-pro6000-bf16-sat-flair-1
+    - q0-pro6000-bf16-tm-burn-1
+    min: 2.0
+    n_copies: 3
+    overhead_s: 29.3
+    per_epoch_s:
+      dinov3_sat/burn_scars: 4.4
+      dinov3_sat/chesapeake: 169.8
+      dinov3_sat/flair2: 13.2
+      dofa_l/chesapeake: 234.2
+      dofa_l/flair2: 16.0
+      resnet50/burn_scars: 8.1
+      resnet50/chesapeake: 116.9
+      terramind_l/burn_scars: 6.8
+    sen1floods11: 1.39
+  rtx3080-bf16:
+    burn_scars: 8.35
+    concurrency: 1
+    concurrency_speedup: 1.0
+    effective_minutes:
+      burn_scars: 8.35
+    factors_measured:
+      resnet50: 0.539
+    jobs:
+    - q0-rtx3080-bf16-dofa-ches-1
+    - q0-rtx3080-bf16-dofa-flair-1
+    - q0-rtx3080-bf16-r50-burn-1
+    - q0-rtx3080-bf16-r50-ches-1
+    - q0-rtx3080-bf16-sat-burn-1
+    min: 2.0
+    n_copies: 1
+    overhead_s: 24.8
+    per_epoch_s:
+      dinov3_sat/burn_scars: 13.6
+      dofa_l/chesapeake: 20.4
+      dofa_l/flair2: 23.9
+      resnet50/burn_scars: 7.3
+      resnet50/chesapeake: 8.0
+    sen1floods11: 3.71
+  rtx3080ti-bf16:
+    burn_scars: 8.55
+    concurrency: 1
+    concurrency_speedup: 1.0
+    effective_minutes:
+      burn_scars: 8.55
+    factors_measured:
+      resnet50: 0.626
+    jobs:
+    - q0-rtx3080ti-bf16-dofa-flair-1
+    - q0-rtx3080ti-bf16-r50-burn-1
+    - q0-rtx3080ti-bf16-sat-burn-1
+    min: 2.0
+    n_copies: 1
+    overhead_s: 33.6
+    per_epoch_s:
+      dinov3_sat/burn_scars: 13.7
+      dofa_l/flair2: 24.4
+      resnet50/burn_scars: 8.7
+    sen1floods11: 3.8
+  rtx4090-bf16:
+    burn_scars: 4.0
+    concurrency: 1
+    concurrency_speedup: 1.0
+    effective_minutes:
+      burn_scars: 4.0
+      flair2: 9.83
+    factors_measured:
+      dofa_l: 1.128
+      resnet50: 0.704
+      terramind_l: 0.973
+    flair2: 9.83
+    jobs:
+    - q0-rtx4090-bf16-dofa-flair-1
+    - q0-rtx4090-bf16-r50-burn-1
+    - q0-rtx4090-bf16-sat-burn-1
+    - q0-rtx4090-bf16-sat-flair-1
+    - q0-rtx4090-bf16-tm-burn-1
+    min: 2.0
+    n_copies: 1
+    overhead_s: 16.6
+    per_epoch_s:
+      dinov3_sat/burn_scars: 6.4
+      dinov3_sat/flair2: 10.1
+      dofa_l/flair2: 12.6
+      resnet50/burn_scars: 4.5
+      terramind_l/burn_scars: 6.2
+    sen1floods11: 2.0
+  rtx5060ti-bf16:
+    burn_scars: 10.1
+    concurrency: 1
+    concurrency_speedup: 1.0
+    effective_minutes:
+      burn_scars: 10.1
+      flair2: 22.6
+    factors_measured:
+      dofa_l: 1.077
+      resnet50: 0.451
+      terramind_l: 0.917
+    flair2: 22.6
+    jobs:
+    - q0-rtx5060ti-bf16-dofa-flair-1
+    - q0-rtx5060ti-bf16-r50-burn-1
+    - q0-rtx5060ti-bf16-sat-burn-1
+    - q0-rtx5060ti-bf16-sat-flair-1
+    - q0-rtx5060ti-bf16-tm-burn-1
+    min: 2.0
+    n_copies: 1
+    overhead_s: 32.2
+    per_epoch_s:
+      dinov3_sat/burn_scars: 16.4
+      dinov3_sat/flair2: 27.8
+      dofa_l/flair2: 31.2
+      resnet50/burn_scars: 7.4
+      terramind_l/burn_scars: 15.1
+    sen1floods11: 5.05
+measured_at: '2026-11-08T18:54:25+00:00'

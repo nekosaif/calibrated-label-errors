@@ -1,0 +1,193 @@
+# Model x dataset pairs that neither the model YAML nor the dataset YAML covers (block N19). Read by the harness (geocv.config.pair_entry / apply_pair_entry) as if the rows
+# were written into the two YAMLs, and hashed into config_hash for THAT pair only. Both YAMLs are config_hash inputs of
+# finished and queued runs (D1..D7 on the extension datasets, S3..S6 on burn_scars / flair2), so editing them would move
+# those run ids; this file moves none (tests/harness/test_pairs.py checks every existing pair's hash).
+#
+# Harness keys (config.PAIR_HARNESS_KEYS; a change re-keys the pair's run ids):
+#   bands             dataset band ids in input order (configs/datasets/<d>.yaml all_bands); for the RGB-only encoders
+#                     (fixed_rgb) they must equal the dataset's rgb_bands
+#   from_pretrained   resnet50_ssl4eo only: the SSL4EO-S12 conv1 channel each input copies (null = fresh init)
+#   hparams.full      lr / batch
+# Documentation keys (not hashed): flag (in_domain | partial_bands | out_of_domain | no_pretraining), rate_source, note.
+#
+# Band rule: each encoder follows the core model of its kind on that dataset. Prithvi-EO-2.0 (an optical foundation
+# model like DOFA-L / TerraMind-L) takes the optical bands that have an HLS counterpart, as it does on FLAIR-2
+# (aerial NIR -> NIR_NARROW weights, configs/models/prithvi_300m_tl.yaml rename), and on SAR-only Kuro Siwo the SAR
+# bands DOFA-L and TerraMind-L take (VV, VH). SSL4EO ResNet-50 takes the ImageNet ResNet-50's band row of the dataset
+# (S4 rule: identical architecture, decoder and band set; only the pretraining differs), each channel mapped by
+# wavelength to an S2 band. ViT-L random and DINOv3 ConvNeXt-L read RGB like the DINOv3 pair (fixed_rgb; Kuro Siwo:
+# the SAR false colour [VV, VH, VV]).
+# Rate rule (the D-block rule of each dataset YAML for the core models): each encoder's own S-block rate and batch,
+# FLAIR-2's on the aerial / VHR datasets (chesapeake, enviroatlas, spacenet2, openearthmap), HLS Burn Scars' (= its
+# sen1floods11 row) on the S2 / SAR datasets (cloudsen12, dfc2020, kuro_siwo). vitl_random: its S5 picks
+# (results/decisions/lr_vitl_random_s5.json: x1 on burn_scars, x3 on flair2) times dinov3_sat's rate, written as the
+# lr itself so no N19 job carries an lr_mult.
+version: 1
+pairs:
+  prithvi_300m_tl:          # HLS pretraining bands: BLUE GREEN RED NIR_NARROW SWIR_1 SWIR_2 (30 m)
+    chesapeake:
+      bands: [blue, green, red, nir]
+      hparams: {full: {lr: 2.734e-5, batch: 8}}
+      flag: partial_bands
+      rate_source: configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)
+      note: NAIP 1 m RGBN; NIR (NIR_BROAD) loads the NIR_NARROW weights as on FLAIR-2; no SWIR
+    cloudsen12:
+      bands: [B02, B03, B04, B8A, B11, B12]
+      hparams: {full: {lr: 8.08e-6, batch: 8}}
+      flag: in_domain
+      rate_source: configs/models/prithvi_300m_tl.yaml hparams.full.burn_scars (S3)
+      note: S2 L2A, the six HLS bands (burn_scars choice on the GB-2 names)
+    dfc2020:
+      bands: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+      hparams: {full: {lr: 8.08e-6, batch: 8}}
+      flag: in_domain
+      rate_source: configs/models/prithvi_300m_tl.yaml hparams.full.burn_scars (S3)
+      note: S2 L1C top-of-atmosphere (HLS is surface reflectance), the six HLS bands; SAR not used (as DOFA-L, TerraMind-L)
+    enviroatlas:
+      bands: [blue, green, red, nir]
+      hparams: {full: {lr: 2.734e-5, batch: 8}}
+      flag: partial_bands
+      rate_source: configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)
+      note: NAIP 1 m RGBN, as chesapeake
+    spacenet2:
+      bands: [blue, green, red, nir1]
+      hparams: {full: {lr: 2.734e-5, batch: 8}}
+      flag: partial_bands
+      rate_source: configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)
+      note: WorldView-3 0.3 m; the TerraMind-L subset (NIR1 0.83 um loads the NIR_NARROW weights); no SWIR
+    kuro_siwo:
+      bands: [vv, vh]
+      hparams: {full: {lr: 8.08e-6, batch: 8}}
+      flag: out_of_domain
+      rate_source: configs/models/prithvi_300m_tl.yaml hparams.full.burn_scars (S3, = its sen1floods11 row)
+      note: S1 SAR VV, VH (the DOFA-L / TerraMind-L choice); no HLS band, so the patch embedding starts fresh
+    openearthmap:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 2.734e-5, batch: 8}}
+      flag: out_of_domain
+      rate_source: configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)
+      note: RGB only (0.25-0.5 m); three of six HLS bands load, no NIR or SWIR
+  resnet50_ssl4eo:          # SSL4EO-S12 MoCo, S2 L1C 13 bands B1..B12 (incl. B10)
+    chesapeake:
+      bands: [red, green, blue, nir]
+      from_pretrained: [B4, B3, B2, B8]
+      hparams: {full: {lr: 4.035736319701443e-05, batch: 16}}
+      flag: partial_bands
+      rate_source: configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)
+      note: resnet50's band row; NAIP RGBN -> S2 B4 B3 B2 B8 (as on FLAIR-2)
+    cloudsen12:
+      bands: [B02, B03, B04, B8A, B11, B12]
+      from_pretrained: [B2, B3, B4, B8A, B11, B12]
+      hparams: {full: {lr: 9.76507874703116e-05, batch: 8}}
+      flag: in_domain
+      rate_source: configs/models/resnet50_ssl4eo.yaml hparams.full.burn_scars (S4)
+      note: resnet50's band row; S2 L2A (pretraining was L1C)
+    dfc2020:
+      bands: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2, VV, VH]
+      from_pretrained: [B2, B3, B4, B8A, B11, B12, null, null]
+      hparams: {full: {lr: 9.76507874703116e-05, batch: 8}}
+      flag: partial_bands
+      rate_source: configs/models/resnet50_ssl4eo.yaml hparams.full.burn_scars (S4)
+      note: resnet50's band row (six S2 L1C bands + SAR); VV, VH get fresh conv1 slices
+    enviroatlas:
+      bands: [red, green, blue, nir]
+      from_pretrained: [B4, B3, B2, B8]
+      hparams: {full: {lr: 4.035736319701443e-05, batch: 16}}
+      flag: partial_bands
+      rate_source: configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)
+      note: as chesapeake
+    spacenet2:
+      bands: [coastal, blue, green, yellow, red, red_edge, nir1, nir2]
+      from_pretrained: [B1, B2, B3, null, B4, B5, B8, B8A]
+      hparams: {full: {lr: 4.035736319701443e-05, batch: 16}}
+      flag: partial_bands
+      rate_source: configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)
+      note: resnet50's band row (eight WorldView-3 bands) by wavelength (the dataset's model_band_names); yellow has no S2 band (fresh)
+    kuro_siwo:
+      bands: [vv, vh, dem]
+      from_pretrained: [null, null, null]
+      hparams: {full: {lr: 9.76507874703116e-05, batch: 8}}
+      flag: out_of_domain
+      rate_source: configs/models/resnet50_ssl4eo.yaml hparams.full.burn_scars (S4, = its sen1floods11 row)
+      note: resnet50's band row (VV, VH, DEM); no S2 band, so conv1 starts fresh and the rest of the network is pretrained
+    openearthmap:
+      bands: [red, green, blue]
+      from_pretrained: [B4, B3, B2]
+      hparams: {full: {lr: 4.035736319701443e-05, batch: 16}}
+      flag: out_of_domain
+      rate_source: configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)
+      note: RGB only; three of 13 S2 bands, no NIR or SWIR
+  vitl_random:              # random init (S5), RGB like the DINOv3 pair
+    chesapeake:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 6.051e-5, batch: 32}}
+      flag: no_pretraining
+      rate_source: dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32
+    cloudsen12:
+      bands: [B04, B03, B02]
+      hparams: {full: {lr: 6.82e-5, batch: 16}}
+      flag: no_pretraining
+      rate_source: dinov3_sat burn_scars rate 6.82e-5 x 1 (S5 pick on burn_scars), batch 16
+    dfc2020:
+      bands: [RED, GREEN, BLUE]
+      hparams: {full: {lr: 6.82e-5, batch: 16}}
+      flag: no_pretraining
+      rate_source: dinov3_sat burn_scars rate 6.82e-5 x 1 (S5 pick on burn_scars), batch 16
+    enviroatlas:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 6.051e-5, batch: 32}}
+      flag: no_pretraining
+      rate_source: dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32
+    spacenet2:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 6.051e-5, batch: 32}}
+      flag: no_pretraining
+      rate_source: dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32
+    kuro_siwo:
+      bands: [vv, vh, vv]
+      hparams: {full: {lr: 6.82e-5, batch: 16}}
+      flag: no_pretraining
+      rate_source: dinov3_sat burn_scars rate 6.82e-5 x 1 (S5 pick on burn_scars), batch 16
+      note: the SAR false colour of the DINOv3 pair
+    openearthmap:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 6.051e-5, batch: 32}}
+      flag: no_pretraining
+      rate_source: dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32
+  dinov3_convnext_l:        # DINOv3 ConvNeXt-L LVD-1689M (web images), RGB like the DINOv3 pair
+    chesapeake:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 8.481730635655304e-06, batch: 8}}
+      flag: in_domain
+      rate_source: configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)
+    cloudsen12:
+      bands: [B04, B03, B02]
+      hparams: {full: {lr: 1.8652171661766186e-05, batch: 32}}
+      flag: in_domain
+      rate_source: configs/models/dinov3_convnext_l.yaml hparams.full.burn_scars (S6)
+    dfc2020:
+      bands: [RED, GREEN, BLUE]
+      hparams: {full: {lr: 1.8652171661766186e-05, batch: 32}}
+      flag: in_domain
+      rate_source: configs/models/dinov3_convnext_l.yaml hparams.full.burn_scars (S6)
+    enviroatlas:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 8.481730635655304e-06, batch: 8}}
+      flag: in_domain
+      rate_source: configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)
+    spacenet2:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 8.481730635655304e-06, batch: 8}}
+      flag: in_domain
+      rate_source: configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)
+    kuro_siwo:
+      bands: [vv, vh, vv]
+      hparams: {full: {lr: 1.8652171661766186e-05, batch: 32}}
+      flag: out_of_domain
+      rate_source: configs/models/dinov3_convnext_l.yaml hparams.full.burn_scars (S6, = its sen1floods11 row)
+      note: the SAR false colour of the DINOv3 pair, ImageNet statistics
+    openearthmap:
+      bands: [red, green, blue]
+      hparams: {full: {lr: 8.481730635655304e-06, batch: 8}}
+      flag: in_domain
+      rate_source: configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)

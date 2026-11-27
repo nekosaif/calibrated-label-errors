@@ -1,0 +1,33 @@
+# TerraMind-1.0 large via TerraTorch terramind_v1_large, S2 modality only (bands selected from the pretrained set).
+name: terramind_l
+encoder:
+  registry: terratorch
+  id: terramind_v1_large
+  kwargs:
+    pretrained: true                   # ibm-esa-geospatial/TerraMind-1.0-large from the HF cache
+    merge_method: mean
+    img_size: 224
+  feature_format: tokens               # (B, N, D) per encoder block, no cls token (num_register_tokens=0)
+  embed_dims: [1024, 1024, 1024, 1024]
+  pyramid: learned
+  select_indices: [5, 11, 17, 23]      # TerraMind returns all 24 blocks; SelectIndices picks these
+  band_kwarg:
+    style: terramind                   # modalities=[modality], bands={modality: [names]}
+    modality: S2L2A                    # burn_scars HLS ~ S2 L2A surface reflectance; sen1floods11 is L1C -> override per dataset below
+    modality_by_dataset: {sen1floods11: S2L1C}
+  fixed_rgb: false
+normalisation:
+  scheme: dataset_zscore               # from the GB-2 TerraMind config
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:
+  full:
+    burn_scars: {lr: 7.45e-5, batch: 32}
+    flair2: {lr: 2.157e-5, batch: 32}
+    sen1floods11: {lr: 7.45e-5, batch: 32}    # no GB-2 value: burn_scars reused. VERIFY
+  frozen:
+    burn_scars: {lr: 1.07e-4, batch: 16}
+    flair2: {lr: 1.42e-4, batch: 32}
+    sen1floods11: {lr: 1.07e-4, batch: 16}
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: false

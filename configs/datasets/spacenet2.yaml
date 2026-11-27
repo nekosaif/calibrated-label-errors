@@ -1,0 +1,61 @@
+# GEO-Bench-2 SpaceNet 2 (geobench_v2.datasets.GeoBenchSpaceNet2; Van Etten et al. 2018, CC BY-SA 4.0), block D5 (added
+# 2026). WorldView-3 pansharpened 8-band at 0.3 m, building footprints, GB-2 split 5,186 / 1,461 / 2,961 chips
+# (650 px, centre-cropped to 512 by geocv.data.tiles). Train on the fixed seed-0 subset of 1,000 train / 250 validation
+# ids (configs/datasets/spacenet2_subset_1000_250.json), test on the 2,961 GB-2 test chips. No real pair: the RQ1 block at
+# DINOv3-SAT's native sub-metre satellite resolution, with shift and boundary as the documented footprint error types.
+# GB-2 mask: 0 no-data (-> ignore 255), 1 no-building -> 0, 2 building -> 1 (geocv.data.tiles GB2_LABEL_REMAP).
+name: spacenet2
+source: geobench_v2
+root: ${GEOCV_DATA}/spacenet2              # geobench_spacenet2.tortilla (43.4 GB)
+num_classes: 2
+ignore_index: 255
+class_names: [no_building, building]
+real_conditions: []
+tile_size: 512
+crop_size: 224
+n_tiles_per_axis: 3
+resolution_m: 0.3
+boundary_d_px: 3
+eval_batch_size: 8
+num_workers: 4
+
+all_bands: [coastal, blue, green, yellow, red, red_edge, nir1, nir2]   # GB-2 worldview modality (pan not used)
+rgb_bands: [red, green, blue]
+bands_per_model:
+  dinov3_sat: [red, green, blue]
+  dinov3_lvd: [red, green, blue]
+  dofa_l: [coastal, blue, green, yellow, red, red_edge, nir1, nir2]   # wavelength-conditioned: all eight MS bands
+  terramind_l: [blue, green, red, nir1]  # S2L2A modality subset BLUE, GREEN, RED, NIR_BROAD (WorldView NIR1 0.83 um)
+  resnet50: [coastal, blue, green, yellow, red, red_edge, nir1, nir2]
+model_band_names:
+  coastal: COASTAL_AEROSOL
+  blue: BLUE
+  green: GREEN
+  yellow: YELLOW
+  red: RED
+  red_edge: RED_EDGE_1
+  nir1: NIR_BROAD
+  nir2: NIR_NARROW
+# geobench_v2 GeoBenchSpaceNet2.normalization_stats (11-bit pansharpened counts).
+dataset_stats:
+  mean: {coastal: 298.7280578613281, blue: 358.0099182128906, green: 464.5103759765625, yellow: 419.947265625,
+         red: 333.60040283203125, red_edge: 408.66888427734375, nir1: 475.084228515625, nir2: 362.3487243652344}
+  std: {coastal: 106.97924041748047, blue: 148.18682861328125, green: 224.40948486328125, yellow: 225.79014587402344,
+        red: 194.02330017089844, red_edge: 208.45565795898438, nir1: 234.758544921875, nir2: 193.23211669921875}
+band_divisor: {coastal: 2047.0, blue: 2047.0, green: 2047.0, yellow: 2047.0, red: 2047.0, red_edge: 2047.0, nir1: 2047.0, nir2: 2047.0}
+hparams:                                   # GB-2 publishes SpaceNet 2 rates per backbone; until read from the GB-2 config the
+  full:                                    # FLAIR-2 (VHR) rates are reused. VERIFY_GB2
+    dinov3_sat: {lr: 2.017e-5, batch: 32}
+    dinov3_lvd: {lr: 2.017e-5, batch: 32}
+    dofa_l: {lr: 6.89e-6, batch: 8}
+    terramind_l: {lr: 2.157e-5, batch: 32}
+    resnet50: {lr: 1.96e-4, batch: 16}
+  frozen:
+    dinov3_sat: {lr: 4.49e-4, batch: 8}
+    dinov3_lvd: {lr: 4.49e-4, batch: 8}
+    dofa_l: {lr: 2.57e-4, batch: 8}
+    terramind_l: {lr: 1.42e-4, batch: 32}
+subsets:
+  train_val: configs/datasets/spacenet2_subset_1000_250.json
+  clean25: configs/datasets/subsets/spacenet2_clean25.txt
+  memcrops: configs/datasets/subsets/spacenet2_memcrops64.json

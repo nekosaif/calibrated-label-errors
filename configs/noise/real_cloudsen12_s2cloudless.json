@@ -1,0 +1,51 @@
+{
+  "dataset": "cloudsen12",
+  "condition": "s2cloudless",
+  "level": "REAL",
+  "noise_seed": 0,
+  "n_classes": 4,
+  "ignore_index": 255,
+  "n_tiles": 1250,
+  "n_tiles_dropped": 0,
+  "label_miou": 0.33074634750313253,
+  "per_class_iou": {
+    "0": 0.738929326238859,
+    "1": 0.5840560637736711,
+    "2": 0.0,
+    "3": 0.0
+  },
+  "flip_rate": 0.2648622222900391,
+  "boundary_d_px": 14,
+  "boundary_miou_drop": 0.8251463663759768,
+  "confusion_matrix": [
+    [
+      167663039,
+      13634437,
+      0,
+      0
+    ],
+    [
+      10962034,
+      73226908,
+      0,
+      0
+    ],
+    [
+      12606117,
+      20855995,
+      0,
+      0
+    ],
+    [
+      22034339,
+      6697131,
+      0,
+      0
+    ]
+  ],
+  "mask_sha": "f447043972dae4ea6ea3bec59987ec863cf2dfc021f44afee7e6528da77ddcab",
+  "file_sha256": "b958c0ad9e04eea5d98d3488a89807df2937c82c78cbd3f588c4543c3dbd7c07",
+  "file": "f447043972dae4ea6ea3bec59987ec863cf2dfc021f44afee7e6528da77ddcab.npz",
+  "grid_name": "masks/cloudsen12_s2cloudless_REAL_r0.npz",
+  "clean_mask_sha": "635a1f08c955b2ecf42e75959865494f6d1f1c0f136f02ec249e9e0854ae3153"
+}

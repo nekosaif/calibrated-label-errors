@@ -1,0 +1,781 @@
+{
+ "block": "N19",
+ "source": "configs/model_dataset_pairs.yaml",
+ "flags": {
+  "in_domain": "the sensor class the encoder was pretrained on, every input channel loads pretrained weights (S2-class multispectral for Prithvi-EO-2.0 / SSL4EO ResNet-50; true-colour RGB for DINOv3 ConvNeXt-L)",
+  "partial_bands": "part of the pretraining band set is present and loads weights (aerial / WorldView RGB + NIR into an S2 / HLS encoder), or input channels with fresh first-layer weights are added (SAR next to the optical bands, WorldView yellow)",
+  "out_of_domain": "no non-visible pretraining band is present (visible RGB only into an S2 / HLS encoder) or no input channel has a pretrained counterpart (SAR into an optical encoder, SAR false colour into an RGB one)",
+  "no_pretraining": "random init (vitl_random): no domain applies; the reference for what pretraining buys"
+ },
+ "pairs": [
+  {
+   "model": "prithvi_300m_tl",
+   "dataset": "chesapeake",
+   "flag": "partial_bands",
+   "input": [
+    "blue",
+    "green",
+    "red",
+    "nir"
+   ],
+   "model_bands": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 2.734e-05,
+   "batch": 8,
+   "rate_source": "configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)",
+   "note": "NAIP 1 m RGBN; NIR (NIR_BROAD) loads the NIR_NARROW weights as on FLAIR-2; no SWIR",
+   "jobs": 50
+  },
+  {
+   "model": "prithvi_300m_tl",
+   "dataset": "cloudsen12",
+   "flag": "in_domain",
+   "input": [
+    "B02",
+    "B03",
+    "B04",
+    "B8A",
+    "B11",
+    "B12"
+   ],
+   "model_bands": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW",
+    "SWIR_1",
+    "SWIR_2"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 8.08e-06,
+   "batch": 8,
+   "rate_source": "configs/models/prithvi_300m_tl.yaml hparams.full.burn_scars (S3)",
+   "note": "S2 L2A, the six HLS bands (burn_scars choice on the GB-2 names)",
+   "jobs": 50
+  },
+  {
+   "model": "prithvi_300m_tl",
+   "dataset": "dfc2020",
+   "flag": "in_domain",
+   "input": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW",
+    "SWIR_1",
+    "SWIR_2"
+   ],
+   "model_bands": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW",
+    "SWIR_1",
+    "SWIR_2"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 8.08e-06,
+   "batch": 8,
+   "rate_source": "configs/models/prithvi_300m_tl.yaml hparams.full.burn_scars (S3)",
+   "note": "S2 L1C top-of-atmosphere (HLS is surface reflectance), the six HLS bands; SAR not used (as DOFA-L, TerraMind-L)",
+   "jobs": 55
+  },
+  {
+   "model": "prithvi_300m_tl",
+   "dataset": "enviroatlas",
+   "flag": "partial_bands",
+   "input": [
+    "blue",
+    "green",
+    "red",
+    "nir"
+   ],
+   "model_bands": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 2.734e-05,
+   "batch": 8,
+   "rate_source": "configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)",
+   "note": "NAIP 1 m RGBN, as chesapeake",
+   "jobs": 50
+  },
+  {
+   "model": "prithvi_300m_tl",
+   "dataset": "spacenet2",
+   "flag": "partial_bands",
+   "input": [
+    "blue",
+    "green",
+    "red",
+    "nir1"
+   ],
+   "model_bands": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 2.734e-05,
+   "batch": 8,
+   "rate_source": "configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)",
+   "note": "WorldView-3 0.3 m; the TerraMind-L subset (NIR1 0.83 um loads the NIR_NARROW weights); no SWIR",
+   "jobs": 45
+  },
+  {
+   "model": "prithvi_300m_tl",
+   "dataset": "kuro_siwo",
+   "flag": "out_of_domain",
+   "input": [
+    "vv",
+    "vh"
+   ],
+   "model_bands": [
+    "VV",
+    "VH"
+   ],
+   "pretrained_channels": [
+    false,
+    false
+   ],
+   "lr": 8.08e-06,
+   "batch": 8,
+   "rate_source": "configs/models/prithvi_300m_tl.yaml hparams.full.burn_scars (S3, = its sen1floods11 row)",
+   "note": "S1 SAR VV, VH (the DOFA-L / TerraMind-L choice); no HLS band, so the patch embedding starts fresh",
+   "jobs": 55
+  },
+  {
+   "model": "prithvi_300m_tl",
+   "dataset": "openearthmap",
+   "flag": "out_of_domain",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 2.734e-05,
+   "batch": 8,
+   "rate_source": "configs/models/prithvi_300m_tl.yaml hparams.full.flair2 (S3)",
+   "note": "RGB only (0.25-0.5 m); three of six HLS bands load, no NIR or SWIR",
+   "jobs": 45
+  },
+  {
+   "model": "resnet50_ssl4eo",
+   "dataset": "chesapeake",
+   "flag": "partial_bands",
+   "input": [
+    "red",
+    "green",
+    "blue",
+    "nir"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE",
+    "NIR_BROAD"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 4.035736319701443e-05,
+   "batch": 16,
+   "rate_source": "configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)",
+   "note": "resnet50's band row; NAIP RGBN -> S2 B4 B3 B2 B8 (as on FLAIR-2)",
+   "jobs": 50
+  },
+  {
+   "model": "resnet50_ssl4eo",
+   "dataset": "cloudsen12",
+   "flag": "in_domain",
+   "input": [
+    "B02",
+    "B03",
+    "B04",
+    "B8A",
+    "B11",
+    "B12"
+   ],
+   "model_bands": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW",
+    "SWIR_1",
+    "SWIR_2"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 9.76507874703116e-05,
+   "batch": 8,
+   "rate_source": "configs/models/resnet50_ssl4eo.yaml hparams.full.burn_scars (S4)",
+   "note": "resnet50's band row; S2 L2A (pretraining was L1C)",
+   "jobs": 50
+  },
+  {
+   "model": "resnet50_ssl4eo",
+   "dataset": "dfc2020",
+   "flag": "partial_bands",
+   "input": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW",
+    "SWIR_1",
+    "SWIR_2",
+    "VV",
+    "VH"
+   ],
+   "model_bands": [
+    "BLUE",
+    "GREEN",
+    "RED",
+    "NIR_NARROW",
+    "SWIR_1",
+    "SWIR_2",
+    "VV",
+    "VH"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "lr": 9.76507874703116e-05,
+   "batch": 8,
+   "rate_source": "configs/models/resnet50_ssl4eo.yaml hparams.full.burn_scars (S4)",
+   "note": "resnet50's band row (six S2 L1C bands + SAR); VV, VH get fresh conv1 slices",
+   "jobs": 55
+  },
+  {
+   "model": "resnet50_ssl4eo",
+   "dataset": "enviroatlas",
+   "flag": "partial_bands",
+   "input": [
+    "red",
+    "green",
+    "blue",
+    "nir"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE",
+    "NIR_BROAD"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 4.035736319701443e-05,
+   "batch": 16,
+   "rate_source": "configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)",
+   "note": "as chesapeake",
+   "jobs": 50
+  },
+  {
+   "model": "resnet50_ssl4eo",
+   "dataset": "spacenet2",
+   "flag": "partial_bands",
+   "input": [
+    "coastal",
+    "blue",
+    "green",
+    "yellow",
+    "red",
+    "red_edge",
+    "nir1",
+    "nir2"
+   ],
+   "model_bands": [
+    "COASTAL_AEROSOL",
+    "BLUE",
+    "GREEN",
+    "YELLOW",
+    "RED",
+    "RED_EDGE_1",
+    "NIR_BROAD",
+    "NIR_NARROW"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "lr": 4.035736319701443e-05,
+   "batch": 16,
+   "rate_source": "configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)",
+   "note": "resnet50's band row (eight WorldView-3 bands) by wavelength (the dataset's model_band_names); yellow has no S2 band (fresh)",
+   "jobs": 45
+  },
+  {
+   "model": "resnet50_ssl4eo",
+   "dataset": "kuro_siwo",
+   "flag": "out_of_domain",
+   "input": [
+    "vv",
+    "vh",
+    "dem"
+   ],
+   "model_bands": [
+    "VV",
+    "VH",
+    "DEM"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 9.76507874703116e-05,
+   "batch": 8,
+   "rate_source": "configs/models/resnet50_ssl4eo.yaml hparams.full.burn_scars (S4, = its sen1floods11 row)",
+   "note": "resnet50's band row (VV, VH, DEM); no S2 band, so conv1 starts fresh and the rest of the network is pretrained",
+   "jobs": 55
+  },
+  {
+   "model": "resnet50_ssl4eo",
+   "dataset": "openearthmap",
+   "flag": "out_of_domain",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 4.035736319701443e-05,
+   "batch": 16,
+   "rate_source": "configs/models/resnet50_ssl4eo.yaml hparams.full.flair2 (S4)",
+   "note": "RGB only; three of 13 S2 bands, no NIR or SWIR",
+   "jobs": 45
+  },
+  {
+   "model": "vitl_random",
+   "dataset": "chesapeake",
+   "flag": "no_pretraining",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 6.051e-05,
+   "batch": 32,
+   "rate_source": "dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32",
+   "note": "",
+   "jobs": 50
+  },
+  {
+   "model": "vitl_random",
+   "dataset": "cloudsen12",
+   "flag": "no_pretraining",
+   "input": [
+    "B04",
+    "B03",
+    "B02"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 6.82e-05,
+   "batch": 16,
+   "rate_source": "dinov3_sat burn_scars rate 6.82e-5 x 1 (S5 pick on burn_scars), batch 16",
+   "note": "",
+   "jobs": 50
+  },
+  {
+   "model": "vitl_random",
+   "dataset": "dfc2020",
+   "flag": "no_pretraining",
+   "input": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 6.82e-05,
+   "batch": 16,
+   "rate_source": "dinov3_sat burn_scars rate 6.82e-5 x 1 (S5 pick on burn_scars), batch 16",
+   "note": "",
+   "jobs": 55
+  },
+  {
+   "model": "vitl_random",
+   "dataset": "enviroatlas",
+   "flag": "no_pretraining",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 6.051e-05,
+   "batch": 32,
+   "rate_source": "dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32",
+   "note": "",
+   "jobs": 50
+  },
+  {
+   "model": "vitl_random",
+   "dataset": "spacenet2",
+   "flag": "no_pretraining",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 6.051e-05,
+   "batch": 32,
+   "rate_source": "dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32",
+   "note": "",
+   "jobs": 45
+  },
+  {
+   "model": "vitl_random",
+   "dataset": "kuro_siwo",
+   "flag": "no_pretraining",
+   "input": [
+    "vv",
+    "vh",
+    "vv"
+   ],
+   "model_bands": [
+    "VV",
+    "VH",
+    "VV"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 6.82e-05,
+   "batch": 16,
+   "rate_source": "dinov3_sat burn_scars rate 6.82e-5 x 1 (S5 pick on burn_scars), batch 16",
+   "note": "the SAR false colour of the DINOv3 pair",
+   "jobs": 55
+  },
+  {
+   "model": "vitl_random",
+   "dataset": "openearthmap",
+   "flag": "no_pretraining",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    false,
+    false,
+    false
+   ],
+   "lr": 6.051e-05,
+   "batch": 32,
+   "rate_source": "dinov3_sat FLAIR-2 rate 2.017e-5 x 3 (S5 pick on flair2) = 6.051e-5, batch 32",
+   "note": "",
+   "jobs": 45
+  },
+  {
+   "model": "dinov3_convnext_l",
+   "dataset": "chesapeake",
+   "flag": "in_domain",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 8.481730635655304e-06,
+   "batch": 8,
+   "rate_source": "configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)",
+   "note": "",
+   "jobs": 50
+  },
+  {
+   "model": "dinov3_convnext_l",
+   "dataset": "cloudsen12",
+   "flag": "in_domain",
+   "input": [
+    "B04",
+    "B03",
+    "B02"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 1.8652171661766186e-05,
+   "batch": 32,
+   "rate_source": "configs/models/dinov3_convnext_l.yaml hparams.full.burn_scars (S6)",
+   "note": "",
+   "jobs": 50
+  },
+  {
+   "model": "dinov3_convnext_l",
+   "dataset": "dfc2020",
+   "flag": "in_domain",
+   "input": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 1.8652171661766186e-05,
+   "batch": 32,
+   "rate_source": "configs/models/dinov3_convnext_l.yaml hparams.full.burn_scars (S6)",
+   "note": "",
+   "jobs": 55
+  },
+  {
+   "model": "dinov3_convnext_l",
+   "dataset": "enviroatlas",
+   "flag": "in_domain",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 8.481730635655304e-06,
+   "batch": 8,
+   "rate_source": "configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)",
+   "note": "",
+   "jobs": 50
+  },
+  {
+   "model": "dinov3_convnext_l",
+   "dataset": "spacenet2",
+   "flag": "in_domain",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 8.481730635655304e-06,
+   "batch": 8,
+   "rate_source": "configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)",
+   "note": "",
+   "jobs": 45
+  },
+  {
+   "model": "dinov3_convnext_l",
+   "dataset": "kuro_siwo",
+   "flag": "out_of_domain",
+   "input": [
+    "vv",
+    "vh",
+    "vv"
+   ],
+   "model_bands": [
+    "VV",
+    "VH",
+    "VV"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 1.8652171661766186e-05,
+   "batch": 32,
+   "rate_source": "configs/models/dinov3_convnext_l.yaml hparams.full.burn_scars (S6, = its sen1floods11 row)",
+   "note": "the SAR false colour of the DINOv3 pair, ImageNet statistics",
+   "jobs": 55
+  },
+  {
+   "model": "dinov3_convnext_l",
+   "dataset": "openearthmap",
+   "flag": "in_domain",
+   "input": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "model_bands": [
+    "RED",
+    "GREEN",
+    "BLUE"
+   ],
+   "pretrained_channels": [
+    true,
+    true,
+    true
+   ],
+   "lr": 8.481730635655304e-06,
+   "batch": 8,
+   "rate_source": "configs/models/dinov3_convnext_l.yaml hparams.full.flair2 (S6)",
+   "note": "",
+   "jobs": 45
+  }
+ ]
+}

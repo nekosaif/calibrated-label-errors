@@ -1,0 +1,167 @@
+block,dataset,kind,arm,n_planned,n_analysed,n_pending,complete
+A1,burn_scars,main,lr_mult=1,1,1,0,True
+A1,burn_scars,main,main,224,224,0,True
+A1,flair2,main,lr_mult=1,1,1,0,True
+A1,flair2,main,main,224,224,0,True
+A2,burn_scars,main,lr_mult=3,1,1,0,True
+A2,burn_scars,main,main,1,1,0,True
+A2,flair2,main,lr_mult=3,1,1,0,True
+A2,flair2,main,main,1,1,0,True
+A3,burn_scars,main,frozen_encoder=true,30,30,0,True
+A3,flair2,main,frozen_encoder=true,30,30,0,True
+A4,burn_scars,main,train_subset=clean25,25,25,0,True
+A4,flair2,main,train_subset=clean25,25,25,0,True
+A5,burn_scars,main,val_labels=clean,5,5,0,True
+A5,flair2,main,val_labels=clean,5,5,0,True
+A6,burn_scars,main,init=random,15,15,0,True
+A6,burn_scars,main,init=random;lr_mult=3,1,1,0,True
+A6,flair2,main,init=random,15,15,0,True
+A6,flair2,main,init=random;lr_mult=3,1,1,0,True
+A7,burn_scars,main,bands=rgb,10,10,0,True
+D1,chesapeake,core,core,225,225,0,True
+D1,chesapeake,dec,dec,150,150,0,True
+D1,chesapeake,mlr,mlr,50,50,0,True
+D1,chesapeake,real,real,25,25,0,True
+D2,cloudsen12,core,core,225,225,0,True
+D2,cloudsen12,dec,dec,150,150,0,True
+D2,cloudsen12,mlr,mlr,50,50,0,True
+D2,cloudsen12,real,real,25,25,0,True
+D3,dfc2020,core,core,225,225,0,True
+D3,dfc2020,dec,dec,150,150,0,True
+D3,dfc2020,mlr,mlr,50,50,0,True
+D3,dfc2020,real,real,25,25,0,True
+D3,dfc2020,realcov,realcov,25,25,0,True
+D4,enviroatlas,core,core,225,225,0,True
+D4,enviroatlas,dec,dec,150,150,0,True
+D4,enviroatlas,mlr,mlr,50,50,0,True
+D4,enviroatlas,real,real,25,25,0,True
+D5,spacenet2,core,core,225,225,0,True
+D5,spacenet2,dec,dec,150,150,0,True
+D5,spacenet2,mlr,mlr,50,50,0,True
+D6,kuro_siwo,core,core,225,225,0,True
+D6,kuro_siwo,dec,dec,150,150,0,True
+D6,kuro_siwo,mlr,mlr,50,50,0,True
+D6,kuro_siwo,real,real,25,25,0,True
+D6,kuro_siwo,realcov,realcov,25,25,0,True
+D7,openearthmap,core,core,225,225,0,True
+D7,openearthmap,dec,dec,150,150,0,True
+D7,openearthmap,mlr,mlr,50,50,0,True
+N1,burn_scars,mlr,N6 matched lr (lr_mult=0.3333),1,1,0,True
+N1,burn_scars,main,lr_mult=3,1,1,0,True
+N1,flair2,mlr,N6 matched lr (lr_mult=0.3333),1,1,0,True
+N1,flair2,main,lr_mult=3,1,1,0,True
+N10,burn_scars,mlr,N10 matched lr (decoder=sam_lite;lr_mult=0.3333),25,25,0,True
+N10,burn_scars,mlr,N10 matched lr (decoder=sam_lite;lr_mult=1),25,25,0,True
+N10,burn_scars,main,decoder=sam_lite,225,225,0,True
+N10,flair2,mlr,N10 matched lr (decoder=sam_lite;lr_mult=0.3333),25,25,0,True
+N10,flair2,mlr,N10 matched lr (decoder=sam_lite;lr_mult=1),25,25,0,True
+N10,flair2,main,decoder=sam_lite,225,225,0,True
+N11,burn_scars,mlr,N11 matched lr (decoder=mask2former_full;lr_mult=0.3333),25,25,0,True
+N11,burn_scars,mlr,N11 matched lr (decoder=mask2former_full;lr_mult=1),25,25,0,True
+N11,burn_scars,main,decoder=mask2former_full,225,225,0,True
+N11,flair2,mlr,N11 matched lr (decoder=mask2former_full;lr_mult=0.3333),25,25,0,True
+N11,flair2,mlr,N11 matched lr (decoder=mask2former_full;lr_mult=1),25,25,0,True
+N11,flair2,main,decoder=mask2former_full,225,225,0,True
+N12,burn_scars,mlr,N12 matched lr (lr_mult=0.3333),20,20,0,True
+N12,burn_scars,mlr,N12 matched lr (lr_mult=1),20,20,0,True
+N12,burn_scars,main,main,100,100,0,True
+N12,flair2,mlr,N12 matched lr (lr_mult=0.3333),20,20,0,True
+N12,flair2,mlr,N12 matched lr (lr_mult=1),20,20,0,True
+N12,flair2,main,main,100,100,0,True
+N13,burn_scars,main,main,45,45,0,True
+N14,burn_scars,main,loss=bootstrap,125,125,0,True
+N14,burn_scars,main,loss=gce,125,125,0,True
+N14,flair2,main,loss=bootstrap,125,125,0,True
+N14,flair2,main,loss=gce,125,125,0,True
+N15,burn_scars,mlr,N15 matched lr (decoder=sam_pretrained;lr_mult=0.3333),25,25,0,True
+N15,burn_scars,mlr,N15 matched lr (decoder=sam_pretrained;lr_mult=1),25,25,0,True
+N15,burn_scars,main,decoder=sam_pretrained,225,225,0,True
+N15,flair2,mlr,N15 matched lr (decoder=sam_pretrained;lr_mult=0.3333),25,25,0,True
+N15,flair2,mlr,N15 matched lr (decoder=sam_pretrained;lr_mult=1),25,25,0,True
+N15,flair2,main,decoder=sam_pretrained,225,225,0,True
+N16,chesapeake,main,main,25,25,0,True
+N16,cloudsen12,main,main,25,25,0,True
+N16,dfc2020,main,train_subset=realcov,25,25,0,True
+N16,enviroatlas,main,main,25,25,0,True
+N16,kuro_siwo,main,train_subset=realcov,50,50,0,True
+N18,burn_scars,main,main,50,50,0,True
+N18,flair2,main,main,50,50,0,True
+N19,chesapeake,core,core,180,180,0,True
+N19,chesapeake,real,real,20,20,0,True
+N19,cloudsen12,core,core,180,180,0,True
+N19,cloudsen12,real,real,20,20,0,True
+N19,dfc2020,core,core,180,180,0,True
+N19,dfc2020,real,real,20,20,0,True
+N19,dfc2020,realcov,realcov,20,20,0,True
+N19,enviroatlas,core,core,180,180,0,True
+N19,enviroatlas,real,real,20,20,0,True
+N19,kuro_siwo,core,core,180,180,0,True
+N19,kuro_siwo,real,real,20,20,0,True
+N19,kuro_siwo,realcov,realcov,20,20,0,True
+N19,openearthmap,core,core,180,180,0,True
+N19,spacenet2,core,core,180,180,0,True
+N2,burn_scars,mlr,N6 matched lr (lr_mult=0.3333),2,2,0,True
+N2,burn_scars,mlr,N8 matched lr (lr_mult=1),2,2,0,True
+N2,burn_scars,main,lr_mult=0.1111,2,2,0,True
+N2,burn_scars,main,lr_mult=3,2,2,0,True
+N2,flair2,mlr,N6 matched lr (lr_mult=0.3333),2,2,0,True
+N2,flair2,mlr,N8 matched lr (lr_mult=1),2,2,0,True
+N2,flair2,main,lr_mult=0.1111,2,2,0,True
+N2,flair2,main,lr_mult=3,2,2,0,True
+N20,burn_scars,t00,t00,30,30,0,True
+N20,burn_scars,t06,t06,30,30,0,True
+N20,burn_scars,t12,t12,30,30,0,True
+N20,burn_scars,t24,t24,18,18,0,True
+N20,flair2,t00,t00,30,30,0,True
+N20,flair2,t06,t06,30,30,0,True
+N20,flair2,t12,t12,30,30,0,True
+N20,flair2,t24,t24,18,18,0,True
+N3,burn_scars,main,early_stopping=false,2,2,0,True
+N3,burn_scars,main,early_stopping=false;frozen_encoder=true,2,2,0,True
+N3,flair2,main,early_stopping=false,2,2,0,True
+N3,flair2,main,early_stopping=false;frozen_encoder=true,2,2,0,True
+N4,burn_scars,main,bands=rgb,10,10,0,True
+N5,burn_scars,main,main,30,30,0,True
+N5,flair2,main,main,30,30,0,True
+N6,burn_scars,mlr,N6 matched lr (lr_mult=0.3333),22,22,0,True
+N6,flair2,mlr,N6 matched lr (lr_mult=0.3333),22,22,0,True
+N7,burn_scars,mlr,N7 matched lr (decoder=segformer_mlp;lr_mult=0.3333),25,25,0,True
+N7,burn_scars,mlr,N7 matched lr (decoder=segformer_mlp;lr_mult=1),25,25,0,True
+N7,burn_scars,main,decoder=segformer_mlp,225,225,0,True
+N7,flair2,mlr,N7 matched lr (decoder=segformer_mlp;lr_mult=0.3333),25,25,0,True
+N7,flair2,mlr,N7 matched lr (decoder=segformer_mlp;lr_mult=1),25,25,0,True
+N7,flair2,main,decoder=segformer_mlp,225,225,0,True
+N8,burn_scars,mlr,N8 matched lr (lr_mult=0.3333),75,75,0,True
+N8,burn_scars,mlr,N8 matched lr (lr_mult=1),22,22,0,True
+N8,flair2,mlr,N8 matched lr (lr_mult=0.3333),75,75,0,True
+N8,flair2,mlr,N8 matched lr (lr_mult=1),22,22,0,True
+N9,burn_scars,mlr,N9 matched lr (decoder=mask2former_lite;lr_mult=0.3333),25,25,0,True
+N9,burn_scars,mlr,N9 matched lr (decoder=mask2former_lite;lr_mult=1),25,25,0,True
+N9,burn_scars,main,decoder=mask2former_lite,225,225,0,True
+N9,flair2,mlr,N9 matched lr (decoder=mask2former_lite;lr_mult=0.3333),25,25,0,True
+N9,flair2,mlr,N9 matched lr (decoder=mask2former_lite;lr_mult=1),25,25,0,True
+N9,flair2,main,decoder=mask2former_lite,225,225,0,True
+S1,sen1floods11,main,main,50,50,0,True
+S2,flair2,main,class_weighted=true,20,20,0,True
+S3,burn_scars,main,main,45,45,0,True
+S3,burn_scars,main,train_subset=clean25,5,5,0,True
+S3,flair2,main,main,45,45,0,True
+S3,flair2,main,train_subset=clean25,5,5,0,True
+S4,burn_scars,main,main,45,45,0,True
+S4,burn_scars,main,train_subset=clean25,5,5,0,True
+S4,flair2,main,main,45,45,0,True
+S4,flair2,main,train_subset=clean25,5,5,0,True
+S5,burn_scars,main,init=random,44,44,0,True
+S5,burn_scars,main,init=random;train_subset=clean25,5,5,0,True
+S5,flair2,main,init=random,44,44,0,True
+S5,flair2,main,init=random;train_subset=clean25,5,5,0,True
+S5lr,burn_scars,main,init=random,1,1,0,True
+S5lr,burn_scars,main,init=random;lr_mult=10,1,1,0,True
+S5lr,burn_scars,main,init=random;lr_mult=3,1,1,0,True
+S5lr,flair2,main,init=random,1,1,0,True
+S5lr,flair2,main,init=random;lr_mult=1,1,1,0,True
+S5lr,flair2,main,init=random;lr_mult=10,1,1,0,True
+S6,burn_scars,main,main,45,45,0,True
+S6,burn_scars,main,train_subset=clean25,5,5,0,True
+S6,flair2,main,main,45,45,0,True
+S6,flair2,main,train_subset=clean25,5,5,0,True

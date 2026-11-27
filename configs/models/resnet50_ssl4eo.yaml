@@ -1,0 +1,70 @@
+# ResNet-50 UNet, SSL4EO-S12 MoCo-v3 Sentinel-2 init (stretch block S4).
+# Second controlled pair at CNN scale: identical architecture, decoder, recipe and band set to
+# configs/models/resnet50.yaml (ImageNet a1_in1k); only the pretraining (data + SSL method) differs.
+# Weights: torchgeo ResNet50_Weights.SENTINEL2_ALL_MOCO, fetched by torchgeo into
+# $TORCH_HOME/hub/checkpoints (TORCH_HOME=~/hf/torch); file sha256 / size in env/hf_revisions.txt.
+# Alternative (not run): ResNet50_Weights.SENTINEL2_ALL_DINO (GB-2: burn 89.3 vs MoCo 88.9; FLAIR-2
+# 42.3 vs MoCo 44.9). Switching = change pretrained_weights.enum + hparams to GB-2's DINO row
+# (burn 4.990e-5/32, FLAIR-2 1.491e-4/16), which re-keys every S4 run_id.
+name: resnet50_ssl4eo
+encoder:
+  registry: timm
+  id: resnet50                         # timm architecture only; weights come from pretrained_weights below
+  kwargs:
+    features_only: true
+    out_indices: [1, 2, 3, 4]          # strides 4/8/16/32, channels 256/512/1024/2048 (as resnet50)
+  feature_format: nchw
+  embed_dims: [256, 512, 1024, 2048]
+  pyramid: none
+  band_kwarg: {style: in_chans}        # conv1 built with in_chans=len(bands), then filled by channel selection
+  fixed_rgb: false
+  # Built with timm pretrained=False, then the torchgeo state dict is loaded strictly; conv1.weight is
+  # assembled per input channel from input_adaptation (models/encoders.py). No 3->N averaging/repeat.
+  pretrained_weights:
+    source: torchgeo
+    enum: ResNet50_Weights.SENTINEL2_ALL_MOCO
+    file: resnet50_sentinel2_all_moco-df8b932e.pth
+    sha256: df8b932e2a23a0773febedf3f650aa7d342b805f7876ca5ed6b139d7245d7c09
+    first_conv: conv1.weight
+
+# Channel-selection first-conv adaptation. pretrained_bands is the conv1 input order of the checkpoint
+# (torchgeo _sentinel2_toa_bands = SSL4EO-S12 13-band L1C order, verified in torchgeo/models/resnet.py).
+# Per dataset: `bands` = dataset bands in input order (same set as resnet50's row in the dataset YAML;
+# kept here so the dataset YAMLs - config_hash inputs of every existing model - stay untouched) and
+# `from_pretrained` = the checkpoint channel each input channel copies (null = keep the fresh
+# Kaiming-initialised slice, i.e. random init).
+input_adaptation:
+  scheme: select_pretrained_channels
+  pretrained_bands: [B1, B2, B3, B4, B5, B6, B7, B8, B8A, B9, B10, B11, B12]
+  by_dataset:
+    burn_scars:                        # HLS bands share S2 wavelengths: B02/B03/B04/B8A/B11/B12 = S2 B2/B3/B4/B8A/B11/B12
+      bands:           [B02, B03, B04, B8A, B11, B12]
+      from_pretrained: [B2,  B3,  B4,  B8A, B11, B12]
+    flair2:                            # aerial R,G,B,NIR -> S2 B4,B3,B2,B8 (broad NIR, 0.842 um); elevation has no S2 band
+      bands:           [red, green, blue, nir, elevation]
+      from_pretrained: [B4,  B3,    B2,   B8,  null]
+    sen1floods11:                      # S2 L1C, all 13 bands in SSL4EO order (not part of S4; for completeness)
+      bands: [COASTAL_AEROSOL, BLUE, GREEN, RED, RED_EDGE_1, RED_EDGE_2, RED_EDGE_3, NIR_BROAD, NIR_NARROW,
+              WATER_VAPOR, CIRRUS, SWIR_1, SWIR_2]
+      from_pretrained: [B1, B2, B3, B4, B5, B6, B7, B8, B8A, B9, B10, B11, B12]
+
+normalisation:
+  # torchgeo documents raw S2 L1C DN / 10000 (reflectance, no per-band standardisation) for these weights
+  # (_ssl4eo_s12_transforms_s2_10k). We use the GB-2 per-band dataset z-score instead, as resnet50 does:
+  # (1) the pair must differ only in init, (2) GB-2's SSL4EO rows run through the same GB-2 datamodule
+  # normalisation as its other backbones, (3) FLAIR-2 is 8-bit aerial + elevation in metres, which has no
+  # /10000 reflectance counterpart. The z-score is a per-band affine map; bn1 in train mode absorbs the
+  # global scale/offset, and full fine-tuning absorbs the per-band reweighting. VERIFY vs GB-2 config.
+  scheme: dataset_zscore
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:
+  # GB-2 HPO values of ssl4eos12_resnet50_sentinel2_all_moco (results/geobench2/main_full_ft.csv,
+  # unrounded), not resnet50's: GB-2 tuned lr/batch per backbone, and C4 takes GB-2's per-model values.
+  full:
+    burn_scars: {lr: 9.76507874703116e-05, batch: 8}
+    flair2: {lr: 4.035736319701443e-05, batch: 16}
+    sen1floods11: {lr: 9.76507874703116e-05, batch: 8}   # no GB-2 value (S1F not in GB-2): burn_scars reused. VERIFY
+  frozen: {}                           # no frozen-encoder arm
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: false               # random init is A6's resnet50 arm; S4 has none

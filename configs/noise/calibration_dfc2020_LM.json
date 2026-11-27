@@ -1,0 +1,202 @@
+{
+  "dataset": "dfc2020",
+  "n_classes": 8,
+  "ignore_index": 255,
+  "n_tiles": 915,
+  "tile_shape": [
+    256,
+    256
+  ],
+  "boundary_d_px": 7,
+  "targets": {
+    "LM": 0.6749
+  },
+  "tolerance": 0.01,
+  "calibrated_on_noise_seed": 1,
+  "realisations": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "clean_mask_sha": "22ec87f10ce802ec1b50fffecdd477423478241a5c1a97b0250e59974d87c181",
+  "type_params": {},
+  "tiles_from": "configs/datasets/subsets/dfc2020_realcov.json",
+  "knob_max": {
+    "coarse": 256.0
+  },
+  "entries": [
+    {
+      "type": "coarse",
+      "target": 0.6749,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 24.90625,
+      "params": {},
+      "achieved_miou": 0.6755628673694802,
+      "converged": true,
+      "bisection_iters": 5,
+      "history": [
+        {
+          "knob": 1.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 256.0,
+          "miou": 0.5691520030722859
+        },
+        {
+          "knob": 128.5,
+          "miou": 0.5943483231370383
+        },
+        {
+          "knob": 64.75,
+          "miou": 0.6253080416036697
+        },
+        {
+          "knob": 32.875,
+          "miou": 0.6601324850433825
+        },
+        {
+          "knob": 16.9375,
+          "miou": 0.6992480043961642
+        },
+        {
+          "knob": 24.90625,
+          "miou": 0.6755628673694802
+        }
+      ],
+      "level": "LM",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6755628673694802,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7125395393977642,
+            "1": 0.4743051467632084,
+            "2": 0.5338409863001107,
+            "3": 0.705037791249045,
+            "4": 0.7362648496050735,
+            "5": 0.6452712272501947,
+            "6": 0.6386505100603055,
+            "7": 0.9585928883301396
+          },
+          "pixel_change_rate": 0.1362393572030823,
+          "boundary_miou": 0.25870275482139266,
+          "boundary_miou_drop": 0.7412972451786073,
+          "mask_sha": "84e9ebd32e60c2cf17220f2743e2c5ef02240a3cd8a328889f14601bbdcf9dad",
+          "file": "0ff3388ec55fb1ad309616b422000baf5a48d0d72429f6aede927c5c95de5675.npz",
+          "alias": "dfc2020_coarse_LM_r1.npz",
+          "file_sha256": "0ff3388ec55fb1ad309616b422000baf5a48d0d72429f6aede927c5c95de5675"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.6755565226706817,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7119954764259276,
+            "1": 0.47396970958466667,
+            "2": 0.5342828465503487,
+            "3": 0.7056058846712355,
+            "4": 0.7364642111659433,
+            "5": 0.6455288258007582,
+            "6": 0.6378566514408166,
+            "7": 0.9587485757257559
+          },
+          "pixel_change_rate": 0.13615140654350238,
+          "boundary_miou": 0.2578053082203575,
+          "boundary_miou_drop": 0.7421946917796425,
+          "mask_sha": "2c794f28e97e97de114a3e6605ac4f81641984433897988aa2355022f989cbe8",
+          "file": "e2441f7c685ff1e8bbfcb7da559e70c739b724d24704f3a4bf5fb4b80f58bc6c.npz",
+          "alias": "dfc2020_coarse_LM_r2.npz",
+          "file_sha256": "e2441f7c685ff1e8bbfcb7da559e70c739b724d24704f3a4bf5fb4b80f58bc6c"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6758287074245081,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7126940227661365,
+            "1": 0.4739919473442395,
+            "2": 0.5341377139487573,
+            "3": 0.7053949164280715,
+            "4": 0.7365462243539126,
+            "5": 0.6450026588817503,
+            "6": 0.6398453738680934,
+            "7": 0.9590168018051036
+          },
+          "pixel_change_rate": 0.1360959746147114,
+          "boundary_miou": 0.2585450170106445,
+          "boundary_miou_drop": 0.7414549829893555,
+          "mask_sha": "34a614652c513df9c8431d377587c481fbc5f5b3d7eb3b8a6f9d89a1dff4e0c8",
+          "file": "2102531225b2ddb97fe7bac2b0162bb9b17646e9b989657f3b84291fde206f3b.npz",
+          "alias": "dfc2020_coarse_LM_r3.npz",
+          "file_sha256": "2102531225b2ddb97fe7bac2b0162bb9b17646e9b989657f3b84291fde206f3b"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6755900608535581,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7135073628645897,
+            "1": 0.4737541364607294,
+            "2": 0.5342671162988284,
+            "3": 0.7052735626215277,
+            "4": 0.7363673327675255,
+            "5": 0.644466139653871,
+            "6": 0.6383029312397671,
+            "7": 0.9587819049216257
+          },
+          "pixel_change_rate": 0.1361202886195782,
+          "boundary_miou": 0.25873264518982747,
+          "boundary_miou_drop": 0.7412673548101725,
+          "mask_sha": "5d03ae69f24b0ef79d8a68a09f7c2d95ff481e380ec06af2b4d69d877f633c74",
+          "file": "a6ea98eb40bf583f4893cd9d38d623faa3c97e52a8c077521a89646c7fc9c2bf.npz",
+          "alias": "dfc2020_coarse_LM_r4.npz",
+          "file_sha256": "a6ea98eb40bf583f4893cd9d38d623faa3c97e52a8c077521a89646c7fc9c2bf"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6755483762043566,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7129079800291771,
+            "1": 0.4733438178426157,
+            "2": 0.5340341676674679,
+            "3": 0.7051463373986605,
+            "4": 0.7364048027381476,
+            "5": 0.6452070406483474,
+            "6": 0.6382570850549643,
+            "7": 0.9590857782554718
+          },
+          "pixel_change_rate": 0.13615665956924522,
+          "boundary_miou": 0.2584826558422786,
+          "boundary_miou_drop": 0.7415173441577214,
+          "mask_sha": "cf0db59785e60757710294f4795da314e138db3a3ee4acd41635aa0afd4dc7d3",
+          "file": "8bd2197122bc6f08ea939a8b76aede42d6664bf8641b60f7f59831e8ae6f8ede.npz",
+          "alias": "dfc2020_coarse_LM_r5.npz",
+          "file_sha256": "8bd2197122bc6f08ea939a8b76aede42d6664bf8641b60f7f59831e8ae6f8ede"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.7125395393977642,
+        "1": 0.4743051467632084,
+        "2": 0.5338409863001107,
+        "3": 0.705037791249045,
+        "4": 0.7362648496050735,
+        "5": 0.6452712272501947,
+        "6": 0.6386505100603055,
+        "7": 0.9585928883301396
+      },
+      "pixel_change_rate": 0.1362393572030823,
+      "boundary_miou": 0.25870275482139266,
+      "boundary_miou_drop": 0.7412972451786073,
+      "all_realisations_within_tolerance": true
+    }
+  ],
+  "failed": [],
+  "wall_s": 49.92965221405029
+}

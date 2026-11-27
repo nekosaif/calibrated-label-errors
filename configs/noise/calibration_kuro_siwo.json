@@ -1,0 +1,1551 @@
+{
+  "dataset": "kuro_siwo",
+  "n_classes": 3,
+  "ignore_index": 255,
+  "n_tiles": 1250,
+  "tile_shape": [
+    224,
+    224
+  ],
+  "boundary_d_px": 6,
+  "targets": {
+    "L1": 0.85,
+    "L2": 0.7
+  },
+  "tolerance": 0.01,
+  "calibrated_on_noise_seed": 1,
+  "realisations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "clean_mask_sha": "c8bc7ca78826bf3e236481e5f3ab62a21bf29cc395d8bd095c79eddebc1f9f32",
+  "type_params": {},
+  "entries": [
+    {
+      "type": "shift",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 4.8125,
+      "params": {},
+      "achieved_miou": 0.8454687968176097,
+      "converged": true,
+      "bisection_iters": 8,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 112.0,
+          "miou": 0.5671717577229977
+        },
+        {
+          "knob": 56.0,
+          "miou": 0.6126326897635506
+        },
+        {
+          "knob": 28.0,
+          "miou": 0.6701824127864046
+        },
+        {
+          "knob": 14.0,
+          "miou": 0.7350345068941064
+        },
+        {
+          "knob": 7.0,
+          "miou": 0.8068817287013458
+        },
+        {
+          "knob": 3.5,
+          "miou": 0.8778964645067671
+        },
+        {
+          "knob": 5.25,
+          "miou": 0.8373397716622891
+        },
+        {
+          "knob": 4.375,
+          "miou": 0.856867372692199
+        },
+        {
+          "knob": 4.8125,
+          "miou": 0.8454687968176097
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8454687968176097,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9728888471261524,
+            "1": 0.8020563379674255,
+            "2": 0.7614612053592512
+          },
+          "pixel_change_rate": 0.027697291195207144,
+          "boundary_miou": 0.5478479549493637,
+          "boundary_miou_drop": 0.45215204505063633,
+          "mask_sha": "b75647d8d52d3f8f57fb4c19068a8ab0dfc3197dc000bd977c41a59050d8cfed",
+          "file": "9995a26f4d44967f3a7bb33d83201568ed3492ca44d06cc387d145b4d8b9effe.npz",
+          "alias": "kuro_siwo_shift_L1_r1.npz",
+          "file_sha256": "9995a26f4d44967f3a7bb33d83201568ed3492ca44d06cc387d145b4d8b9effe"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8465446418736979,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9730209799199004,
+            "1": 0.8031126909901817,
+            "2": 0.7635002547110115
+          },
+          "pixel_change_rate": 0.027498462064146023,
+          "boundary_miou": 0.551794930380877,
+          "boundary_miou_drop": 0.448205069619123,
+          "mask_sha": "e39eb6fc80d7652347bac77cd8526d84a8bfa6932dcc4ebf6da48a488419765f",
+          "file": "0e854ecf7b1747cae9befd2d04e523625f1fcf81a9ce0feb8bbb50f14ac2f46c.npz",
+          "alias": "kuro_siwo_shift_L1_r2.npz",
+          "file_sha256": "0e854ecf7b1747cae9befd2d04e523625f1fcf81a9ce0feb8bbb50f14ac2f46c"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8473012836337926,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9733380453321849,
+            "1": 0.8027908981210136,
+            "2": 0.7657749074481791
+          },
+          "pixel_change_rate": 0.027250023147441745,
+          "boundary_miou": 0.5536900056080934,
+          "boundary_miou_drop": 0.44630999439190655,
+          "mask_sha": "f1c22e45eae255607b25907eb045dbf9710a1395f874dbbcdc360e6a8c8aba1a",
+          "file": "b3abc6c9e1108912b0307198a84122ca9aa3ff0cf81e21b6f86a0e0543bb8eca.npz",
+          "alias": "kuro_siwo_shift_L1_r3.npz",
+          "file_sha256": "b3abc6c9e1108912b0307198a84122ca9aa3ff0cf81e21b6f86a0e0543bb8eca"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8476712313915608,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9732579955023141,
+            "1": 0.8061270798222535,
+            "2": 0.7636286188501148
+          },
+          "pixel_change_rate": 0.02730881391208535,
+          "boundary_miou": 0.5531717096548473,
+          "boundary_miou_drop": 0.4468282903451527,
+          "mask_sha": "374451dfea873db4a4ef7638fa2a72c128fb4139dcb35cc794f44d7f30828b02",
+          "file": "8610055552fd0bf86c4f27809c66cf2709ddd7e0ef8028d5455cafeaa18bdb16.npz",
+          "alias": "kuro_siwo_shift_L1_r4.npz",
+          "file_sha256": "8610055552fd0bf86c4f27809c66cf2709ddd7e0ef8028d5455cafeaa18bdb16"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.8490886924320419,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9736199086835128,
+            "1": 0.8071473767716729,
+            "2": 0.76649879184094
+          },
+          "pixel_change_rate": 0.026969296433792516,
+          "boundary_miou": 0.5572492963654903,
+          "boundary_miou_drop": 0.44275070363450975,
+          "mask_sha": "b3ccaa0e3a3eb01194d4aec9aeb47d7fb48158b341a913bae42ead841e4d9f59",
+          "file": "6be25e04217695012e58ef6bcbde592d945576291a327d3304b7ae58e9ccb47a.npz",
+          "alias": "kuro_siwo_shift_L1_r5.npz",
+          "file_sha256": "6be25e04217695012e58ef6bcbde592d945576291a327d3304b7ae58e9ccb47a"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8470715688041967,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9729764589359335,
+            "1": 0.8059161332516616,
+            "2": 0.762322114224995
+          },
+          "pixel_change_rate": 0.027527662452223566,
+          "boundary_miou": 0.5525046350743538,
+          "boundary_miou_drop": 0.44749536492564623,
+          "mask_sha": "02a9e489c6820d9bde70e158a3d9a36bc2328ba764c55e2dcb6553e12e42a282",
+          "file": "8c825a20fe73c90de14f0c976b3277adeac7166126b038c5f20d744186bc1edd.npz",
+          "alias": "kuro_siwo_shift_L1_r6.npz",
+          "file_sha256": "8c825a20fe73c90de14f0c976b3277adeac7166126b038c5f20d744186bc1edd"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8462456875089227,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9732970623898676,
+            "1": 0.8011204192935893,
+            "2": 0.7643195808433111
+          },
+          "pixel_change_rate": 0.027368384653705984,
+          "boundary_miou": 0.5511920668934399,
+          "boundary_miou_drop": 0.4488079331065601,
+          "mask_sha": "ad8cdfa33c17f19b34797154ee8586f83763b57b53730c418704ac3d120a6899",
+          "file": "b7fdb14977a6e872f1457dd5d480fe920fe382539771ab3a94aa644785672a9f.npz",
+          "alias": "kuro_siwo_shift_L1_r7.npz",
+          "file_sha256": "b7fdb14977a6e872f1457dd5d480fe920fe382539771ab3a94aa644785672a9f"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.8465768499034075,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9730602863115315,
+            "1": 0.8037967284428073,
+            "2": 0.7628735349558837
+          },
+          "pixel_change_rate": 0.027494562179260874,
+          "boundary_miou": 0.5505933424183923,
+          "boundary_miou_drop": 0.4494066575816077,
+          "mask_sha": "f31b9bc8f72627371672a33936fc441f0409396d03009da8a36f697a4c005ac4",
+          "file": "23c0a636aee9632a51d6ce8cb6d8cd7605f52864c8cfeae27e615123bb75e33a.npz",
+          "alias": "kuro_siwo_shift_L1_r8.npz",
+          "file_sha256": "23c0a636aee9632a51d6ce8cb6d8cd7605f52864c8cfeae27e615123bb75e33a"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9728888471261524,
+        "1": 0.8020563379674255,
+        "2": 0.7614612053592512
+      },
+      "pixel_change_rate": 0.027697291195207144,
+      "boundary_miou": 0.5478479549493637,
+      "boundary_miou_drop": 0.45215204505063633,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "shift",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 21.0,
+      "params": {},
+      "achieved_miou": 0.696644763716909,
+      "converged": true,
+      "bisection_iters": 4,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 112.0,
+          "miou": 0.5671717577229977
+        },
+        {
+          "knob": 56.0,
+          "miou": 0.6126326897635506
+        },
+        {
+          "knob": 28.0,
+          "miou": 0.6701824127864046
+        },
+        {
+          "knob": 14.0,
+          "miou": 0.7350345068941064
+        },
+        {
+          "knob": 21.0,
+          "miou": 0.696644763716909
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.696644763716909,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9415865278380104,
+            "1": 0.5826220127954176,
+            "2": 0.5657257505172992
+          },
+          "pixel_change_rate": 0.05976849828335192,
+          "boundary_miou": 0.36630883363245254,
+          "boundary_miou_drop": 0.6336911663675475,
+          "mask_sha": "b0936c994150a8e36b162f5ef84210d0b68fe3e1d155535d06b9cca13b5ed621",
+          "file": "6c22a6470de42a5d09f19bb393a2dc1f35e978b8dc10976a503da0e1df4d0669.npz",
+          "alias": "kuro_siwo_shift_L2_r1.npz",
+          "file_sha256": "6c22a6470de42a5d09f19bb393a2dc1f35e978b8dc10976a503da0e1df4d0669"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.694839837083366,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9412780088264525,
+            "1": 0.5789828905947312,
+            "2": 0.5642586118289143
+          },
+          "pixel_change_rate": 0.06011856170035501,
+          "boundary_miou": 0.36464706416547926,
+          "boundary_miou_drop": 0.6353529358345207,
+          "mask_sha": "f597f5793c5a631fb7fb6798ab2bfc326992c0b1edb15c30368f703fda9cc69e",
+          "file": "ac6e4bf8ac2c6a797c83934161b6caf02ec91a01c1a374a2b4bdca1aba234566.npz",
+          "alias": "kuro_siwo_shift_L2_r2.npz",
+          "file_sha256": "ac6e4bf8ac2c6a797c83934161b6caf02ec91a01c1a374a2b4bdca1aba234566"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6965859631112226,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9411936510798388,
+            "1": 0.5826526450743822,
+            "2": 0.5659115931794467
+          },
+          "pixel_change_rate": 0.06006776569972596,
+          "boundary_miou": 0.3660702965926259,
+          "boundary_miou_drop": 0.6339297034073741,
+          "mask_sha": "7f50a64ef12558f5f53eab49ea2f0aefd121973d2f5d9d23a76c86dedac00fce",
+          "file": "af3730ea0ce37d5c55075707277fc318a488326a1d55cad5897c01aafdcf9baf.npz",
+          "alias": "kuro_siwo_shift_L2_r3.npz",
+          "file_sha256": "af3730ea0ce37d5c55075707277fc318a488326a1d55cad5897c01aafdcf9baf"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6947484538567604,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9414918316442424,
+            "1": 0.5782687652704105,
+            "2": 0.5644847646556284
+          },
+          "pixel_change_rate": 0.059898608192832666,
+          "boundary_miou": 0.36710226507375526,
+          "boundary_miou_drop": 0.6328977349262448,
+          "mask_sha": "761619eb83e031d7143f4ca074e700cb622f00beb99d6c405ccbd9fa2d70ce52",
+          "file": "ed7733f210ff7efa37fde4eb5dc94625238685f60c0b1910efe9c62acb384899.npz",
+          "alias": "kuro_siwo_shift_L2_r4.npz",
+          "file_sha256": "ed7733f210ff7efa37fde4eb5dc94625238685f60c0b1910efe9c62acb384899"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6967380399181559,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9415754806810449,
+            "1": 0.5838961728421594,
+            "2": 0.5647424662312633
+          },
+          "pixel_change_rate": 0.05974781264394028,
+          "boundary_miou": 0.3673626359785218,
+          "boundary_miou_drop": 0.6326373640214782,
+          "mask_sha": "e7b34661fc5f071a848e9bffe16018fd14945e5f7c6714f1105def891a35a107",
+          "file": "990a32afa64413cc0ba1da3d0f66dda9ebcf01656afcc27d3e30f9d85dd9785a.npz",
+          "alias": "kuro_siwo_shift_L2_r5.npz",
+          "file_sha256": "990a32afa64413cc0ba1da3d0f66dda9ebcf01656afcc27d3e30f9d85dd9785a"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.6954183089844191,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9411949605719088,
+            "1": 0.5810617086951082,
+            "2": 0.5639982576862408
+          },
+          "pixel_change_rate": 0.060132260046014095,
+          "boundary_miou": 0.36699855490796773,
+          "boundary_miou_drop": 0.6330014450920323,
+          "mask_sha": "9c6fcb0038d4409c2585fc71d7d34f53215fcaf8c9cc38979db878f1bf2280a1",
+          "file": "b0c9abfa4eea8ea9d3b3d5c473519ce90364b34e4997015c944b7f848f950b0a.npz",
+          "alias": "kuro_siwo_shift_L2_r6.npz",
+          "file_sha256": "b0c9abfa4eea8ea9d3b3d5c473519ce90364b34e4997015c944b7f848f950b0a"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.6935197746994763,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9411372634435186,
+            "1": 0.5757371765792587,
+            "2": 0.5636848840756514
+          },
+          "pixel_change_rate": 0.06028820669285894,
+          "boundary_miou": 0.36392067240176473,
+          "boundary_miou_drop": 0.6360793275982353,
+          "mask_sha": "239255002c14fcc7c98202922996fd396454b9914a382c80a261de443ac12e38",
+          "file": "d8bc023181123f122ae6bbcbfbf27771b914aa91f9a99d456ddafa75f025e989.npz",
+          "alias": "kuro_siwo_shift_L2_r7.npz",
+          "file_sha256": "d8bc023181123f122ae6bbcbfbf27771b914aa91f9a99d456ddafa75f025e989"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.6949455677406767,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9410685462698448,
+            "1": 0.5806778149049728,
+            "2": 0.5630903420472122
+          },
+          "pixel_change_rate": 0.060180813612834186,
+          "boundary_miou": 0.3673119149745873,
+          "boundary_miou_drop": 0.6326880850254126,
+          "mask_sha": "d951993617bb3f56c60496d4af23805bc74345add1968020dec867a8c9667f1c",
+          "file": "e304e97aa115356f14dcf47b1eac193b2c00996deb6ca1f58166e4c6eb3a7da1.npz",
+          "alias": "kuro_siwo_shift_L2_r8.npz",
+          "file_sha256": "e304e97aa115356f14dcf47b1eac193b2c00996deb6ca1f58166e4c6eb3a7da1"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9415865278380104,
+        "1": 0.5826220127954176,
+        "2": 0.5657257505172992
+      },
+      "pixel_change_rate": 0.05976849828335192,
+      "boundary_miou": 0.36630883363245254,
+      "boundary_miou_drop": 0.6336911663675475,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "coarse",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 14.875,
+      "params": {},
+      "achieved_miou": 0.8541167395619551,
+      "converged": true,
+      "bisection_iters": 3,
+      "history": [
+        {
+          "knob": 1.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 112.0,
+          "miou": 0.6971616080743797
+        },
+        {
+          "knob": 56.5,
+          "miou": 0.7489220687000634
+        },
+        {
+          "knob": 28.75,
+          "miou": 0.8016273402195324
+        },
+        {
+          "knob": 14.875,
+          "miou": 0.8541167395619551
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8541167395619551,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9748730348748311,
+            "1": 0.8066058463207558,
+            "2": 0.7808713374902784
+          },
+          "pixel_change_rate": 0.025572113925127215,
+          "boundary_miou": 0.4997844277672489,
+          "boundary_miou_drop": 0.500215572232751,
+          "mask_sha": "48b1ce299df7596e9fc943efd2ebd35b7bd980a6a1b4c1240789c3f2578d8807",
+          "file": "cf3d3120e8383e4e855d4ee0755e23c828520f97d484fefdb3e588185c4fa3b9.npz",
+          "alias": "kuro_siwo_coarse_L1_r1.npz",
+          "file_sha256": "cf3d3120e8383e4e855d4ee0755e23c828520f97d484fefdb3e588185c4fa3b9"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8542843288602701,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9748945232984918,
+            "1": 0.8068398704283372,
+            "2": 0.7811185928539811
+          },
+          "pixel_change_rate": 0.025549120853825196,
+          "boundary_miou": 0.4995114900820732,
+          "boundary_miou_drop": 0.5004885099179268,
+          "mask_sha": "9166fa0ea56cdf3cb2b8185772d189a91817f9872ac7aa23f8ae48129a5c7d97",
+          "file": "6d44d89c9eea3944681b436c1afd87582a8dd6a14887d8f8bf26ba6171367a00.npz",
+          "alias": "kuro_siwo_coarse_L1_r2.npz",
+          "file_sha256": "6d44d89c9eea3944681b436c1afd87582a8dd6a14887d8f8bf26ba6171367a00"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8537252818704952,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9748122596126368,
+            "1": 0.8062564460792906,
+            "2": 0.7801071399195582
+          },
+          "pixel_change_rate": 0.02563959818316063,
+          "boundary_miou": 0.49756814981937936,
+          "boundary_miou_drop": 0.5024318501806206,
+          "mask_sha": "a42a0a9ad3acac86dcc795c6ab00d3df33a48b6103e66264fd7a300760ff04ac",
+          "file": "6edcc8b2ae68f8c98064f5a556c106d1da09b5f4b05478c7a83a4b364c9195a1.npz",
+          "alias": "kuro_siwo_coarse_L1_r3.npz",
+          "file_sha256": "6edcc8b2ae68f8c98064f5a556c106d1da09b5f4b05478c7a83a4b364c9195a1"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8536913717601595,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9747518087416717,
+            "1": 0.8065469899485562,
+            "2": 0.7797753165902507
+          },
+          "pixel_change_rate": 0.025684934344950474,
+          "boundary_miou": 0.49818963186036513,
+          "boundary_miou_drop": 0.5018103681396349,
+          "mask_sha": "656d9d9e8527e03dd71ec0334e6738f53dc6910f4d1fd820931b09a574f12da8",
+          "file": "9faf2089a8ed0731049b6a5f88597904adf83d856227d8b05759e40872faad81.npz",
+          "alias": "kuro_siwo_coarse_L1_r4.npz",
+          "file_sha256": "9faf2089a8ed0731049b6a5f88597904adf83d856227d8b05759e40872faad81"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.8541145762261698,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9747902583105179,
+            "1": 0.807378273875103,
+            "2": 0.7801751964928886
+          },
+          "pixel_change_rate": 0.025624502378751034,
+          "boundary_miou": 0.49887209732465926,
+          "boundary_miou_drop": 0.5011279026753408,
+          "mask_sha": "bbc3a658ac2ef1481cfcb5fd0a68f23fd455b5409434b687c97eeb8162b63e95",
+          "file": "abe6ce6749e5ac5212910aa3992f20d76ba7c69471ce2caf4de4c8aa5ff6760a.npz",
+          "alias": "kuro_siwo_coarse_L1_r5.npz",
+          "file_sha256": "abe6ce6749e5ac5212910aa3992f20d76ba7c69471ce2caf4de4c8aa5ff6760a"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8534568940904329,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9747429137589244,
+            "1": 0.8057483402109977,
+            "2": 0.779879428301377
+          },
+          "pixel_change_rate": 0.02570157385379377,
+          "boundary_miou": 0.49722720101387613,
+          "boundary_miou_drop": 0.5027727989861239,
+          "mask_sha": "8eebe35c32aab1fc4a3bac889f54c8d06067fea7463e4e26084ffb4e827eb6b5",
+          "file": "29ec164ab909e28bc2ef4267266e7d1297a5fbe7f101434cc7a579552511ca98.npz",
+          "alias": "kuro_siwo_coarse_L1_r6.npz",
+          "file_sha256": "29ec164ab909e28bc2ef4267266e7d1297a5fbe7f101434cc7a579552511ca98"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8535931407154994,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9747685321000917,
+            "1": 0.8062905276527889,
+            "2": 0.779720362393618
+          },
+          "pixel_change_rate": 0.025688167999501074,
+          "boundary_miou": 0.4977491038863397,
+          "boundary_miou_drop": 0.5022508961136603,
+          "mask_sha": "3bee02e969e3d015b1dfa76ba27c280d417d95b39b6705c8945f29dc93f5c2f1",
+          "file": "3b971831fd0b41e6779b7f80604f958f9684d98c6aed2095f5b8709e012e2d99.npz",
+          "alias": "kuro_siwo_coarse_L1_r7.npz",
+          "file_sha256": "3b971831fd0b41e6779b7f80604f958f9684d98c6aed2095f5b8709e012e2d99"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.8538173443111768,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9748065436157316,
+            "1": 0.8064145021270709,
+            "2": 0.7802309871907284
+          },
+          "pixel_change_rate": 0.02564557800665119,
+          "boundary_miou": 0.49825629652172604,
+          "boundary_miou_drop": 0.5017437034782739,
+          "mask_sha": "c3f7ae52ca1581ea167a35761da86599e53ea77c4e571a143853660175bd67f5",
+          "file": "d139ba516efed859a671597eee44616770f3095726bf69513ebfa96538769ad5.npz",
+          "alias": "kuro_siwo_coarse_L1_r8.npz",
+          "file_sha256": "d139ba516efed859a671597eee44616770f3095726bf69513ebfa96538769ad5"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9748730348748311,
+        "1": 0.8066058463207558,
+        "2": 0.7808713374902784
+      },
+      "pixel_change_rate": 0.025572113925127215,
+      "boundary_miou": 0.4997844277672489,
+      "boundary_miou_drop": 0.500215572232751,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "coarse",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 105.0625,
+      "params": {},
+      "achieved_miou": 0.7017399432806851,
+      "converged": true,
+      "bisection_iters": 4,
+      "history": [
+        {
+          "knob": 1.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 112.0,
+          "miou": 0.6971616080743797
+        },
+        {
+          "knob": 56.5,
+          "miou": 0.7489220687000634
+        },
+        {
+          "knob": 84.25,
+          "miou": 0.7225060947446672
+        },
+        {
+          "knob": 98.125,
+          "miou": 0.709435480134216
+        },
+        {
+          "knob": 105.0625,
+          "miou": 0.7017399432806851
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.7017399432806851,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9469528412366277,
+            "1": 0.5664614975757839,
+            "2": 0.5918054910296439
+          },
+          "pixel_change_rate": 0.054155231472955,
+          "boundary_miou": 0.33239966447132735,
+          "boundary_miou_drop": 0.6676003355286726,
+          "mask_sha": "95cddcf993b51f771d7fc94f3a4b094abed0da83f452ae863a47c2b1b0252b45",
+          "file": "84447147b765bec0b83cd444aab243f33a2418c0e75f69c577a62329d005faf6.npz",
+          "alias": "kuro_siwo_coarse_L2_r1.npz",
+          "file_sha256": "84447147b765bec0b83cd444aab243f33a2418c0e75f69c577a62329d005faf6"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.7026795981434728,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9473132933826224,
+            "1": 0.5664751743108993,
+            "2": 0.5942503267368969
+          },
+          "pixel_change_rate": 0.05390081273276016,
+          "boundary_miou": 0.3315071287350085,
+          "boundary_miou_drop": 0.6684928712649916,
+          "mask_sha": "37940a419ab6ca2ebd08796ddd435caa13031f1605b7eb00eb503c837611739a",
+          "file": "bac3f6c490a3055f9b46607bc24ac4b11d0058936191429052fc9eeeed1746a0.npz",
+          "alias": "kuro_siwo_coarse_L2_r2.npz",
+          "file_sha256": "bac3f6c490a3055f9b46607bc24ac4b11d0058936191429052fc9eeeed1746a0"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.7040174209123332,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9476482705310332,
+            "1": 0.5641357179428679,
+            "2": 0.6002682742630987
+          },
+          "pixel_change_rate": 0.05349317726514008,
+          "boundary_miou": 0.33206262002891535,
+          "boundary_miou_drop": 0.6679373799710846,
+          "mask_sha": "6817279b34d2d0d0916499cc23457044ad157f4d1d7f2cf77953f0a7bb0edd28",
+          "file": "da88c5a00b2ccf2722dd20df7d9556a2d5792737bd7e6e926146211c6733a28a.npz",
+          "alias": "kuro_siwo_coarse_L2_r3.npz",
+          "file_sha256": "da88c5a00b2ccf2722dd20df7d9556a2d5792737bd7e6e926146211c6733a28a"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.7000868845234877,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9470334650827379,
+            "1": 0.5604613175856493,
+            "2": 0.5927658709020757
+          },
+          "pixel_change_rate": 0.054260707109577894,
+          "boundary_miou": 0.3297373978130073,
+          "boundary_miou_drop": 0.6702626021869926,
+          "mask_sha": "97fce70e56d9cee5deb4f780ea51f185ab1480a0630882bba00a77a7c8afec9d",
+          "file": "07a8cacb89b0a8196f042158b98272cd4bd493331677bb4f1731fa1b0def821b.npz",
+          "alias": "kuro_siwo_coarse_L2_r4.npz",
+          "file_sha256": "07a8cacb89b0a8196f042158b98272cd4bd493331677bb4f1731fa1b0def821b"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.7040835584566573,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.947064321571268,
+            "1": 0.5706551183839769,
+            "2": 0.5945312354147274
+          },
+          "pixel_change_rate": 0.0539909650716885,
+          "boundary_miou": 0.33126663655812244,
+          "boundary_miou_drop": 0.6687333634418775,
+          "mask_sha": "b148b0e51d67f4144f518fda039f4fc90c10ce64a8557e0b0556a38253eab39e",
+          "file": "c22e5d4bafb63860a7c5c3a6621153aa2fa7c4c36c1143cb9e9212021f751936.npz",
+          "alias": "kuro_siwo_coarse_L2_r5.npz",
+          "file_sha256": "c22e5d4bafb63860a7c5c3a6621153aa2fa7c4c36c1143cb9e9212021f751936"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.7052617894841556,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9473696725336826,
+            "1": 0.5723962467688425,
+            "2": 0.5960194491499419
+          },
+          "pixel_change_rate": 0.05377299400564944,
+          "boundary_miou": 0.33316942296284235,
+          "boundary_miou_drop": 0.6668305770371576,
+          "mask_sha": "21e37ab45f30ee5c3e3408ef7aac6c66a0b8603cadbce15fd8f46effe6674e28",
+          "file": "f340c7b7172efad7dcdaf25f4c65e8d57dcd134ad48fba1296f89e9127893847.npz",
+          "alias": "kuro_siwo_coarse_L2_r6.npz",
+          "file_sha256": "f340c7b7172efad7dcdaf25f4c65e8d57dcd134ad48fba1296f89e9127893847"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.7015442096378114,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9470113299026715,
+            "1": 0.5627896005611706,
+            "2": 0.5948316984495924
+          },
+          "pixel_change_rate": 0.05415557271288245,
+          "boundary_miou": 0.33116381920370297,
+          "boundary_miou_drop": 0.668836180796297,
+          "mask_sha": "a364a6a754e8d517f665b36bbb94b9e6c30f78e94cc7d5983dbddf4f0bd9d4fb",
+          "file": "9e95952d7060d3385892fd28908488ef9099172afb2e680ae757af3617b72a93.npz",
+          "alias": "kuro_siwo_coarse_L2_r7.npz",
+          "file_sha256": "9e95952d7060d3385892fd28908488ef9099172afb2e680ae757af3617b72a93"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.698178433476274,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9466729502249425,
+            "1": 0.5570534970233479,
+            "2": 0.5908088531805316
+          },
+          "pixel_change_rate": 0.05459455350526691,
+          "boundary_miou": 0.3289867525753788,
+          "boundary_miou_drop": 0.6710132474246212,
+          "mask_sha": "d5954fe33a2dfeb60cb62bf96d62278ad5832be78e523903ef3bf522396b1497",
+          "file": "4f2cdf433a229da68ca7772cd48a91ba5611293ea75ff128b6bfb8741f59276e.npz",
+          "alias": "kuro_siwo_coarse_L2_r8.npz",
+          "file_sha256": "4f2cdf433a229da68ca7772cd48a91ba5611293ea75ff128b6bfb8741f59276e"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9469528412366277,
+        "1": 0.5664614975757839,
+        "2": 0.5918054910296439
+      },
+      "pixel_change_rate": 0.054155231472955,
+      "boundary_miou": 0.33239966447132735,
+      "boundary_miou_drop": 0.6676003355286726,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "boundary",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 4.0,
+      "params": {},
+      "achieved_miou": 0.8517970793671156,
+      "converged": true,
+      "bisection_iters": 4,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.4831318692782911
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.5618292372631498
+        },
+        {
+          "knob": 16.0,
+          "miou": 0.6564276929951065
+        },
+        {
+          "knob": 8.0,
+          "miou": 0.7586219087685301
+        },
+        {
+          "knob": 4.0,
+          "miou": 0.8517970793671156
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8517970793671156,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9731515424318261,
+            "1": 0.8163626797463852,
+            "2": 0.7658770159231355
+          },
+          "pixel_change_rate": 0.02705241273040723,
+          "boundary_miou": 0.5191724207886929,
+          "boundary_miou_drop": 0.48082757921130714,
+          "mask_sha": "ad580a95dcc7ebfc3fb11efc86d9501ff43e13d5b6801e9f572132427769ece3",
+          "file": "b625029ad5a881ef9589582b927ef056ba25c47b4add74dae9548f6f25d00d9a.npz",
+          "alias": "kuro_siwo_boundary_L1_r1.npz",
+          "file_sha256": "b625029ad5a881ef9589582b927ef056ba25c47b4add74dae9548f6f25d00d9a"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8592299684407118,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9745418622450869,
+            "1": 0.8261940883411119,
+            "2": 0.7769539547359369
+          },
+          "pixel_change_rate": 0.025663614974245,
+          "boundary_miou": 0.5375002079274308,
+          "boundary_miou_drop": 0.4624997920725692,
+          "mask_sha": "673499ff52b8b1bd5c2df3923752de9a0eeda47dd355203928903e32c4e4815b",
+          "file": "410b89b123c08add057a1c82dbe8ceea6cead301f4ecf457f4cd27bc1346798e.npz",
+          "alias": "kuro_siwo_boundary_L1_r2.npz",
+          "file_sha256": "410b89b123c08add057a1c82dbe8ceea6cead301f4ecf457f4cd27bc1346798e"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8565442344505435,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9727424633511484,
+            "1": 0.8307961810876643,
+            "2": 0.7660940589128182
+          },
+          "pixel_change_rate": 0.026825488178652688,
+          "boundary_miou": 0.530800771036117,
+          "boundary_miou_drop": 0.469199228963883,
+          "mask_sha": "9da96dc76a4923568e0dd8c038fc62972f2aee055a88969519a2e53dee83bbe7",
+          "file": "d86cfe0f9a1fb2615302c44b918c9e49d161eeb6d0e70f1682ca0ec3a24b12ea.npz",
+          "alias": "kuro_siwo_boundary_L1_r3.npz",
+          "file_sha256": "d86cfe0f9a1fb2615302c44b918c9e49d161eeb6d0e70f1682ca0ec3a24b12ea"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8474395830471487,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9711456407980544,
+            "1": 0.826050784908118,
+            "2": 0.7451223234352736
+          },
+          "pixel_change_rate": 0.02883479011908266,
+          "boundary_miou": 0.5034988356002728,
+          "boundary_miou_drop": 0.49650116439972725,
+          "mask_sha": "36c7d4fd6ec3bd3709fa98e0eb9193f2d9e0371657dc5708f4f0f5ae95f932dc",
+          "file": "e5015b206fe63d428852ca7f9cb014c6e3d72c51b24e53bafd575b8b3b1e27c9.npz",
+          "alias": "kuro_siwo_boundary_L1_r4.npz",
+          "file_sha256": "e5015b206fe63d428852ca7f9cb014c6e3d72c51b24e53bafd575b8b3b1e27c9"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.848601042079007,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.972140861204767,
+            "1": 0.8181807676851025,
+            "2": 0.7554814973471513
+          },
+          "pixel_change_rate": 0.028100490543770375,
+          "boundary_miou": 0.5028173003473619,
+          "boundary_miou_drop": 0.49718269965263806,
+          "mask_sha": "c8153fee1248bf32043bd04284e8426688d5a05bf14dfef0be8442a54824a580",
+          "file": "c794f1c5e03bb2e23a61f94904592420b2583014ec65c3baa25210abb7a73e9e.npz",
+          "alias": "kuro_siwo_boundary_L1_r5.npz",
+          "file_sha256": "c794f1c5e03bb2e23a61f94904592420b2583014ec65c3baa25210abb7a73e9e"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8554846535073507,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9733424334420535,
+            "1": 0.8275083441034278,
+            "2": 0.765603182976571
+          },
+          "pixel_change_rate": 0.026590178874395076,
+          "boundary_miou": 0.5318515046402362,
+          "boundary_miou_drop": 0.46814849535976377,
+          "mask_sha": "3df3af30f59d20b43fa8fe2de21a4ec62367b2bfdc9e71ac01019fa79c66629b",
+          "file": "95664027c4c6e82f64721c740677044919c6ceafd32dd5544c836a7b4509c5bc.npz",
+          "alias": "kuro_siwo_boundary_L1_r6.npz",
+          "file_sha256": "95664027c4c6e82f64721c740677044919c6ceafd32dd5544c836a7b4509c5bc"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8547853321953124,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9725307695572241,
+            "1": 0.8297631490704003,
+            "2": 0.762062077958313
+          },
+          "pixel_change_rate": 0.02722444640240332,
+          "boundary_miou": 0.5272653291473662,
+          "boundary_miou_drop": 0.47273467085263376,
+          "mask_sha": "53a7525615672b1ec182d0433a43e0ba64e9774e0f18ffec8827d5f22e5c13eb",
+          "file": "876fe90d93771c595d6208961972398c9a4670605ea5d07f22f86bd77bce6f2f.npz",
+          "alias": "kuro_siwo_boundary_L1_r7.npz",
+          "file_sha256": "876fe90d93771c595d6208961972398c9a4670605ea5d07f22f86bd77bce6f2f"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.8477621568763624,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9718791473616673,
+            "1": 0.8145366690455769,
+            "2": 0.7568706542218431
+          },
+          "pixel_change_rate": 0.028124068597805165,
+          "boundary_miou": 0.5053332919764082,
+          "boundary_miou_drop": 0.4946667080235918,
+          "mask_sha": "4019de45f344f1c13e52d24fb3aa74d444d7c381461a986042c3d6ba33ca2547",
+          "file": "931291b8a620b04218087e65d7da54a095d2ac0b49e46a915e19f3b94437e5d1.npz",
+          "alias": "kuro_siwo_boundary_L1_r8.npz",
+          "file_sha256": "931291b8a620b04218087e65d7da54a095d2ac0b49e46a915e19f3b94437e5d1"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9731515424318261,
+        "1": 0.8163626797463852,
+        "2": 0.7658770159231355
+      },
+      "pixel_change_rate": 0.02705241273040723,
+      "boundary_miou": 0.5191724207886929,
+      "boundary_miou_drop": 0.48082757921130714,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "boundary",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 12.0,
+      "params": {},
+      "achieved_miou": 0.6995789363114974,
+      "converged": true,
+      "bisection_iters": 4,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.4831318692782911
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.5618292372631498
+        },
+        {
+          "knob": 16.0,
+          "miou": 0.6564276929951065
+        },
+        {
+          "knob": 8.0,
+          "miou": 0.7586219087685301
+        },
+        {
+          "knob": 12.0,
+          "miou": 0.6995789363114974
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6995789363114974,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.93796434174747,
+            "1": 0.6141130058586772,
+            "2": 0.5466594613283449
+          },
+          "pixel_change_rate": 0.06259945722052149,
+          "boundary_miou": 0.379539498496708,
+          "boundary_miou_drop": 0.620460501503292,
+          "mask_sha": "99bf3ac03bb66b100d55da7371742789d4f0272e1a991c8c683577eb90e8bd55",
+          "file": "3d6c27e3cf705be7b187f65bd48e96f80c4a7e6ce30e687f149b44d2cad164a2.npz",
+          "alias": "kuro_siwo_boundary_L2_r1.npz",
+          "file_sha256": "3d6c27e3cf705be7b187f65bd48e96f80c4a7e6ce30e687f149b44d2cad164a2"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.7189166935612036,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9422949392070925,
+            "1": 0.6353786121293663,
+            "2": 0.5790765293471517
+          },
+          "pixel_change_rate": 0.05795890294808223,
+          "boundary_miou": 0.40699373476607686,
+          "boundary_miou_drop": 0.5930062652339232,
+          "mask_sha": "c6475a51990b1ecf4f93c27c54f5bf7ec91e8ef8ecd4d528c479d9dd45e051de",
+          "file": "37c6111be00aa06bdbefb8bf99008f441e3bd6d7c2f43d1567a08fd85b024c70.npz",
+          "alias": "kuro_siwo_boundary_L2_r2.npz",
+          "file_sha256": "37c6111be00aa06bdbefb8bf99008f441e3bd6d7c2f43d1567a08fd85b024c70"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.7066453529807949,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9371821967792354,
+            "1": 0.6425054723298791,
+            "2": 0.5402483898332703
+          },
+          "pixel_change_rate": 0.062126449932514115,
+          "boundary_miou": 0.39032266299599705,
+          "boundary_miou_drop": 0.609677337004003,
+          "mask_sha": "f53fad241e763661b56c6b892e8c22d5b90a7fb773889f5b64e9f71daac1f40a",
+          "file": "8f25b3fe64be8ebab243a25201c29e147fe044b443d0db96e36560493c211d13.npz",
+          "alias": "kuro_siwo_boundary_L2_r3.npz",
+          "file_sha256": "8f25b3fe64be8ebab243a25201c29e147fe044b443d0db96e36560493c211d13"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6960824651711434,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9336717014035887,
+            "1": 0.649788855552836,
+            "2": 0.5047868385570056
+          },
+          "pixel_change_rate": 0.06623137126549868,
+          "boundary_miou": 0.366631023175757,
+          "boundary_miou_drop": 0.633368976824243,
+          "mask_sha": "f9859d1641e96454e544346f5d358b626f2e0275867a6a4fc7937d517f26b662",
+          "file": "bb7526409155b38e69628d3595be475f5886d5ab62d48b38e43390f7dd2890bf.npz",
+          "alias": "kuro_siwo_boundary_L2_r4.npz",
+          "file_sha256": "bb7526409155b38e69628d3595be475f5886d5ab62d48b38e43390f7dd2890bf"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.7004910802664467,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9358434215115503,
+            "1": 0.6322687942029461,
+            "2": 0.5333610250848435
+          },
+          "pixel_change_rate": 0.06433170483890242,
+          "boundary_miou": 0.36594574779670425,
+          "boundary_miou_drop": 0.6340542522032957,
+          "mask_sha": "ffffe08c39efcc52f88b5a8e8cbafe4633672c333880b4b57ec071d4c4f33929",
+          "file": "5ca37be035b5c6c5aa04f422fd19ed246d47c4a1cb6591959e08286f188c3029.npz",
+          "alias": "kuro_siwo_boundary_L2_r5.npz",
+          "file_sha256": "5ca37be035b5c6c5aa04f422fd19ed246d47c4a1cb6591959e08286f188c3029"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.7087384124444863,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9387491088694342,
+            "1": 0.6482409973257899,
+            "2": 0.5392251311382348
+          },
+          "pixel_change_rate": 0.06109491413087214,
+          "boundary_miou": 0.39714567992693417,
+          "boundary_miou_drop": 0.6028543200730658,
+          "mask_sha": "793354f5d7f9cb06e4d89327acc76d2ae5c6ddd10fd123a366248196a659c564",
+          "file": "4af63a2bdedcf376d8f3263de9825ce2014d84bc18df59f432d434fd0195571b.npz",
+          "alias": "kuro_siwo_boundary_L2_r6.npz",
+          "file_sha256": "4af63a2bdedcf376d8f3263de9825ce2014d84bc18df59f432d434fd0195571b"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.7080101286417392,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9371330634534696,
+            "1": 0.6494906346207333,
+            "2": 0.5374066878510145
+          },
+          "pixel_change_rate": 0.06244838542978308,
+          "boundary_miou": 0.39167565726703496,
+          "boundary_miou_drop": 0.608324342732965,
+          "mask_sha": "cbc0cc3db36f62d92cd1cc08246303a84da831765d75f56a78607969cf446227",
+          "file": "e4a63136dc9d8f805afbf469f5fe4fd4ce29d95ad269013cbc7aa1f6da0ae09f.npz",
+          "alias": "kuro_siwo_boundary_L2_r7.npz",
+          "file_sha256": "e4a63136dc9d8f805afbf469f5fe4fd4ce29d95ad269013cbc7aa1f6da0ae09f"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.7014717900010431,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9364670366434688,
+            "1": 0.6290127068727621,
+            "2": 0.5389356264868985
+          },
+          "pixel_change_rate": 0.06327496603119018,
+          "boundary_miou": 0.370351302404998,
+          "boundary_miou_drop": 0.629648697595002,
+          "mask_sha": "129b998aac2ed3164f6956da1e67e1084e84b6050d56cfe614aa7a030308c5b1",
+          "file": "4e3d995530e272a4ad0e124a7fad8026c27513cf8379fd83e26211d7121a43fa.npz",
+          "alias": "kuro_siwo_boundary_L2_r8.npz",
+          "file_sha256": "4e3d995530e272a4ad0e124a7fad8026c27513cf8379fd83e26211d7121a43fa"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.93796434174747,
+        "1": 0.6141130058586772,
+        "2": 0.5466594613283449
+      },
+      "pixel_change_rate": 0.06259945722052149,
+      "boundary_miou": 0.379539498496708,
+      "boundary_miou_drop": 0.620460501503292,
+      "all_realisations_within_tolerance": false
+    },
+    {
+      "type": "omission",
+      "target": 0.85,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 0.28125,
+      "params": {},
+      "achieved_miou": 0.8502707251395037,
+      "converged": true,
+      "bisection_iters": 5,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 1.0,
+          "miou": 0.5674973424579994
+        },
+        {
+          "knob": 0.5,
+          "miou": 0.7515292832025374
+        },
+        {
+          "knob": 0.25,
+          "miou": 0.8679403181821383
+        },
+        {
+          "knob": 0.375,
+          "miou": 0.7997893030626942
+        },
+        {
+          "knob": 0.3125,
+          "miou": 0.8302714088313797
+        },
+        {
+          "knob": 0.28125,
+          "miou": 0.8502707251395037
+        }
+      ],
+      "level": "L1",
+      "knob_unit": "probability",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8502707251395037,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9637221897125804,
+            "1": 0.8488725130850889,
+            "2": 0.7382174726208421
+          },
+          "pixel_change_rate": 0.03312999333542172,
+          "boundary_miou": 0.8211259458863234,
+          "boundary_miou_drop": 0.17887405411367663,
+          "mask_sha": "9079ef7d3d8f245bd75846c3ff1bf2f17a66c279cba9e80dc5089b18a88c4ec5",
+          "file": "28e3d26ba5374e4160865656e8f3d6108eecb094ac8b223b97e939310e9b66d8.npz",
+          "alias": "kuro_siwo_omission_L1_r1.npz",
+          "file_sha256": "28e3d26ba5374e4160865656e8f3d6108eecb094ac8b223b97e939310e9b66d8"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8228757683816834,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.956255750668713,
+            "1": 0.8087768690131162,
+            "2": 0.7035946854632212
+          },
+          "pixel_change_rate": 0.03985503607897254,
+          "boundary_miou": 0.8210775168123791,
+          "boundary_miou_drop": 0.17892248318762094,
+          "mask_sha": "6461d46627efa99448b6c05fedfe551db84bdeec48c33eae28a8622b6d4d2e6d",
+          "file": "cee70ea92c6ec9640cb3e84acf3752a85375e69c869b707aabc2d8a6719d8099.npz",
+          "alias": "kuro_siwo_omission_L1_r2.npz",
+          "file_sha256": "cee70ea92c6ec9640cb3e84acf3752a85375e69c869b707aabc2d8a6719d8099"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.836366958806663,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9587740287473344,
+            "1": 0.8374221684015652,
+            "2": 0.7129046792710895
+          },
+          "pixel_change_rate": 0.03739219377592022,
+          "boundary_miou": 0.8180609847024852,
+          "boundary_miou_drop": 0.18193901529751477,
+          "mask_sha": "ec8bcba758914e70805897a7ac939ea44bcf20193788867b2bf556845419876a",
+          "file": "3f42a4ca9797ff00b403cabc7a405b86f27e6312efcf5a60186623ac3f8df748.npz",
+          "alias": "kuro_siwo_omission_L1_r3.npz",
+          "file_sha256": "3f42a4ca9797ff00b403cabc7a405b86f27e6312efcf5a60186623ac3f8df748"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8355973880372293,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9594867582755042,
+            "1": 0.8264443121926055,
+            "2": 0.720861093643578
+          },
+          "pixel_change_rate": 0.03687960265632859,
+          "boundary_miou": 0.8219686802107157,
+          "boundary_miou_drop": 0.17803131978928433,
+          "mask_sha": "de90538d8cd57d116d51fe23df2205c30d7901450ee82740aa83c271ff00fb03",
+          "file": "6e397b64f1b5901f6a6ea49691d189188e47772c211876964510bf919dbe1b5d.npz",
+          "alias": "kuro_siwo_omission_L1_r4.npz",
+          "file_sha256": "6e397b64f1b5901f6a6ea49691d189188e47772c211876964510bf919dbe1b5d"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.8373734392855662,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9559609255281377,
+            "1": 0.8624357190498,
+            "2": 0.6937236732787609
+          },
+          "pixel_change_rate": 0.03987079811371668,
+          "boundary_miou": 0.8215660877228936,
+          "boundary_miou_drop": 0.17843391227710637,
+          "mask_sha": "1437d449713e96d02e7f07cd1a4cdeb278d8d746245598244526d835fbdaff48",
+          "file": "6cb784b1dcbdf47437c91972c7ae11e012ffe0b909f3da9b3be13ed889b3e351.npz",
+          "alias": "kuro_siwo_omission_L1_r5.npz",
+          "file_sha256": "6cb784b1dcbdf47437c91972c7ae11e012ffe0b909f3da9b3be13ed889b3e351"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.8254778748342613,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9553514230846311,
+            "1": 0.828066658541737,
+            "2": 0.6930155428764159
+          },
+          "pixel_change_rate": 0.0407859548505777,
+          "boundary_miou": 0.811914059599399,
+          "boundary_miou_drop": 0.188085940400601,
+          "mask_sha": "5361e1117d8aac1f7aa0cb8069817f38fada7cf92b25fe246631a6b0170eb4c5",
+          "file": "3757384bc2d6c6ad0c7a492cfadd20483efff71da1f586873b2b73a1b5bad2c6.npz",
+          "alias": "kuro_siwo_omission_L1_r6.npz",
+          "file_sha256": "3757384bc2d6c6ad0c7a492cfadd20483efff71da1f586873b2b73a1b5bad2c6"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.8768264285257464,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9695803593568219,
+            "1": 0.8954952805894248,
+            "2": 0.7654036456309925
+          },
+          "pixel_change_rate": 0.027637590457423672,
+          "boundary_miou": 0.8401515439543751,
+          "boundary_miou_drop": 0.15984845604562492,
+          "mask_sha": "5973c3f3b1ac317a7cc8e754de6fd8c9eee7824ca1ecefac3d26f364c365d160",
+          "file": "66bf031ce296b1def11073a131459fccfce01f578e87607c6607d733bd85a84e.npz",
+          "alias": "kuro_siwo_omission_L1_r7.npz",
+          "file_sha256": "66bf031ce296b1def11073a131459fccfce01f578e87607c6607d733bd85a84e"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.840768459072199,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.960366895028428,
+            "1": 0.8295300649762678,
+            "2": 0.7324084172119009
+          },
+          "pixel_change_rate": 0.035805493111357084,
+          "boundary_miou": 0.8157212261183338,
+          "boundary_miou_drop": 0.18427877388166625,
+          "mask_sha": "0303b1ded6c5fe97b7dd8cbba940203947c2c19443d3d0e49e5ecfd147433e78",
+          "file": "860e283c9c210db3d8fc69161d05b23d14ff883a3746600c080bc2fefdb5ab73.npz",
+          "alias": "kuro_siwo_omission_L1_r8.npz",
+          "file_sha256": "860e283c9c210db3d8fc69161d05b23d14ff883a3746600c080bc2fefdb5ab73"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9637221897125804,
+        "1": 0.8488725130850889,
+        "2": 0.7382174726208421
+      },
+      "pixel_change_rate": 0.03312999333542172,
+      "boundary_miou": 0.8211259458863234,
+      "boundary_miou_drop": 0.17887405411367663,
+      "all_realisations_within_tolerance": false
+    },
+    {
+      "type": "omission",
+      "target": 0.7,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 0.640625,
+      "params": {},
+      "achieved_miou": 0.6960254810073508,
+      "converged": true,
+      "bisection_iters": 6,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 1.0,
+          "miou": 0.5674973424579994
+        },
+        {
+          "knob": 0.5,
+          "miou": 0.7515292832025374
+        },
+        {
+          "knob": 0.75,
+          "miou": 0.6517933393709416
+        },
+        {
+          "knob": 0.625,
+          "miou": 0.7076682074845194
+        },
+        {
+          "knob": 0.6875,
+          "miou": 0.6760219888587446
+        },
+        {
+          "knob": 0.65625,
+          "miou": 0.6892389752686205
+        },
+        {
+          "knob": 0.640625,
+          "miou": 0.6960254810073508
+        }
+      ],
+      "level": "L2",
+      "knob_unit": "probability",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6960254810073508,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9113167134536954,
+            "1": 0.6770159871207324,
+            "2": 0.4997437424476247
+          },
+          "pixel_change_rate": 0.08237561097790295,
+          "boundary_miou": 0.6162415517143992,
+          "boundary_miou_drop": 0.3837584482856008,
+          "mask_sha": "2b16b87bc4ac238a75f2abd89ad7509b67508610af6d218172e17c834ae058d2",
+          "file": "3de703faa1afafccc7219b7a09266ef213fa652b7fbd41644ea47a81461fac7a.npz",
+          "alias": "kuro_siwo_omission_L2_r1.npz",
+          "file_sha256": "3de703faa1afafccc7219b7a09266ef213fa652b7fbd41644ea47a81461fac7a"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.6767209497447969,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9091993843055048,
+            "1": 0.6308230208383176,
+            "2": 0.49014044409056795
+          },
+          "pixel_change_rate": 0.08471659812781476,
+          "boundary_miou": 0.6029679432492724,
+          "boundary_miou_drop": 0.3970320567507276,
+          "mask_sha": "272e382fb81b3dc48815d4047711292cfa4ead3708e6d17a2f797b3eb5182b12",
+          "file": "46fb7eee2b26646d559955207e84e4927c9958fd51cfe341ea937288c1493d7d.npz",
+          "alias": "kuro_siwo_omission_L2_r2.npz",
+          "file_sha256": "46fb7eee2b26646d559955207e84e4927c9958fd51cfe341ea937288c1493d7d"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.703645632855069,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9148009589332564,
+            "1": 0.6785905925886969,
+            "2": 0.5175453470432536
+          },
+          "pixel_change_rate": 0.07857189075421467,
+          "boundary_miou": 0.6180906996301806,
+          "boundary_miou_drop": 0.3819093003698194,
+          "mask_sha": "893b678ad264ba9f55205668f9258d417444ae6c662a91fa1e5b962dfd8136bd",
+          "file": "a9afa4652e8ba132ef9a48c51d9540b60ef4cfd2da6d7c2d74af9edcd7f4b4d3.npz",
+          "alias": "kuro_siwo_omission_L2_r3.npz",
+          "file_sha256": "a9afa4652e8ba132ef9a48c51d9540b60ef4cfd2da6d7c2d74af9edcd7f4b4d3"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.7211400766718828,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9233887539292294,
+            "1": 0.6989519463001794,
+            "2": 0.5410795297862401
+          },
+          "pixel_change_rate": 0.07051679227058415,
+          "boundary_miou": 0.6463981733681746,
+          "boundary_miou_drop": 0.3536018266318254,
+          "mask_sha": "ac73e9d8ba5015fb3e5e5170926f35a56b145bfa2fe32872170794ebfe6f864d",
+          "file": "4dabb6f9f690e283bdab886010f3057d5e8c77750d3fd9a6a16c7f84b123865b.npz",
+          "alias": "kuro_siwo_omission_L2_r4.npz",
+          "file_sha256": "4dabb6f9f690e283bdab886010f3057d5e8c77750d3fd9a6a16c7f84b123865b"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6877221792674515,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9085697721524547,
+            "1": 0.667811368690426,
+            "2": 0.48678539695947387
+          },
+          "pixel_change_rate": 0.08478169370635602,
+          "boundary_miou": 0.6002513269753876,
+          "boundary_miou_drop": 0.39974867302461237,
+          "mask_sha": "46ccd99263c051547bcf8286c2598d354a274eb14c7c610cce6f56ab27b2e435",
+          "file": "68d1b4e74429f1c196b9d201ff4a20540f9b9625b4b20c8c4a139819937c1ead.npz",
+          "alias": "kuro_siwo_omission_L2_r5.npz",
+          "file_sha256": "68d1b4e74429f1c196b9d201ff4a20540f9b9625b4b20c8c4a139819937c1ead"
+        },
+        {
+          "noise_seed": 6,
+          "miou": 0.6902843358387375,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9108245302997436,
+            "1": 0.6678338576610383,
+            "2": 0.4921946195554307
+          },
+          "pixel_change_rate": 0.08313886719848747,
+          "boundary_miou": 0.6074456642267506,
+          "boundary_miou_drop": 0.3925543357732494,
+          "mask_sha": "a5b7e05aaba50dc918defc35bb12e3d75da5392a7f0ad12e81cecae600705d1e",
+          "file": "69afc865573429aad83b346aef86f9d41b23af201e9f42af08ade3a4e1fbbae0.npz",
+          "alias": "kuro_siwo_omission_L2_r6.npz",
+          "file_sha256": "69afc865573429aad83b346aef86f9d41b23af201e9f42af08ade3a4e1fbbae0"
+        },
+        {
+          "noise_seed": 7,
+          "miou": 0.704569723756069,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9198776874025586,
+            "1": 0.6777459207514762,
+            "2": 0.5160855631141721
+          },
+          "pixel_change_rate": 0.07442772682957331,
+          "boundary_miou": 0.6111145616197476,
+          "boundary_miou_drop": 0.38888543838025236,
+          "mask_sha": "dde67e2270724f2c2f09f99f98081e7de48e8cd261d5996469909ecf8c4c1699",
+          "file": "7f4dd6d2adc073968bcd3bc44863f3e7a7a56428c2eb660fc9fd30b1d794f3b4.npz",
+          "alias": "kuro_siwo_omission_L2_r7.npz",
+          "file_sha256": "7f4dd6d2adc073968bcd3bc44863f3e7a7a56428c2eb660fc9fd30b1d794f3b4"
+        },
+        {
+          "noise_seed": 8,
+          "miou": 0.699062060015199,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9131572461688529,
+            "1": 0.6731082856379474,
+            "2": 0.5109206482387963
+          },
+          "pixel_change_rate": 0.08019464910444506,
+          "boundary_miou": 0.6095537627509975,
+          "boundary_miou_drop": 0.3904462372490025,
+          "mask_sha": "f5800b1f567f7041b51c3d2726f6737fa19c0b9c93b87431fff5c852f19f6c1f",
+          "file": "ed73186dfdc31213f9024151caac4231cbb72a275a09bb5618570650b73c8730.npz",
+          "alias": "kuro_siwo_omission_L2_r8.npz",
+          "file_sha256": "ed73186dfdc31213f9024151caac4231cbb72a275a09bb5618570650b73c8730"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9113167134536954,
+        "1": 0.6770159871207324,
+        "2": 0.4997437424476247
+      },
+      "pixel_change_rate": 0.08237561097790295,
+      "boundary_miou": 0.6162415517143992,
+      "boundary_miou_drop": 0.3837584482856008,
+      "all_realisations_within_tolerance": false
+    }
+  ],
+  "failed": [],
+  "c21": {
+    "w_L2_px": 12.0,
+    "d_px": 12,
+    "d_m": 120.0,
+    "d_2pct_px": 6
+  },
+  "wall_s": 204.35468864440918
+}

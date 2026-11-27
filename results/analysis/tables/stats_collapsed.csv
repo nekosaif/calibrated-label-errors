@@ -1,0 +1,10 @@
+run_id,job_id,model,condition,level,variant,seed,iou_c1,best_epoch,block
+fcd1fa948d00408369f0631d4caa9e97a789e71b,a1-sat-burn-coarse-L2-s2,dinov3_sat,coarse,L2,,2,0.0516884030960361,10,A1
+d92b5a3593879da5fff5c018af7065001e98d708,n2-sat-burn-worst-L2-s2-lr3,dinov3_sat,coarse,L2,lr_mult=3,2,0.0,2,N2
+4fb3148d5266728724f248e0bc94a6f389b7b48f,a5-sat-burn-worst-L2-s4-valclean,dinov3_sat,coarse,L2,val_labels=clean,4,0.0,2,A5
+4d7b7cc95dbc5673577c1363b6e031dd314951d4,a1-sat-burn-omission-L2-s1,dinov3_sat,omission,L2,,1,0.1271159910397108,6,A1
+d8591aa9374bbb39348f25fa331194fce4785957,a1-sat-burn-omission-L2-s3,dinov3_sat,omission,L2,,3,0.145136056346867,16,A1
+8064126bba62d16d08cbb0751697463e49073ca5,n5-sat-burn-omission-L2-s7,dinov3_sat,omission,L2,,7,0.0607109125472543,8,N5
+aa64d1f1fdc6365144988960a4b8fe6db320eb4e,a1-r50-burn-omission-L2-s3,resnet50,omission,L2,,3,0.063140988073959,6,A1
+764638de082934dec8ea69ab0627d49822cddedc,a6-r50-burn-worst2-L2-s3-rand,resnet50,omission,L2,init=random,3,0.1481833584917285,2,A6
+2415cec4facaba670726c374ce525447b457adee,a6-r50-burn-worst2-L2-s5-rand,resnet50,omission,L2,init=random,5,0.070330629760689,6,A6

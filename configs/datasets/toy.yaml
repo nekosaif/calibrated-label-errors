@@ -1,0 +1,37 @@
+# Synthetic dataset for the CPU smoke / unit tests (geocv.data.toy). No files, no weights.
+# Tiles are deterministic functions of (split, index); masks are 3-class blobs with an ignore border.
+name: toy
+source: toy
+root: ${GEOCV_DATA}/toy                 # unused (nothing is read from disk)
+num_classes: 3
+ignore_index: 255
+class_names: [bg, blob, ring]
+tile_size: 64
+crop_size: 32
+n_tiles_per_axis: 3
+resolution_m: 1.0
+boundary_d_px: 2
+eval_batch_size: 4
+num_workers: 0
+
+all_bands: [c0, c1, c2, c3]
+rgb_bands: [c0, c1, c2]
+bands_per_model:
+  toy: [c0, c1, c2, c3]
+  resnet50: [c0, c1, c2, c3]
+  dinov3_sat: [c0, c1, c2]
+model_band_names: {}
+dataset_stats:
+  mean: {c0: 0.5, c1: 0.5, c2: 0.5, c3: 0.5}
+  std: {c0: 0.25, c1: 0.25, c2: 0.25, c3: 0.25}
+band_divisor: {}
+
+source_kwargs:
+  n_train: 24
+  n_val: 6
+  n_test: 6
+
+subsets:
+  train_val: null
+  clean25: configs/datasets/subsets/toy_clean25.txt
+  memcrops: configs/datasets/subsets/toy_memcrops64.json

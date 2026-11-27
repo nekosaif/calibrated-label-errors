@@ -1,0 +1,36 @@
+model,dataset,condition,level,n,extra_seeds,extra_blocks,extra_gpu
+dinov3_lvd,burn_scars,boundary,L2,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,burn_scars,clean,clean,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,burn_scars,coarse,L2,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,burn_scars,omission,L2,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,burn_scars,shift,L2,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,flair2,boundary,L2,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,flair2,clean,clean,8,"6,7,8",N5,"RTX 4090,RTX PRO 6000"
+dinov3_lvd,flair2,coarse,L2,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,flair2,omission,L2,8,"6,7,8",N5,RTX 4090
+dinov3_lvd,flair2,shift,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,burn_scars,boundary,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,burn_scars,clean,clean,8,"6,7,8",N5,RTX 4090
+dinov3_sat,burn_scars,coarse,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,burn_scars,omission,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,burn_scars,shift,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,flair2,boundary,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,flair2,clean,clean,8,"6,7,8",N5,"RTX 4090,RTX PRO 6000"
+dinov3_sat,flair2,coarse,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,flair2,omission,L2,8,"6,7,8",N5,RTX 4090
+dinov3_sat,flair2,shift,L2,8,"6,7,8",N5,RTX 4090
+dofa_l,burn_scars,boundary,L2,8,"6,7,8",N13,RTX 5060 Ti
+dofa_l,burn_scars,clean,clean,8,"6,7,8",N13,RTX 5060 Ti
+dofa_l,burn_scars,coarse,L2,8,"6,7,8",N13,RTX 5060 Ti
+dofa_l,burn_scars,omission,L2,8,"6,7,8",N13,RTX 5060 Ti
+dofa_l,burn_scars,shift,L2,8,"6,7,8",N13,RTX 5060 Ti
+resnet50,burn_scars,boundary,L2,8,"6,7,8",N13,"RTX 3080,RTX 5060 Ti"
+resnet50,burn_scars,clean,clean,8,"6,7,8",N13,"RTX 3080,RTX 5060 Ti"
+resnet50,burn_scars,coarse,L2,8,"6,7,8",N13,"RTX 3080,RTX 5060 Ti"
+resnet50,burn_scars,omission,L2,8,"6,7,8",N13,"RTX 3080,RTX 5060 Ti"
+resnet50,burn_scars,shift,L2,8,"6,7,8",N13,"RTX 3080,RTX 5060 Ti"
+terramind_l,burn_scars,boundary,L2,8,"6,7,8",N13,H100 NVL
+terramind_l,burn_scars,clean,clean,8,"6,7,8",N13,H100 NVL
+terramind_l,burn_scars,coarse,L2,8,"6,7,8",N13,H100 NVL
+terramind_l,burn_scars,omission,L2,8,"6,7,8",N13,H100 NVL
+terramind_l,burn_scars,shift,L2,8,"6,7,8",N13,H100 NVL

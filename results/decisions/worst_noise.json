@@ -1,0 +1,173 @@
+{
+  "burn_scars": {
+    "applied": true,
+    "applied_at": "2026-10-07T06:30:02+00:00",
+    "decided_at": "2026-10-07T06:30:02+00:00",
+    "drops_pts": {
+      "dinov3_lvd": {
+        "boundary": 12.209596273684227,
+        "coarse": 14.470680321811173,
+        "omission": 13.768197588080895,
+        "shift": 9.37423881450151
+      },
+      "dinov3_sat": {
+        "boundary": 11.052844617243863,
+        "coarse": 24.0278352712634,
+        "omission": 22.955282421805897,
+        "shift": 13.594322512593557
+      },
+      "dofa_l": {
+        "boundary": 11.528492390005908,
+        "coarse": 16.184855285767654,
+        "omission": 22.8097958049985,
+        "shift": 10.795269049088844
+      },
+      "resnet50": {
+        "boundary": 14.609274269651152,
+        "coarse": 14.158619254902973,
+        "omission": 13.372597199357614,
+        "shift": 11.37199357732014
+      },
+      "terramind_l": {
+        "boundary": 9.775866110420907,
+        "coarse": 12.384489556982274,
+        "omission": 8.559780841176035,
+        "shift": 6.705298261960607
+      }
+    },
+    "jobs": {
+      "dinov3_lvd/burn_scars/boundary": "a1-lvd-burn-boundary-L2-s1",
+      "dinov3_lvd/burn_scars/clean": "a2-lvd-burn-clean-s1-lr0.33",
+      "dinov3_lvd/burn_scars/coarse": "a1-lvd-burn-coarse-L2-s1",
+      "dinov3_lvd/burn_scars/omission": "a1-lvd-burn-omission-L2-s1",
+      "dinov3_lvd/burn_scars/shift": "a1-lvd-burn-shift-L2-s1",
+      "dinov3_sat/burn_scars/boundary": "a1-sat-burn-boundary-L2-s1",
+      "dinov3_sat/burn_scars/clean": "a1-sat-burn-clean-s1",
+      "dinov3_sat/burn_scars/coarse": "a1-sat-burn-coarse-L2-s1",
+      "dinov3_sat/burn_scars/omission": "a1-sat-burn-omission-L2-s1",
+      "dinov3_sat/burn_scars/shift": "a1-sat-burn-shift-L2-s1",
+      "dofa_l/burn_scars/boundary": "a1-dofa-burn-boundary-L2-s1",
+      "dofa_l/burn_scars/clean": "a1-dofa-burn-clean-s1",
+      "dofa_l/burn_scars/coarse": "a1-dofa-burn-coarse-L2-s1",
+      "dofa_l/burn_scars/omission": "a1-dofa-burn-omission-L2-s1",
+      "dofa_l/burn_scars/shift": "a1-dofa-burn-shift-L2-s1",
+      "resnet50/burn_scars/boundary": "a1-r50-burn-boundary-L2-s1",
+      "resnet50/burn_scars/clean": "a1-r50-burn-clean-s1",
+      "resnet50/burn_scars/coarse": "a1-r50-burn-coarse-L2-s1",
+      "resnet50/burn_scars/omission": "a1-r50-burn-omission-L2-s1",
+      "resnet50/burn_scars/shift": "a1-r50-burn-shift-L2-s1",
+      "terramind_l/burn_scars/boundary": "a1-tm-burn-boundary-L2-s1",
+      "terramind_l/burn_scars/clean": "a1-tm-burn-clean-s1",
+      "terramind_l/burn_scars/coarse": "a1-tm-burn-coarse-L2-s1",
+      "terramind_l/burn_scars/omission": "a1-tm-burn-omission-L2-s1",
+      "terramind_l/burn_scars/shift": "a1-tm-burn-shift-L2-s1"
+    },
+    "mean_drop": {
+      "boundary": 11.835,
+      "coarse": 16.245,
+      "omission": 16.293,
+      "shift": 10.368
+    },
+    "mode": "per_dataset_C11",
+    "n_cells": 5,
+    "notes": [
+      "omission/coarse within 2.05 pts: majority vote 4-1 puts coarse first",
+      "boundary/shift within 2.05 pts: majority vote 4-1 confirms boundary first"
+    ],
+    "ranking": [
+      "coarse",
+      "omission",
+      "boundary",
+      "shift"
+    ],
+    "tie_sd_pts": 2.05,
+    "tie_sd_source": "gb2_pooled_seed_sd"
+  },
+  "flair2": {
+    "applied": true,
+    "applied_at": "2026-10-07T06:50:01+00:00",
+    "decided_at": "2026-10-07T06:50:01+00:00",
+    "drops_pts": {
+      "dinov3_lvd": {
+        "boundary": 6.38762196455621,
+        "coarse": 8.292290828377382,
+        "omission": 9.663546342326548,
+        "shift": 2.9080624495555085
+      },
+      "dinov3_sat": {
+        "boundary": 4.054086000728724,
+        "coarse": 4.967106396922588,
+        "omission": 8.489595801034078,
+        "shift": 3.948357716118771
+      },
+      "dofa_l": {
+        "boundary": 4.111158747920811,
+        "coarse": 6.505236691227971,
+        "omission": 7.473648195260523,
+        "shift": 0.644493440898998
+      },
+      "resnet50": {
+        "boundary": 6.419022327717244,
+        "coarse": 6.571078071756759,
+        "omission": 4.0011881037776575,
+        "shift": 5.281663668899533
+      },
+      "terramind_l": {
+        "boundary": 4.4169604879695115,
+        "coarse": 5.337031960738251,
+        "omission": 6.6737378432252825,
+        "shift": 1.657799013322304
+      }
+    },
+    "jobs": {
+      "dinov3_lvd/flair2/boundary": "a1-lvd-flair-boundary-L2-s1",
+      "dinov3_lvd/flair2/clean": "a2-lvd-flair-clean-s1-lr0.33",
+      "dinov3_lvd/flair2/coarse": "a1-lvd-flair-coarse-L2-s1",
+      "dinov3_lvd/flair2/omission": "a1-lvd-flair-omission-L2-s1",
+      "dinov3_lvd/flair2/shift": "a1-lvd-flair-shift-L2-s1",
+      "dinov3_sat/flair2/boundary": "a1-sat-flair-boundary-L2-s1",
+      "dinov3_sat/flair2/clean": "a1-sat-flair-clean-s1",
+      "dinov3_sat/flair2/coarse": "a1-sat-flair-coarse-L2-s1",
+      "dinov3_sat/flair2/omission": "a1-sat-flair-omission-L2-s1",
+      "dinov3_sat/flair2/shift": "a1-sat-flair-shift-L2-s1",
+      "dofa_l/flair2/boundary": "a1-dofa-flair-boundary-L2-s1",
+      "dofa_l/flair2/clean": "a1-dofa-flair-clean-s1",
+      "dofa_l/flair2/coarse": "a1-dofa-flair-coarse-L2-s1",
+      "dofa_l/flair2/omission": "a1-dofa-flair-omission-L2-s1",
+      "dofa_l/flair2/shift": "a1-dofa-flair-shift-L2-s1",
+      "resnet50/flair2/boundary": "a1-r50-flair-boundary-L2-s1",
+      "resnet50/flair2/clean": "a1-r50-flair-clean-s1",
+      "resnet50/flair2/coarse": "a1-r50-flair-coarse-L2-s1",
+      "resnet50/flair2/omission": "a1-r50-flair-omission-L2-s1",
+      "resnet50/flair2/shift": "a1-r50-flair-shift-L2-s1",
+      "terramind_l/flair2/boundary": "a1-tm-flair-boundary-L2-s1",
+      "terramind_l/flair2/clean": "a1-tm-flair-clean-s1",
+      "terramind_l/flair2/coarse": "a1-tm-flair-coarse-L2-s1",
+      "terramind_l/flair2/omission": "a1-tm-flair-omission-L2-s1",
+      "terramind_l/flair2/shift": "a1-tm-flair-shift-L2-s1"
+    },
+    "mean_drop": {
+      "boundary": 5.078,
+      "coarse": 6.335,
+      "omission": 7.26,
+      "shift": 2.888
+    },
+    "mode": "per_dataset_C11",
+    "n_cells": 5,
+    "notes": [],
+    "pooled_ranking_for_reference": [
+      "omission",
+      "coarse",
+      "boundary",
+      "shift"
+    ],
+    "ranking": [
+      "omission",
+      "coarse",
+      "boundary",
+      "shift"
+    ],
+    "tie_sd_pts": 0.662,
+    "tie_sd_source": "gb2_pooled_seed_sd"
+  }
+}

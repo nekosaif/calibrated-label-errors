@@ -1,0 +1,51 @@
+{
+  "dataset": "enviroatlas",
+  "condition": "nlcd",
+  "level": "REAL",
+  "noise_seed": 0,
+  "n_classes": 4,
+  "ignore_index": 255,
+  "n_tiles": 1250,
+  "n_tiles_dropped": 0,
+  "label_miou": 0.48340893066105334,
+  "per_class_iou": {
+    "0": 0.7783352395605403,
+    "1": 0.4886808714600186,
+    "2": 0.22284121555921785,
+    "3": 0.44377839606443653
+  },
+  "flip_rate": 0.42154849853515625,
+  "boundary_d_px": 7,
+  "boundary_miou_drop": 0.8180068139726504,
+  "confusion_matrix": [
+    [
+      1527767,
+      22863,
+      82417,
+      197605
+    ],
+    [
+      83998,
+      21977416,
+      11163811,
+      9364765
+    ],
+    [
+      10070,
+      2047271,
+      7028834,
+      9596329
+    ],
+    [
+      38145,
+      312817,
+      1613162,
+      16852730
+    ]
+  ],
+  "mask_sha": "f07945d1b8b5aba0c3dc4a9fc682a87723cbc35e0f56c354bb697034a5c185c2",
+  "file_sha256": "e803c5e688f34df45035b964f04ecfc0d74c8faa99731e9f198d7b1f6dced8dc",
+  "file": "f07945d1b8b5aba0c3dc4a9fc682a87723cbc35e0f56c354bb697034a5c185c2.npz",
+  "grid_name": "masks/enviroatlas_nlcd_REAL_r0.npz",
+  "clean_mask_sha": "7327c6f33dfa44eead690e9f9e01d8ba54818b568e7cdb0909f112df188d43a2"
+}

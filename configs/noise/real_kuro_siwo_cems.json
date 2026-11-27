@@ -1,0 +1,41 @@
+{
+  "dataset": "kuro_siwo",
+  "condition": "cems",
+  "level": "REAL",
+  "noise_seed": 0,
+  "n_classes": 3,
+  "ignore_index": 255,
+  "n_tiles": 480,
+  "n_tiles_dropped": 770,
+  "label_miou": 0.8930961501912238,
+  "per_class_iou": {
+    "0": 0.9890438682684587,
+    "1": 0.8825131660193418,
+    "2": 0.8077314162858711
+  },
+  "flip_rate": 0.010555620526136204,
+  "boundary_d_px": 6,
+  "boundary_miou_drop": 0.27700437133136446,
+  "confusion_matrix": [
+    [
+      21593594,
+      41576,
+      29127
+    ],
+    [
+      63529,
+      837535,
+      3057
+    ],
+    [
+      104971,
+      3337,
+      590215
+    ]
+  ],
+  "mask_sha": "3a989bb5d3c848ed45b612d760e33fd1b1704a9b466287354d4d32712c39f48f",
+  "file_sha256": "6bd3c36dea74061fb8f2fc33af530727f67bdeaa228f0bdcabf24d7725b3010c",
+  "file": "3a989bb5d3c848ed45b612d760e33fd1b1704a9b466287354d4d32712c39f48f.npz",
+  "grid_name": "masks/kuro_siwo_cems_REAL_r0.npz",
+  "clean_mask_sha": "5436e9a3c452a16cf198a80aa73371d6e85fbe310128a59550b16506307fac44"
+}

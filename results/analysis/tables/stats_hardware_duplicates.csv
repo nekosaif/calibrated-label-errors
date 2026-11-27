@@ -1,0 +1,10 @@
+scope,quantity,model,dataset,condition,level,seed,variant,blocks,max_epochs,n_runs,n_classes,classes,n_commits,between_abs,between_n,within_abs,within_n,signed,signed_n,ref_class,n_groups
+group,test mIoU,dinov3_sat,burn_scars,clean,clean,1.0,max_epochs=2,Q0,2.0,19,7,GB10 / H100 NVL / RTX 3080 / RTX 3080 Ti / RTX 4090 / RTX 5060 Ti / RTX PRO 6000,6.0,11.053073492590759,144,13.144518216139913,27,3.042197858000708,60,RTX PRO 6000,1
+group,test mIoU,dinov3_sat,flair2,clean,clean,1.0,max_epochs=2,Q0,2.0,9,5,GB10 / H100 NVL / RTX 4090 / RTX 5060 Ti / RTX PRO 6000,4.0,0.10158987676485372,31,0.08511789706108601,5,-0.036869768816775714,14,RTX PRO 6000,1
+group,test mIoU,dofa_l,chesapeake,clean,clean,1.0,max_epochs=2,Q0,2.0,2,2,RTX 3080 / RTX PRO 6000,2.0,0.5186658637292396,1,,0,0.5186658637292396,1,RTX PRO 6000,1
+group,test mIoU,dofa_l,flair2,clean,clean,1.0,max_epochs=2,Q0,2.0,9,7,GB10 / H100 NVL / RTX 3080 / RTX 3080 Ti / RTX 4090 / RTX 5060 Ti / RTX PRO 6000,5.0,0.26744417932781855,34,0.07073244581633986,2,0.273345953052904,14,RTX PRO 6000,1
+group,test mIoU,resnet50,burn_scars,clean,clean,1.0,max_epochs=2,Q0,2.0,10,7,GB10 / H100 NVL / RTX 3080 / RTX 3080 Ti / RTX 4090 / RTX 5060 Ti / RTX PRO 6000,5.0,2.0459216382120804,42,0.7661182314539824,3,-0.8888043633570781,16,RTX PRO 6000,1
+group,test mIoU,resnet50,chesapeake,clean,clean,1.0,max_epochs=2,Q0,2.0,2,2,RTX 3080 / RTX PRO 6000,2.0,0.21671492913115742,1,,0,-0.21671492913115742,1,RTX PRO 6000,1
+group,test mIoU,terramind_l,burn_scars,clean,clean,1.0,max_epochs=2,Q0,2.0,8,5,GB10 / H100 NVL / RTX 4090 / RTX 5060 Ti / RTX PRO 6000,4.0,0.15846832644212155,25,0.07507189059247328,3,-0.04109861094169531,12,RTX PRO 6000,1
+all,test mIoU,,,,,,,Q0,2.0,59,7,GB10 / H100 NVL / RTX 3080 / RTX 3080 Ti / RTX 4090 / RTX 5060 Ti / RTX PRO 6000,,2.0516969008854327,278,2.8283117362127586,40,0.3786745717908779,118,RTX PRO 6000,7
+all,paired drop,,,,,,,,,0,0,,,,0,,0,,0,RTX PRO 6000,0

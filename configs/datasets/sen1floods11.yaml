@@ -1,0 +1,57 @@
+# Sen1Floods11 hand-labelled split via TerraTorch's Sen1Floods11NonGeoDataModule (S1 stretch block, C20).
+# Condition 'otsu' swaps the label folder to S1OtsuLabelHand (real weak labels) for train and val.
+name: sen1floods11
+source: sen1floods11
+root: ${GEOCV_DATA}/sen1floods11        # v1.1/ layout from GCS (not the HF mirror): data/flood_events/HandLabeled/{S2Hand,LabelHand,S1OtsuLabelHand}
+num_classes: 2
+ignore_index: -1                        # hand labels (LabelHand, int16, no GeoTIFF nodata tag) use -1 for no data (13.7% of px); CE ignore_index=-1
+class_names: [not_water, water]
+tile_size: 512
+crop_size: 224
+n_tiles_per_axis: 3
+resolution_m: 10.0
+boundary_d_px: 3
+eval_batch_size: 8
+num_workers: 4
+
+# S2 is L1C, 13 bands (C20); TerraTorch names.
+all_bands: [COASTAL_AEROSOL, BLUE, GREEN, RED, RED_EDGE_1, RED_EDGE_2, RED_EDGE_3, NIR_BROAD, NIR_NARROW,
+            WATER_VAPOR, CIRRUS, SWIR_1, SWIR_2]
+rgb_bands: [RED, GREEN, BLUE]
+
+# Band table for the stretch block (no GB-2 reference exists for this dataset; mirrors the burn_scars choices).
+bands_per_model:
+  dinov3_sat: [RED, GREEN, BLUE]
+  dinov3_lvd: [RED, GREEN, BLUE]
+  dofa_l: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+  terramind_l: [COASTAL_AEROSOL, BLUE, GREEN, RED, RED_EDGE_1, RED_EDGE_2, RED_EDGE_3, NIR_BROAD, NIR_NARROW,
+                WATER_VAPOR, CIRRUS, SWIR_1, SWIR_2]    # the full pretrained S2L1C set
+  resnet50: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+  prithvi_300m_tl: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+
+model_band_names: {}                    # already TerraTorch / DOFA / TerraMind names
+
+# TerraTorch sen1floods11 datamodule MEANS / STDS (after constant_scale 1e-4), copied from TerraTorch.
+dataset_stats:
+  mean: {COASTAL_AEROSOL: 0.16450718, BLUE: 0.1412956, GREEN: 0.13795798, RED: 0.12353792, RED_EDGE_1: 0.1481099,
+         RED_EDGE_2: 0.23991728, RED_EDGE_3: 0.28587557, NIR_BROAD: 0.26345379, NIR_NARROW: 0.30902815,
+         WATER_VAPOR: 0.04911151, CIRRUS: 0.00652506, SWIR_1: 0.2044958, SWIR_2: 0.11912015}
+  std:  {COASTAL_AEROSOL: 0.06977374, BLUE: 0.07406382, GREEN: 0.07370365, RED: 0.08692279, RED_EDGE_1: 0.07778555,
+         RED_EDGE_2: 0.09105416, RED_EDGE_3: 0.10690993, NIR_BROAD: 0.10096586, NIR_NARROW: 0.11798815,
+         WATER_VAPOR: 0.03380113, CIRRUS: 0.01463465, SWIR_1: 0.09772074, SWIR_2: 0.07659938}
+band_divisor: {}                        # constant_scale 1e-4 already puts reflectance in [0, 1]
+
+source_kwargs:
+  split_dir: v1.1/splits/flood_handlabeled   # flood_{train,valid,test}_data.txt, one location id per line, written by
+                                             # geocv.data.sen1floods11.convert_gcs_splits from the GCS v1.1 .csv (C20): 252 / 89 / 90
+  otsu_label_dir: v1.1/data/flood_events/HandLabeled/S1OtsuLabelHand
+  otsu_label_suffix: _S1OtsuLabelHand.tif
+  otsu_nodata_value: -1                 # C20 verified 2026-10-08 on all 446 GCS v1.1 tiles: S1OtsuLabelHand is int16 with
+                                        # GeoTIFF nodata=-1 (0.11% of px), values {-1,0,1}, same convention as the hand labels'
+                                        # -1; rioxarray masked=True -> NaN -> no_label_replace=-1, so the remap is a no-op.
+                                        # S2Hand: int16, 13 bands B1..B12 incl. B8A/B10 (L1C), nodata=0 -> no_data_replace=0.
+
+subsets:
+  train_val: null
+  clean25: configs/datasets/subsets/sen1floods11_clean25.txt
+  memcrops: configs/datasets/subsets/sen1floods11_memcrops64.json

@@ -1,0 +1,64 @@
+# written for the later blocks N7 and N8 (2026-11-07) with the scheduler's assignment search, see `method`
+assignment:
+  dinov3_lvd: pro6000-bf16
+  dinov3_sat: pro6000-bf16
+  dofa_l: rtx3080ti-bf16
+  resnet50: rtx3080-bf16
+  terramind_l: pro6000-bf16
+blocks:
+- N7
+- N8
+chosen_at: '2026-11-07T13:29:03+00:00'
+constraints:
+  12 GB lanes (rtx3080ti-bf16, rtx3080-bf16): 'DINOv3 ViT-L on FLAIR-2 (13.1 GB peak)
+    and TerraMind-L on burn scars ran out of memory in the 3080 Ti Q0 probes (q0-rtx3080ti-bf16-sat-flair-1,
+    q0-rtx3080ti-bf16-tm-burn-1: torch.OutOfMemoryError), so dinov3_sat, dinov3_lvd
+    and terramind_l go to pro6000-bf16 only; dofa_l (7.6 GB peak, its FLAIR-2 probe
+    ran there) and resnet50 (2.7 GB) take the two 12 GB lanes'
+disabled_workers:
+- gb10-bf16
+- rtx4090-bf16
+- rtx5060ti-bf16
+jobs:
+  pro6000-bf16: 464
+  rtx3080-bf16: 140
+  rtx3080ti-bf16: 140
+jobs_per_block:
+  grid_n7:
+    pro6000-bf16: 370
+    rtx3080-bf16: 90
+    rtx3080ti-bf16: 90
+  grid_n8:
+    pro6000-bf16: 94
+    rtx3080-bf16: 50
+    rtx3080ti-bf16: 50
+lane_hours:
+  pro6000-bf16: 35.97
+  rtx3080-bf16: 18.67
+  rtx3080ti-bf16: 32.67
+makespan_h: 35.97
+method: 'scheduler assignment enumeration (minutes_table / model_load_table
+  / enumerate_assignments) over the N7 and N8 jobs of src/geocv/grid.py with the three
+  enabled lanes at one slot each, filtered by the memory constraint; the DINOv3 pair
+  stays on one lane. Best feasible map: makespan bound by pro6000-bf16; the alternative
+  (DOFA-L on pro6000, TerraMind-L on a 12 GB lane) is infeasible (OOM)'
+minutes_source:
+  pro6000-bf16: measured (2026-10-07 serial probes)
+  rtx3080-bf16: = rtx3080ti-bf16 (same card class) until its Q0 probe lands
+  rtx3080ti-bf16: measured 2026-11-07 (flair2 derived from the DOFA-L FLAIR-2 probe)
+previous:
+  assignment:
+    dinov3_lvd: pro6000-bf16
+    dinov3_sat: pro6000-bf16
+    dofa_l: rtx4090-bf16
+    prithvi_300m_tl: pro6000-bf16
+    resnet50: gb10-bf16
+    terramind_l: rtx4090-bf16
+  chosen_at: '2026-10-07T04:13:42+00:00'
+  makespan_h: 26.69
+projected_finish: '2026-11-09T01:27:03+00:00'
+slots:
+  pro6000-bf16: 1
+  rtx3080-bf16: 1
+  rtx3080ti-bf16: 1
+total_h: 87.3

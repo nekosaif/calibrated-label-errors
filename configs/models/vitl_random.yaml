@@ -1,0 +1,39 @@
+# ViT-L/16 UNet, random init (stretch block S5): the "no pretraining" corner of RQ1 at ViT
+# scale. Architecture, crops, decoder, neck and recipe are exactly those of the DINOv3 pair
+# (dinov3_sat / dinov3_lvd): timm vit_large_patch16_dinov3 (the architecture both .sat493m and .lvd1689m
+# tag; state-dict shapes verified identical), RGB in_chans=3, out_indices [5, 11, 17, 23], 224 crops,
+# learned pyramid + TerraTorch UNet. Only the initialisation differs: timm's own init, no checkpoint.
+# Jobs carry overrides.init: random (as A6's R50 arm); `random_init_only` makes init: pretrained a
+# ConfigError, so this file can never silently pull the default .lvd1689m tag.
+name: vitl_random
+encoder:
+  registry: timm
+  id: vit_large_patch16_dinov3          # architecture only, no pretrained tag; built with pretrained=False
+  kwargs:
+    features_only: true
+    out_indices: [5, 11, 17, 23]        # = dinov3_sat / dinov3_lvd
+    in_chans: 3
+    img_size: 224
+    dynamic_img_size: true
+  feature_format: nchw
+  embed_dims: [1024, 1024, 1024, 1024]
+  pyramid: learned
+  band_kwarg: {style: none}
+  fixed_rgb: true                       # same RGB input as the DINOv3 pair (C23)
+normalisation:
+  # No checkpoint, hence no checkpoint-native statistics: GB-2 per-band dataset z-score of the RGB bands.
+  scheme: dataset_zscore
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:
+  # No GB-2 value exists for a random-init ViT-L. Base = dinov3_sat's C4 values (GB-2 dinov3_vitl16 HPO,
+  # unrounded as in dinov3_sat.yaml); the S5lr block runs x1 / x3 / x10 of it at clean seed 1 on both
+  # datasets and the scheduler applies the pick (val_miou_clean_at_best) to every S5 job via resolve-lr.
+  full:
+    burn_scars: {lr: 6.82e-5, batch: 16}
+    flair2: {lr: 2.017e-5, batch: 32}
+    sen1floods11: {lr: 6.82e-5, batch: 16}   # not part of S5; burn_scars reused. VERIFY
+  frozen: {}                            # a frozen random encoder is not a defined arm
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: true
+random_init_only: true                  # init: pretrained is a ConfigError for this model

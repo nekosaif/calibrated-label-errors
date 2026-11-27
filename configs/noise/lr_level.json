@@ -1,0 +1,44 @@
+{
+  "level": "LR",
+  "rule": "median label mIoU of the measured real pairs",
+  "target_miou": 0.6229,
+  "n_pairs": 6,
+  "inputs": [
+    {
+      "dataset": "chesapeake",
+      "condition": "nlcd",
+      "label_miou": 0.5709904713415095,
+      "flip_rate": 0.2121044677734375
+    },
+    {
+      "dataset": "cloudsen12",
+      "condition": "s2cloudless",
+      "label_miou": 0.33074634750313253,
+      "flip_rate": 0.2648622222900391
+    },
+    {
+      "dataset": "dfc2020",
+      "condition": "modis",
+      "label_miou": 0.6748530195192224,
+      "flip_rate": 0.12477600431181694
+    },
+    {
+      "dataset": "enviroatlas",
+      "condition": "nlcd",
+      "label_miou": 0.48340893066105334,
+      "flip_rate": 0.42154849853515625
+    },
+    {
+      "dataset": "kuro_siwo",
+      "condition": "cems",
+      "label_miou": 0.8930961501912238,
+      "flip_rate": 0.010555620526136204
+    },
+    {
+      "dataset": "sen1floods11",
+      "condition": "otsu",
+      "label_miou": 0.691,
+      "flip_rate": 0.079
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+ "dataset": "enviroatlas",
+ "seed": 0,
+ "tile_size": 256,
+ "crop_size": 224,
+ "crops": [
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4008040_nw_y05888_x03072",
+   "y": 19,
+   "x": 31
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007925_ne_y05120_x01024",
+   "y": 29,
+   "x": 11
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007933_se_y00512_x00256",
+   "y": 9,
+   "x": 4
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4007934_sw_y04864_x01280",
+   "y": 29,
+   "x": 17
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007925_nw_y04864_x00000",
+   "y": 22,
+   "x": 32
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007934_ne_y05120_x00512",
+   "y": 29,
+   "x": 12
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4008040_nw_y04096_x02048",
+   "y": 6,
+   "x": 29
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4008048_nw_y03072_x01024",
+   "y": 25,
+   "x": 12
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007942_sw_y06144_x02304",
+   "y": 31,
+   "x": 27
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007925_nw_y03072_x00000",
+   "y": 1,
+   "x": 7
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008040_sw_y01280_x04096",
+   "y": 12,
+   "x": 15
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007925_nw_y01280_x00256",
+   "y": 21,
+   "x": 10
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4008040_nw_y03584_x01536",
+   "y": 3,
+   "x": 7
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4008048_nw_y03584_x03584",
+   "y": 16,
+   "x": 29
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008040_ne_y00256_x01792",
+   "y": 20,
+   "x": 26
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4008040_nw_y01280_x00256",
+   "y": 25,
+   "x": 4
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4007941_nw_y03072_x04352",
+   "y": 30,
+   "x": 30
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008040_sw_y03584_x00768",
+   "y": 13,
+   "x": 32
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007933_nw_y01536_x02816",
+   "y": 14,
+   "x": 8
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4007941_nw_y01024_x02816",
+   "y": 15,
+   "x": 14
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008032_sw_y04352_x01280",
+   "y": 31,
+   "x": 17
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007934_nw_y00000_x00000",
+   "y": 6,
+   "x": 21
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007933_nw_y03584_x04096",
+   "y": 16,
+   "x": 14
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4007934_ne_y02560_x00000",
+   "y": 1,
+   "x": 4
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007926_sw_y01024_x01024",
+   "y": 14,
+   "x": 30
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007933_se_y04352_x03328",
+   "y": 31,
+   "x": 22
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007925_nw_y03584_x03840",
+   "y": 20,
+   "x": 1
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007933_se_y04608_x03584",
+   "y": 11,
+   "x": 26
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4008040_nw_y03840_x02304",
+   "y": 32,
+   "x": 24
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007925_sw_y02560_x01792",
+   "y": 19,
+   "x": 6
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008032_ne_y03840_x03840",
+   "y": 31,
+   "x": 20
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008040_sw_y00512_x02560",
+   "y": 0,
+   "x": 16
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4008048_ne_y02048_x03072",
+   "y": 15,
+   "x": 0
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4007934_sw_y04864_x00000",
+   "y": 27,
+   "x": 30
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007925_nw_y02304_x02048",
+   "y": 25,
+   "x": 23
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007942_sw_y00768_x01536",
+   "y": 13,
+   "x": 10
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007925_sw_y00256_x02560",
+   "y": 16,
+   "x": 0
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008032_ne_y03584_x01792",
+   "y": 13,
+   "x": 3
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007933_se_y02560_x03072",
+   "y": 17,
+   "x": 25
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4007942_sw_y02560_x03072",
+   "y": 7,
+   "x": 4
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008040_se_y02048_x04096",
+   "y": 25,
+   "x": 16
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007925_sw_y06144_x02560",
+   "y": 2,
+   "x": 29
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4008040_nw_y01280_x03072",
+   "y": 13,
+   "x": 30
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4008031_se_y02560_x04096",
+   "y": 9,
+   "x": 8
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4007941_ne_y03584_x03072",
+   "y": 24,
+   "x": 2
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4007925_ne_y03584_x00512",
+   "y": 24,
+   "x": 16
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008040_sw_y02048_x02816",
+   "y": 23,
+   "x": 27
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007933_nw_y04608_x02304",
+   "y": 30,
+   "x": 20
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4007941_nw_y00000_x01792",
+   "y": 30,
+   "x": 2
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val5/4008040_nw_y04864_x02304",
+   "y": 6,
+   "x": 21
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4007942_nw_y05888_x04096",
+   "y": 3,
+   "x": 11
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4008032_se_y05376_x04352",
+   "y": 4,
+   "x": 7
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007925_ne_y03328_x01280",
+   "y": 24,
+   "x": 14
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008032_ne_y02560_x01536",
+   "y": 32,
+   "x": 28
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008040_ne_y00000_x02304",
+   "y": 30,
+   "x": 31
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007925_nw_y00768_x04096",
+   "y": 22,
+   "x": 4
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008032_sw_y04352_x04096",
+   "y": 31,
+   "x": 18
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007942_sw_y02560_x02048",
+   "y": 28,
+   "x": 25
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4008039_ne_y05888_x01280",
+   "y": 0,
+   "x": 8
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/val/4007941_ne_y03328_x04096",
+   "y": 3,
+   "x": 8
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4007925_nw_y01280_x04352",
+   "y": 28,
+   "x": 7
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4008032_sw_y05888_x00512",
+   "y": 2,
+   "x": 6
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/test/4008031_se_y02048_x01792",
+   "y": 32,
+   "x": 29
+  },
+  {
+   "tile_id": "pittsburgh_pa-2010_1m/train/4007934_sw_y03840_x01280",
+   "y": 27,
+   "x": 7
+  }
+ ]
+}

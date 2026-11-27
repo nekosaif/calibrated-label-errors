@@ -1,0 +1,434 @@
+{
+  "dataset": "burn_scars",
+  "n_classes": 2,
+  "ignore_index": 2,
+  "n_tiles": 684,
+  "tile_shape": [
+    512,
+    512
+  ],
+  "boundary_d_px": 14,
+  "targets": {
+    "L1": 0.85,
+    "L2": 0.7,
+    "LR": 0.6229
+  },
+  "tolerance": 0.01,
+  "calibrated_on_noise_seed": 1,
+  "realisations": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "clean_mask_sha": "9d6b52dee36e5a5c6e1f4c002b2632eddff2440d7bdb012d6f9dc088fbdffa01",
+  "type_params": {},
+  "entries": [
+    {
+      "type": "shift",
+      "target": 0.6229,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 104.0,
+      "params": {},
+      "achieved_miou": 0.6180261226419406,
+      "converged": true,
+      "bisection_iters": 4,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 128.0,
+          "miou": 0.5906749118110448
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.6904494223049191
+        },
+        {
+          "knob": 96.0,
+          "miou": 0.6294384040265399
+        },
+        {
+          "knob": 112.0,
+          "miou": 0.6078413336668111
+        },
+        {
+          "knob": 104.0,
+          "miou": 0.6180261226419406
+        }
+      ],
+      "level": "LR",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6180261226419406,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8866439791613508,
+            "1": 0.3494082661225304
+          },
+          "pixel_change_rate": 0.10685101234998542,
+          "boundary_miou": 0.33262786606353584,
+          "boundary_miou_drop": 0.6673721339364642,
+          "mask_sha": "cb155ee4a009dd8ab0c3f0c1b9e761fe8bd7010b7aac0a4b389aff52900c44ad",
+          "file": "b42a58d39d2802922858984076e214ce39f15a64580a6af51350d4104016350c.npz",
+          "alias": "burn_scars_shift_LR_r1.npz",
+          "file_sha256": "b42a58d39d2802922858984076e214ce39f15a64580a6af51350d4104016350c"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.6146724062336654,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8856689017689878,
+            "1": 0.34367591069834297
+          },
+          "pixel_change_rate": 0.10787295463926204,
+          "boundary_miou": 0.3315086886876671,
+          "boundary_miou_drop": 0.668491311312333,
+          "mask_sha": "1aeb7eba73f5698c7aea140ea279827fad52e1cc235940f36b9b581ad46724d7",
+          "file": "62f50274f0d65236346337107480e4bf02f5870fda530088af992141de3e6c7f.npz",
+          "alias": "burn_scars_shift_LR_r2.npz",
+          "file_sha256": "62f50274f0d65236346337107480e4bf02f5870fda530088af992141de3e6c7f"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6153832709416976,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8860749027606911,
+            "1": 0.34469163912270423
+          },
+          "pixel_change_rate": 0.10748416213362655,
+          "boundary_miou": 0.3318762275700739,
+          "boundary_miou_drop": 0.668123772429926,
+          "mask_sha": "ee053123d919e3eaf0dd39a9cf2bca23561c05a5602ffb7bf469975b1e60db18",
+          "file": "fc417fa5d40248795e6e5aa81a2fe13b3fd87c24ad591215d92a15abf61bc080.npz",
+          "alias": "burn_scars_shift_LR_r3.npz",
+          "file_sha256": "fc417fa5d40248795e6e5aa81a2fe13b3fd87c24ad591215d92a15abf61bc080"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6159971556481826,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8865574502184357,
+            "1": 0.3454368610779294
+          },
+          "pixel_change_rate": 0.1070346250025719,
+          "boundary_miou": 0.33231306780970504,
+          "boundary_miou_drop": 0.667686932190295,
+          "mask_sha": "2968af8ecf364014842c638ac5287970f136b7d4c5d83cdff3620e2e967c9219",
+          "file": "a53c453546cb4e6daa9c1c5e2fb068a52cdc4eee4d47ad2d5e0e7274ba0ef076.npz",
+          "alias": "burn_scars_shift_LR_r4.npz",
+          "file_sha256": "a53c453546cb4e6daa9c1c5e2fb068a52cdc4eee4d47ad2d5e0e7274ba0ef076"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6135572465224316,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.885261351895873,
+            "1": 0.3418531411489903
+          },
+          "pixel_change_rate": 0.10828514710901682,
+          "boundary_miou": 0.33260032864443967,
+          "boundary_miou_drop": 0.6673996713555603,
+          "mask_sha": "9d05eb1562cec90a6f5cf9b77f01e972564b1fe816cca079aa83361f96eb8115",
+          "file": "c8659c714d20b402ec6b072e9b12986eaff48ffd4be2947453e042ca5b567bb7.npz",
+          "alias": "burn_scars_shift_LR_r5.npz",
+          "file_sha256": "c8659c714d20b402ec6b072e9b12986eaff48ffd4be2947453e042ca5b567bb7"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.8866439791613508,
+        "1": 0.3494082661225304
+      },
+      "pixel_change_rate": 0.10685101234998542,
+      "boundary_miou": 0.33262786606353584,
+      "boundary_miou_drop": 0.6673721339364642,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "coarse",
+      "level": "LR",
+      "target": 0.6229,
+      "error": "coarse: upper knob bound 256.0 gives mIoU 0.6752 > target 0.6229; raise the bound"
+    },
+    {
+      "type": "boundary",
+      "target": 0.6229,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 52.0,
+      "params": {},
+      "achieved_miou": 0.6189556318493135,
+      "converged": true,
+      "bisection_iters": 4,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.5823875929129994
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.6998458500077173
+        },
+        {
+          "knob": 48.0,
+          "miou": 0.6330313462178669
+        },
+        {
+          "knob": 56.0,
+          "miou": 0.6061154356098015
+        },
+        {
+          "knob": 52.0,
+          "miou": 0.6189556318493135
+        }
+      ],
+      "level": "LR",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6189556318493135,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8690888340835302,
+            "1": 0.3688224296150966
+          },
+          "pixel_change_rate": 0.12160852059558631,
+          "boundary_miou": 0.3164386622001129,
+          "boundary_miou_drop": 0.683561337799887,
+          "mask_sha": "2318c601cec92e4cdd6bd68869328e13fea89bae9c434ac54657e90ada5fa5d8",
+          "file": "05c3143a83de0907756a4e38d94342804c48dd0639291e09fbdc17f37af6acff.npz",
+          "alias": "burn_scars_boundary_LR_r1.npz",
+          "file_sha256": "05c3143a83de0907756a4e38d94342804c48dd0639291e09fbdc17f37af6acff"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.613915783216788,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8665710983352464,
+            "1": 0.36126046809832957
+          },
+          "pixel_change_rate": 0.12406622303062358,
+          "boundary_miou": 0.3154118559122992,
+          "boundary_miou_drop": 0.6845881440877009,
+          "mask_sha": "f43d6e6060699604cf9b7dc3a9a2d989c7a6ab595b74cc44b38be7b01669bcf7",
+          "file": "e7936c454a5d07547dd111ef2bf311e181c49888455bfd1e96d39d47d1d33ee4.npz",
+          "alias": "burn_scars_boundary_LR_r2.npz",
+          "file_sha256": "e7936c454a5d07547dd111ef2bf311e181c49888455bfd1e96d39d47d1d33ee4"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6241343333466141,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.869616916411372,
+            "1": 0.37865175028185616
+          },
+          "pixel_change_rate": 0.12078592918626073,
+          "boundary_miou": 0.3180262477854953,
+          "boundary_miou_drop": 0.6819737522145046,
+          "mask_sha": "8c189c415766d41304e4ec0bf2aedae623393259c77eea2c613320c87a7e3f98",
+          "file": "87558b6f7ae0971b8ec112eaabee9d29d3953e9efddc3f05514b7837b4918d14.npz",
+          "alias": "burn_scars_boundary_LR_r3.npz",
+          "file_sha256": "87558b6f7ae0971b8ec112eaabee9d29d3953e9efddc3f05514b7837b4918d14"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6148372292962263,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8683028644080076,
+            "1": 0.36137159418444487
+          },
+          "pixel_change_rate": 0.12256350816118167,
+          "boundary_miou": 0.3181231097255654,
+          "boundary_miou_drop": 0.6818768902744345,
+          "mask_sha": "d072d700a72de9a9da49457719d118e8fb13d76c0c692ac40accdc721bcc3734",
+          "file": "e132cea3ee3aa734c99785237711e835c8a0bc10655f5b2d9641372c215bf7f6.npz",
+          "alias": "burn_scars_boundary_LR_r4.npz",
+          "file_sha256": "e132cea3ee3aa734c99785237711e835c8a0bc10655f5b2d9641372c215bf7f6"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6244234213762648,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.8670617193860348,
+            "1": 0.3817851233664948
+          },
+          "pixel_change_rate": 0.12285241224513228,
+          "boundary_miou": 0.3172418375597111,
+          "boundary_miou_drop": 0.682758162440289,
+          "mask_sha": "7f588927c595a0415552e5265971a968fd1e6736d139b5e6754ae2686b9147a8",
+          "file": "3273df8b104f728b30bd9229cde6f2d1dd16e255793c4d32b0cef77488cd2a03.npz",
+          "alias": "burn_scars_boundary_LR_r5.npz",
+          "file_sha256": "3273df8b104f728b30bd9229cde6f2d1dd16e255793c4d32b0cef77488cd2a03"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.8690888340835302,
+        "1": 0.3688224296150966
+      },
+      "pixel_change_rate": 0.12160852059558631,
+      "boundary_miou": 0.3164386622001129,
+      "boundary_miou_drop": 0.683561337799887,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "omission",
+      "target": 0.6229,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 0.65625,
+      "params": {},
+      "achieved_miou": 0.6274900250633586,
+      "converged": true,
+      "bisection_iters": 5,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 1.0,
+          "miou": 0.4440358555380263
+        },
+        {
+          "knob": 0.5,
+          "miou": 0.7273914730337786
+        },
+        {
+          "knob": 0.75,
+          "miou": 0.568963555086372
+        },
+        {
+          "knob": 0.625,
+          "miou": 0.635792723604121
+        },
+        {
+          "knob": 0.6875,
+          "miou": 0.6072132261544327
+        },
+        {
+          "knob": 0.65625,
+          "miou": 0.6274900250633586
+        }
+      ],
+      "level": "LR",
+      "knob_unit": "probability",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.6274900250633586,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9224076527947402,
+            "1": 0.3325723973319769
+          },
+          "pixel_change_rate": 0.07470402954724399,
+          "boundary_miou": 0.5668927577943066,
+          "boundary_miou_drop": 0.4331072422056934,
+          "mask_sha": "e3d3ba01865760adcc3d6e339ff66795b8e466b1c588902ea60ec965fa4f8486",
+          "file": "38fc08c5067a1a6b1914df4fbf0049d82e46ab1cd12260be5f5b99c15d11c65d.npz",
+          "alias": "burn_scars_omission_LR_r1.npz",
+          "file_sha256": "38fc08c5067a1a6b1914df4fbf0049d82e46ab1cd12260be5f5b99c15d11c65d"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.6696852456103837,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9306467074840269,
+            "1": 0.40872378373674056
+          },
+          "pixel_change_rate": 0.06618053516777245,
+          "boundary_miou": 0.6010119346926192,
+          "boundary_miou_drop": 0.39898806530738085,
+          "mask_sha": "75e71097c0c23b363402ca6d742214ac6b0337e24e1ad94f7c42d57f9f378d3e",
+          "file": "de4daa9f3401ea28b5e8460fd4e6593f634640655ca9bc13b3286c528013ef72.npz",
+          "alias": "burn_scars_omission_LR_r2.npz",
+          "file_sha256": "de4daa9f3401ea28b5e8460fd4e6593f634640655ca9bc13b3286c528013ef72"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.6191798757553894,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9208005173300704,
+            "1": 0.31755923418070836
+          },
+          "pixel_change_rate": 0.07638442721010152,
+          "boundary_miou": 0.5611609241146811,
+          "boundary_miou_drop": 0.4388390758853189,
+          "mask_sha": "e5388b1d5991c290fa1fad0fcbc9205f8f33f94ce19b649b3c2f9d9984b457e8",
+          "file": "3c1ab5180521b479b615390259f780bfb8617a99d125116e6972c7408b1b47db.npz",
+          "alias": "burn_scars_omission_LR_r3.npz",
+          "file_sha256": "3c1ab5180521b479b615390259f780bfb8617a99d125116e6972c7408b1b47db"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.6409179870966422,
+          "within_tolerance": false,
+          "per_class_iou": {
+            "0": 0.9250152765738082,
+            "1": 0.3568206976194761
+          },
+          "pixel_change_rate": 0.07198995878675014,
+          "boundary_miou": 0.5694073154341525,
+          "boundary_miou_drop": 0.43059268456584754,
+          "mask_sha": "8de6804813f8502901bbf950c8be8ff9de53fc82b935c5e4404040123ee4a1c4",
+          "file": "584542484777ac669e997e5a1a3b4826b08a5fcf13536e1faa726a421c9dcdb9.npz",
+          "alias": "burn_scars_omission_LR_r4.npz",
+          "file_sha256": "584542484777ac669e997e5a1a3b4826b08a5fcf13536e1faa726a421c9dcdb9"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.6292856065187857,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9227555738698581,
+            "1": 0.33581563916771345
+          },
+          "pixel_change_rate": 0.07434101903800343,
+          "boundary_miou": 0.5716028616810898,
+          "boundary_miou_drop": 0.42839713831891024,
+          "mask_sha": "93926bc3c1d2f2c3985e96ab7a5ada2a6500fb843ab4222e36c06ac588d45410",
+          "file": "9d0bdbaf23bf3eace08bb4c75f9c93f72ddac9f033f57c570cdf221c5ea9593b.npz",
+          "alias": "burn_scars_omission_LR_r5.npz",
+          "file_sha256": "9d0bdbaf23bf3eace08bb4c75f9c93f72ddac9f033f57c570cdf221c5ea9593b"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9224076527947402,
+        "1": 0.3325723973319769
+      },
+      "pixel_change_rate": 0.07470402954724399,
+      "boundary_miou": 0.5668927577943066,
+      "boundary_miou_drop": 0.4331072422056934,
+      "all_realisations_within_tolerance": false
+    }
+  ],
+  "failed": [
+    {
+      "type": "coarse",
+      "level": "LR",
+      "error": "coarse: upper knob bound 256.0 gives mIoU 0.6752 > target 0.6229; raise the bound"
+    }
+  ],
+  "wall_s": 151.0460205078125
+}

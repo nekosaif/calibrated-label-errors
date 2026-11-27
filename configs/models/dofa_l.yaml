@@ -1,0 +1,31 @@
+# DOFA-L via TerraTorch's dofa_large_patch16_224 (wavelength-conditioned patch embedding), all optical bands.
+name: dofa_l
+encoder:
+  registry: terratorch
+  id: dofa_large_patch16_224
+  kwargs:
+    pretrained: true
+    # torchgeo/dofa weights from the HF cache (same revision as env/hf_revisions.txt); resolved offline.
+    ckpt_data: https://hf.co/torchgeo/dofa/resolve/main/dofa_large_patch16_224-0ff904d3.pth
+    out_indices: [5, 11, 17, 23]
+    img_size: 224
+  feature_format: tokens_cls           # (B, 1+N, D) per block, cls token first
+  embed_dims: [1024, 1024, 1024, 1024]
+  pyramid: learned
+  band_kwarg: {style: model_bands}     # model_bands=[DOFA wave names] (geocv model_band_names)
+  fixed_rgb: false
+normalisation:
+  scheme: dataset_zscore               # GB-2 per-band train-split z-score (ds_*.py normalization_stats).
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:
+  full:
+    burn_scars: {lr: 1.861e-5, batch: 32}
+    flair2: {lr: 6.89e-6, batch: 8}
+    sen1floods11: {lr: 1.861e-5, batch: 32}   # no GB-2 value: burn_scars reused. VERIFY
+  frozen:
+    burn_scars: {lr: 3.63e-5, batch: 16}
+    flair2: {lr: 2.57e-4, batch: 8}
+    sen1floods11: {lr: 3.63e-5, batch: 16}
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: false

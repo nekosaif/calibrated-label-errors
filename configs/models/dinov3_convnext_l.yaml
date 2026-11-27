@@ -1,0 +1,41 @@
+# DINOv3 ConvNeXt-Large, LVD-1689M (web images) via timm, UNet decoder on its 4 stages (stretch block S6,
+# added later). GB-2's "web DINOv3" CNN baseline (backbone dinov3_convnext_large in
+# results/geobench2/main_full_ft.csv). Checkpoint: the ungated timm mirror timm/convnext_large.dinov3_lvd1689m
+# of facebook/dinov3-convnext-large-pretrain-lvd1689m (revision in env/hf_revisions.txt); loads strictly in
+# timm 1.0.30 with features_only (verified: channels 192/384/768/1536 at strides 4/8/16/32).
+name: dinov3_convnext_l
+encoder:
+  registry: timm
+  id: convnext_large.dinov3_lvd1689m
+  kwargs:
+    features_only: true
+    out_indices: [0, 1, 2, 3]           # the 4 ConvNeXt stages, strides 4/8/16/32
+    in_chans: 3
+  feature_format: nchw
+  embed_dims: [192, 384, 768, 1536]
+  pyramid: none                         # already a 4-level pyramid (as resnet50)
+  band_kwarg: {style: none}
+  fixed_rgb: true                       # RGB regardless of the dataset band set (as the DINOv3 ViT pair)
+  # conv_dw gets a contiguous NCHW input (same arithmetic): on the GB10 (cuDNN 9.24) the channels_last
+  # LayerNorm2d output makes the bf16 depthwise conv fail with CUDNN_STATUS_BAD_PARAM. Applied on every
+  # lane so all S6 runs share one code path (models/encoders.py make_dwconv_inputs_contiguous).
+  contiguous_dwconv: true
+normalisation:
+  # Same scheme field as dinov3_lvd (D-6): the checkpoint's own timm data config (ImageNet statistics).
+  scheme: checkpoint_native
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  source: timm pretrained_cfg convnext_large.dinov3_lvd1689m
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:
+  # GB-2 HPO values of dinov3_convnext_large (results/geobench2/main_full_ft.csv, unrounded).
+  # burn_scars batch 32 on the 24 GB RTX 4090: peak memory checked in the GB10 smoke
+  #, below the 20 GB limit, so no batch split / accumulation.
+  full:
+    burn_scars: {lr: 1.8652171661766186e-05, batch: 32}
+    flair2: {lr: 8.481730635655304e-06, batch: 8}
+    sen1floods11: {lr: 1.8652171661766186e-05, batch: 32}   # not part of S6 (S1F not in GB-2): burn_scars reused. VERIFY
+  frozen: {}                            # no frozen-encoder arm
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: false

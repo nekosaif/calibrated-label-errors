@@ -1,0 +1,51 @@
+{
+  "dataset": "chesapeake",
+  "condition": "nlcd",
+  "level": "REAL",
+  "noise_seed": 0,
+  "n_classes": 4,
+  "ignore_index": 255,
+  "n_tiles": 1250,
+  "n_tiles_dropped": 0,
+  "label_miou": 0.5709904713415095,
+  "per_class_iou": {
+    "0": 0.5844142153120162,
+    "1": 0.6586204773083127,
+    "2": 0.7116805834890596,
+    "3": 0.3292466092566493
+  },
+  "flip_rate": 0.2121044677734375,
+  "boundary_d_px": 7,
+  "boundary_miou_drop": 0.7859694989301655,
+  "confusion_matrix": [
+    [
+      1075463,
+      351332,
+      184855,
+      124085
+    ],
+    [
+      42504,
+      22534915,
+      6112236,
+      1384872
+    ],
+    [
+      54952,
+      3486624,
+      37427758,
+      2945593
+    ],
+    [
+      7050,
+      302844,
+      2378651,
+      3506266
+    ]
+  ],
+  "mask_sha": "1a9204f7ca443892de5b5eb40f59250807ddadace8973a8148ac55e1f396aff4",
+  "file_sha256": "2296d7b024f4b8cff8d36919a1d0c3f815eb9768492510d3014b0757e7cf6620",
+  "file": "1a9204f7ca443892de5b5eb40f59250807ddadace8973a8148ac55e1f396aff4.npz",
+  "grid_name": "masks/chesapeake_nlcd_REAL_r0.npz",
+  "clean_mask_sha": "34da5175dbd5b1d566982ba756fea924d54949545db81b069ace3d09e0c75295"
+}

@@ -1,0 +1,59 @@
+# Chesapeake Land Cover, CVPR 2019 release (Robinson et al., doi:10.1109/CVPR.2019.01301), block D1. Delaware only: 1,000 train / 250 validation / 1,000 test chips of
+# 256 px drawn once (seed 0, geocv.data.chesapeake build) from the release's own de-train / de-val / de-test tiles.
+# Real pair: the 1 m Conservancy label (clean) against NLCD 2011 30 m resampled to 1 m (condition 'nlcd', level REAL,
+# packed by geocv.noise.real_pairs into masks/chesapeake_nlcd_REAL_r0.npz); test always scores the 1 m label.
+name: chesapeake
+source: chips                           # chip-array layout of geocv.data.chips: <split>_{image,clean,nlcd}.npy + <split>_ids.txt + chips.json
+root: ${GEOCV_DATA}/chesapeake
+num_classes: 4
+ignore_index: 255                       # no-data of either label layer; chips are drawn fully labelled, so it never occurs
+class_names: [water, tree_canopy, low_vegetation, impervious]
+real_conditions: [nlcd]
+real_sources: {nlcd: "NLCD 2011 30 m (release nlcd layer, resampled to the 1 m NAIP grid by the release)"}
+tile_size: 256
+crop_size: 224
+n_tiles_per_axis: 2                     # 2x2 tiled inference on 256 px chips (224 px crops, 32 px overlap)
+resolution_m: 1.0
+boundary_d_px: 3                        # C21: filled from the calibration (max(3, w_L2)) once the masks exist
+eval_batch_size: 16
+num_workers: 4
+
+all_bands: [red, green, blue, nir]      # NAIP 2013 'naip-new' layer, 8-bit counts
+rgb_bands: [red, green, blue]
+bands_per_model:                        # FLAIR-2's aerial RGBN mapping (no elevation here)
+  dinov3_sat: [red, green, blue]
+  dinov3_lvd: [red, green, blue]
+  dofa_l: [red, green, blue, nir]
+  terramind_l: [blue, green, red, nir]  # S2L2A modality subset BLUE, GREEN, RED, NIR_BROAD
+  resnet50: [red, green, blue, nir]
+model_band_names:
+  red: RED
+  green: GREEN
+  blue: BLUE
+  nir: NIR_BROAD                        # NAIP NIR 0.83 um
+# Per-band mean / std over the 1,000 train chips in raw counts (python -I -m geocv.data.chesapeake stats --root ...).
+# Values of the Delaware build; re-run stats after the master build and paste. VERIFY on data
+dataset_stats:
+  mean: {red: 116.97476019287109, green: 132.75315133666993, blue: 128.03948370361329, nir: 189.65977893066406}
+  std: {red: 42.53466301329167, green: 35.576794208238624, blue: 24.674059164339035, nir: 43.719636873333435}
+band_divisor: {red: 255.0, green: 255.0, blue: 255.0, nir: 255.0}
+
+# lr / batch per model (geocv.config._hparams dataset-YAML fallback: no model YAML changes, no finished run's config_hash
+# moves). No GB-2 rate exists for Chesapeake: the FLAIR-2 (aerial RGBN land cover) values of each model YAML are reused.
+hparams:
+  full:
+    dinov3_sat: {lr: 2.017e-5, batch: 32}
+    dinov3_lvd: {lr: 2.017e-5, batch: 32}
+    dofa_l: {lr: 6.89e-6, batch: 8}
+    terramind_l: {lr: 2.157e-5, batch: 32}
+    resnet50: {lr: 1.96e-4, batch: 16}
+  frozen:
+    dinov3_sat: {lr: 4.49e-4, batch: 8}
+    dinov3_lvd: {lr: 4.49e-4, batch: 8}
+    dofa_l: {lr: 2.57e-4, batch: 8}
+    terramind_l: {lr: 1.42e-4, batch: 32}
+
+subsets:
+  train_val: null                       # whole chip splits (1,000 / 250 drawn at build time)
+  clean25: configs/datasets/subsets/chesapeake_clean25.txt     # python -I -m geocv.data.subsets clean25 --dataset chesapeake
+  memcrops: configs/datasets/subsets/chesapeake_memcrops64.json

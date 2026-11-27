@@ -1,0 +1,5 @@
+arm,trainable_blocks,n_trainable_params,n_encoder_params,params_source,n_planned,seeds,n_diag,d_px
+t00,0,0.0,303077376.0,run,60,5,60,3
+t06,6,75571200.0,303077376.0,run,60,5,60,3
+t12,12,151142400.0,303077376.0,run,60,5,60,3
+t24,24,303077376.0,303077376.0,run,36,3,36,3

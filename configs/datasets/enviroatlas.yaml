@@ -1,0 +1,52 @@
+# EnviroAtlas (Rolf et al. 2022, Zenodo 10.5281/zenodo.5778193, torchgeo EnviroAtlas layout), block D4.
+# NAIP 1 m RGBN over four US cities; chips of 256 px drawn once (seed 0, geocv.data.enviroatlas build): train 1,000 and
+# validation 250 from Pittsburgh, test 1,000 from Durham, Austin and Phoenix (equal thirds), the cross-city setting of
+# Rolf et al. Real pair: the EPA 1 m land-cover label (clean, collapsed to the four Chesapeake classes) against NLCD 30 m
+# (condition 'nlcd', level REAL, masks/enviroatlas_nlcd_REAL_r0.npz); the same NLCD-vs-1 m signal as D1 in four more cities.
+name: enviroatlas
+source: chips
+root: ${GEOCV_DATA}/enviroatlas
+num_classes: 4
+ignore_index: 255
+class_names: [water, tree_canopy, low_vegetation, impervious]
+real_conditions: [nlcd]
+real_sources: {nlcd: "NLCD 2011 30 m (release *_b_nlcd.tif layer on the 1 m NAIP grid)"}
+tile_size: 256
+crop_size: 224
+n_tiles_per_axis: 2
+resolution_m: 1.0
+boundary_d_px: 3
+eval_batch_size: 16
+num_workers: 4
+
+all_bands: [red, green, blue, nir]
+rgb_bands: [red, green, blue]
+bands_per_model:
+  dinov3_sat: [red, green, blue]
+  dinov3_lvd: [red, green, blue]
+  dofa_l: [red, green, blue, nir]
+  terramind_l: [blue, green, red, nir]
+  resnet50: [red, green, blue, nir]
+model_band_names: {red: RED, green: GREEN, blue: BLUE, nir: NIR_BROAD}
+# Per-band stats: PLACEHOLDER until `python -I -m geocv.data.enviroatlas stats --root $GEOCV_DATA/enviroatlas` runs on the
+# master build (NAIP 8-bit counts; the Chesapeake Delaware values stand in). VERIFY on data
+dataset_stats:
+  mean: {red: 116.97476019287109, green: 132.75315133666993, blue: 128.03948370361329, nir: 189.65977893066406}
+  std: {red: 42.53466301329167, green: 35.576794208238624, blue: 24.674059164339035, nir: 43.719636873333435}
+band_divisor: {red: 255.0, green: 255.0, blue: 255.0, nir: 255.0}
+hparams:                                # FLAIR-2 (aerial RGBN) rates reused, as chesapeake.yaml
+  full:
+    dinov3_sat: {lr: 2.017e-5, batch: 32}
+    dinov3_lvd: {lr: 2.017e-5, batch: 32}
+    dofa_l: {lr: 6.89e-6, batch: 8}
+    terramind_l: {lr: 2.157e-5, batch: 32}
+    resnet50: {lr: 1.96e-4, batch: 16}
+  frozen:
+    dinov3_sat: {lr: 4.49e-4, batch: 8}
+    dinov3_lvd: {lr: 4.49e-4, batch: 8}
+    dofa_l: {lr: 2.57e-4, batch: 8}
+    terramind_l: {lr: 1.42e-4, batch: 32}
+subsets:
+  train_val: null
+  clean25: configs/datasets/subsets/enviroatlas_clean25.txt
+  memcrops: configs/datasets/subsets/enviroatlas_memcrops64.json

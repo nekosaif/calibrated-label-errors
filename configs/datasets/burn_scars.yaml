@@ -1,0 +1,53 @@
+# GEO-Bench-2 HLS Burn Scars (geobench_v2.datasets.GeoBenchBurnScars). Read by src/geocv/config.py.
+name: burn_scars
+source: geobench_v2
+root: ${GEOCV_DATA}/burn_scars          # holds geobench_burn_scars.tortilla (read in place)
+num_classes: 2
+ignore_index: 2                         # GB-2 maps the -1 no-data value to 2 (ds_burn_scars.py); never moved by noise (C10)
+class_names: [background, burn_scar]
+tile_size: 512
+crop_size: 224
+n_tiles_per_axis: 3                     # 3x3 tiled inference on 512 px tiles
+resolution_m: 30.0
+boundary_d_px: 3                        # C21: d_px = max(3, w_L2); w_L2 is filled in after calibration.
+eval_batch_size: 8
+num_workers: 4                          # overridden by GEOCV_NUM_WORKERS
+
+# Dataset band names are the GB-2 canonical ids (DatasetBandRegistry.BURNSCARS.default_order).
+all_bands: [B02, B03, B04, B8A, B11, B12]
+rgb_bands: [B04, B03, B02]              # DINOv3 (fixed RGB) and the A7 / N4 `bands: rgb` override
+
+# C23 band table: bands each model receives, in input order. The GB-2 configs are the source of truth;
+# every row was confirmed against them.
+bands_per_model:
+  dinov3_sat: [B04, B03, B02]           # RGB only, in_chans=3
+  dinov3_lvd: [B04, B03, B02]
+  dofa_l: [B02, B03, B04, B8A, B11, B12]            # all optical bands, wavelength-conditioned
+  terramind_l: [B02, B03, B04, B8A, B11, B12]       # S2 modality, band subset of the pretrained S2L2A set
+  resnet50: [B02, B03, B04, B8A, B11, B12]          # GB-2 band set, first conv adapted (timm in_chans=6)
+  prithvi_300m_tl: [B02, B03, B04, B8A, B11, B12]   # the 6 HLS pretraining bands, in Prithvi order
+
+# Dataset band -> name the wavelength / band-conditioned encoders know (DOFA waves_list, TerraMind
+# PRETRAINED_BANDS, Prithvi HLSBands). Bands not listed keep their own name.
+model_band_names:
+  B02: BLUE
+  B03: GREEN
+  B04: RED
+  B8A: NIR_NARROW
+  B11: SWIR_1
+  B12: SWIR_2
+
+# Per-band z-score statistics copied from geobench_v2 ds_burn_scars.py normalization_stats
+# (used by normalisation scheme dataset_zscore). Values are HLS reflectance in [0, 1].
+dataset_stats:
+  mean: {B02: 0.0333497067415863, B03: 0.0570118552053618, B04: 0.0588974813200132,
+         B8A: 0.2323245113436119, B11: 0.1972854853760658, B12: 0.1194491422518656}
+  std:  {B02: 0.0226913556882377, B03: 0.0268075602230702, B04: 0.0400410984436278,
+         B8A: 0.0779173242367269, B11: 0.0870873883814014, B12: 0.0724197947743781}
+# Divisor applied before checkpoint-native statistics (reflectance already in [0, 1]).
+band_divisor: {B02: 1.0, B03: 1.0, B04: 1.0, B8A: 1.0, B11: 1.0, B12: 1.0}
+
+subsets:
+  train_val: null                                            # whole GB-2 train / validation splits
+  clean25: configs/datasets/subsets/burn_scars_clean25.txt   # A4: 25% of train tile ids (seed 0)
+  memcrops: configs/datasets/subsets/burn_scars_memcrops64.json   # C22: 64 fixed train crops (tile_id, y, x)

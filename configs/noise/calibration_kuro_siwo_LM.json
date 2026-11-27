@@ -1,0 +1,296 @@
+{
+  "dataset": "kuro_siwo",
+  "n_classes": 3,
+  "ignore_index": 255,
+  "n_tiles": 480,
+  "tile_shape": [
+    224,
+    224
+  ],
+  "boundary_d_px": 6,
+  "targets": {
+    "LM": 0.8931
+  },
+  "tolerance": 0.01,
+  "calibrated_on_noise_seed": 1,
+  "realisations": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "clean_mask_sha": "a8bf69223e9e166f2995d4049b16c7efebca99bd29b8b140f9bde2172d523637",
+  "type_params": {},
+  "tiles_from": "configs/datasets/subsets/kuro_siwo_realcov.json",
+  "entries": [
+    {
+      "type": "coarse",
+      "target": 0.8931,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 14.875,
+      "params": {},
+      "achieved_miou": 0.8978530715289074,
+      "converged": true,
+      "bisection_iters": 3,
+      "history": [
+        {
+          "knob": 1.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 112.0,
+          "miou": 0.7285789026409496
+        },
+        {
+          "knob": 56.5,
+          "miou": 0.7862404265313895
+        },
+        {
+          "knob": 28.75,
+          "miou": 0.8458992042476363
+        },
+        {
+          "knob": 14.875,
+          "miou": 0.8978530715289074
+        }
+      ],
+      "level": "LM",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8978530715289074,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9894019049014331,
+            "1": 0.9002280177014297,
+            "2": 0.8039292919838595
+          },
+          "pixel_change_rate": 0.010236326296611144,
+          "boundary_miou": 0.5987544679436269,
+          "boundary_miou_drop": 0.40124553205637314,
+          "mask_sha": "8d63f9319ea9806be694472891bf81cc02cb3e0416183b447501f8eb9a10f81b",
+          "file": "b3ac67457114b082b20c2ae3cf0d09ef48a1ae35d74fb18367213d030ca7cda6.npz",
+          "alias": "kuro_siwo_coarse_LM_r1.npz",
+          "file_sha256": "b3ac67457114b082b20c2ae3cf0d09ef48a1ae35d74fb18367213d030ca7cda6"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8988599443428443,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9895387850659038,
+            "1": 0.8994693187708295,
+            "2": 0.8075717291917996
+          },
+          "pixel_change_rate": 0.010121872058729164,
+          "boundary_miou": 0.6001352254678697,
+          "boundary_miou_drop": 0.3998647745321303,
+          "mask_sha": "ff7114af9ade5400f39cc396808c524fd5c5a65efed1bbccc66f3c04481b3a96",
+          "file": "c81e66911576141060906c67659169b9a658b76c30342aacaee85e66c28bf1e6.npz",
+          "alias": "kuro_siwo_coarse_LM_r2.npz",
+          "file_sha256": "c81e66911576141060906c67659169b9a658b76c30342aacaee85e66c28bf1e6"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8983671021184584,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9894223757249495,
+            "1": 0.8993213123123693,
+            "2": 0.8063576183180561
+          },
+          "pixel_change_rate": 0.010187673575138218,
+          "boundary_miou": 0.5983507835516758,
+          "boundary_miou_drop": 0.4016492164483242,
+          "mask_sha": "371b0f2c3fbadbff15cca9a93cc4c0c3d0a2fd9410ce0dfe23a36d77c2a54311",
+          "file": "4d27c9d3fdaba4496056ac752b216308b26740c7ce6d0533152381c88a2947c7.npz",
+          "alias": "kuro_siwo_coarse_LM_r3.npz",
+          "file_sha256": "4d27c9d3fdaba4496056ac752b216308b26740c7ce6d0533152381c88a2947c7"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8973330349660973,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.989323794907631,
+            "1": 0.8990114481631553,
+            "2": 0.8036638618275056
+          },
+          "pixel_change_rate": 0.010301612059789036,
+          "boundary_miou": 0.5955813264548516,
+          "boundary_miou_drop": 0.4044186735451484,
+          "mask_sha": "33a465d988c38a0fa114479f96126b0a86b1acd180efafe39348708f66013315",
+          "file": "02a088efeceaa6cf1efa390ca1df28a9e5d4633a82ed3b986e9a18598d284b19.npz",
+          "alias": "kuro_siwo_coarse_LM_r4.npz",
+          "file_sha256": "02a088efeceaa6cf1efa390ca1df28a9e5d4633a82ed3b986e9a18598d284b19"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.896608360213047,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9892912312332901,
+            "1": 0.8987446026328108,
+            "2": 0.8017892467730402
+          },
+          "pixel_change_rate": 0.010347600056234293,
+          "boundary_miou": 0.5972616779946286,
+          "boundary_miou_drop": 0.4027383220053714,
+          "mask_sha": "9e5a77dc3e3b4d8656d318cc5f01c585d6759187dcbcfa95b6c9e5ed47882f2e",
+          "file": "a2b5f3611057a6973ca6a1cfc7c066b5792e7b27afa0fdd56bdac9716d222bb5.npz",
+          "alias": "kuro_siwo_coarse_LM_r5.npz",
+          "file_sha256": "a2b5f3611057a6973ca6a1cfc7c066b5792e7b27afa0fdd56bdac9716d222bb5"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.9894019049014331,
+        "1": 0.9002280177014297,
+        "2": 0.8039292919838595
+      },
+      "pixel_change_rate": 0.010236326296611144,
+      "boundary_miou": 0.5987544679436269,
+      "boundary_miou_drop": 0.40124553205637314,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "boundary",
+      "target": 0.8931,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 4.0,
+      "params": {},
+      "achieved_miou": 0.8933052566414491,
+      "converged": true,
+      "bisection_iters": 4,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.5430680499877564
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.6338340206586361
+        },
+        {
+          "knob": 16.0,
+          "miou": 0.7273884003374315
+        },
+        {
+          "knob": 8.0,
+          "miou": 0.8189194133404051
+        },
+        {
+          "knob": 4.0,
+          "miou": 0.8933052566414491
+        }
+      ],
+      "level": "LM",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.8933052566414491,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.988319259520346,
+            "1": 0.90333274602835,
+            "2": 0.788263764375651
+          },
+          "pixel_change_rate": 0.011068021361295411,
+          "boundary_miou": 0.5665969764971835,
+          "boundary_miou_drop": 0.43340302350281645,
+          "mask_sha": "b7240a2a10b5c22ccf0432b617288192ca544a9635e5bbc35685a163ad6c934a",
+          "file": "0b54636e7bab76c37ba1feffa84519004920984620be409ed3d98e7113b8b6f8.npz",
+          "alias": "kuro_siwo_boundary_LM_r1.npz",
+          "file_sha256": "0b54636e7bab76c37ba1feffa84519004920984620be409ed3d98e7113b8b6f8"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.8960970339897173,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9890249271588718,
+            "1": 0.9003554280072239,
+            "2": 0.798910746803056
+          },
+          "pixel_change_rate": 0.010553772410391207,
+          "boundary_miou": 0.5754510592930575,
+          "boundary_miou_drop": 0.4245489407069425,
+          "mask_sha": "fdc58b2d316fe587f07cf20ec5081175e549648046011447a0f0905fd471a347",
+          "file": "363e26defa632a21157cfb11ac98929c04a1f578fde80011847c5f3b337e3164.npz",
+          "alias": "kuro_siwo_boundary_LM_r2.npz",
+          "file_sha256": "363e26defa632a21157cfb11ac98929c04a1f578fde80011847c5f3b337e3164"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.8939226602151072,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9884640970854931,
+            "1": 0.8940498394836074,
+            "2": 0.7992540440762212
+          },
+          "pixel_change_rate": 0.010997792962985552,
+          "boundary_miou": 0.564141204638552,
+          "boundary_miou_drop": 0.435858795361448,
+          "mask_sha": "36d79211cd09bc47f9cde77acf580edea9698aa7bda10f75a5d82a4ed7b5488a",
+          "file": "19a994c69741892f8ab007ceee85ce2038f15c8a5625687c274dd8027a0e9c7b.npz",
+          "alias": "kuro_siwo_boundary_LM_r3.npz",
+          "file_sha256": "19a994c69741892f8ab007ceee85ce2038f15c8a5625687c274dd8027a0e9c7b"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.8930608185636557,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9887108246461651,
+            "1": 0.9009447292564627,
+            "2": 0.7895269017883394
+          },
+          "pixel_change_rate": 0.01085634763933944,
+          "boundary_miou": 0.5663860638704273,
+          "boundary_miou_drop": 0.43361393612957266,
+          "mask_sha": "941917b4bb57b1d2258e09b2a470410631b596389ae90eaaab5742b585c82031",
+          "file": "e8f15c52be50d6be0caf12d1207e80641057b5b1a6846d5dd5c98eddef47590e.npz",
+          "alias": "kuro_siwo_boundary_LM_r4.npz",
+          "file_sha256": "e8f15c52be50d6be0caf12d1207e80641057b5b1a6846d5dd5c98eddef47590e"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.8970605427219068,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.9889197561471794,
+            "1": 0.9038084974759197,
+            "2": 0.7984533745426216
+          },
+          "pixel_change_rate": 0.010556695012034456,
+          "boundary_miou": 0.5749531098159756,
+          "boundary_miou_drop": 0.4250468901840244,
+          "mask_sha": "0c2f5c7b7538d68295cd2aa3783837db5c09f117bafc533fb124951a7fa9db10",
+          "file": "00dce0726858000962a5bff55bf9e82b82f12b95ad1c731726539e01afa55cfe.npz",
+          "alias": "kuro_siwo_boundary_LM_r5.npz",
+          "file_sha256": "00dce0726858000962a5bff55bf9e82b82f12b95ad1c731726539e01afa55cfe"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.988319259520346,
+        "1": 0.90333274602835,
+        "2": 0.788263764375651
+      },
+      "pixel_change_rate": 0.011068021361295411,
+      "boundary_miou": 0.5665969764971835,
+      "boundary_miou_drop": 0.43340302350281645,
+      "all_realisations_within_tolerance": true
+    }
+  ],
+  "failed": [],
+  "wall_s": 234.42049908638
+}

@@ -1,0 +1,25 @@
+# Tiny random conv encoder + light UNet decoder for CPU smoke / unit tests (no weights, no TerraTorch import).
+name: toy
+encoder:
+  registry: toy
+  id: toy_conv
+  kwargs: {width: 8}
+  feature_format: nchw
+  embed_dims: [8, 16, 32, 64]          # strides 4/8/16/32
+  pyramid: none
+  band_kwarg: {style: in_chans}
+  fixed_rgb: false
+normalisation:
+  scheme: dataset_zscore
+decoder: {impl: simple_unet, channels: [32, 16, 8, 8]}
+hparams:
+  full:
+    toy: {lr: 1.0e-3, batch: 4}
+    burn_scars: {lr: 1.0e-3, batch: 4}
+    flair2: {lr: 1.0e-3, batch: 4}
+    sen1floods11: {lr: 1.0e-3, batch: 4}
+  frozen:
+    toy: {lr: 2.0e-3, batch: 4}
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: true

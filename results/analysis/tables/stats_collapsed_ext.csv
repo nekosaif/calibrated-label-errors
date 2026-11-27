@@ -1,0 +1,5 @@
+run_id,job_id,model,condition,level,variant,seed,iou_c1,best_epoch,block
+0a5b8dea67e0aa9b611cbf73cfc9fb63b383b9df,s6-cnxl-burn-omission-L2-s3,dinov3_convnext_l,omission,L2,,3,0.0204548787696081,12,S6
+d35cea41d49426dc74cb3d2120e6d201e98aa747,s4-r50ssl-burn-omission-L2-s3,resnet50_ssl4eo,omission,L2,,3,0.1117516692689615,2,S4
+e8f65b6754815c084f1b8576ce8272919d7605c1,s5-vitr-burn-omission-L2-s3,vitl_random,omission,L2,init=random,3,0.0358595256848453,14,S5
+10caa458e84136c80284de15927eb73ce075017f,s5-vitr-burn-omission-L2-s4,vitl_random,omission,L2,init=random,4,0.0972269148289645,2,S5

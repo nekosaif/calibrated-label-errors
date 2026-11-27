@@ -1,0 +1,37 @@
+# DINOv3 ViT-L/16 LVD-1689M (web images) via timm; same recipe as dinov3_sat (RQ1 pair). Not run by GB-2:
+# lr is SAT's GB-2 value times the lr_mult of the 3-point pick (configs/grid.yaml lr_mults.pick).
+name: dinov3_lvd
+encoder:
+  registry: timm
+  id: vit_large_patch16_dinov3.lvd1689m
+  kwargs:
+    features_only: true
+    out_indices: [5, 11, 17, 23]
+    in_chans: 3
+    img_size: 224
+    dynamic_img_size: true
+  feature_format: nchw
+  embed_dims: [1024, 1024, 1024, 1024]
+  pyramid: learned
+  band_kwarg: {style: none}
+  fixed_rgb: true
+normalisation:
+  # D-6 applied symmetrically: LVD's own timm data config (ImageNet statistics). Flip to dataset_zscore
+  # together with dinov3_sat.yaml if GB-2 z-scores.
+  scheme: checkpoint_native
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  source: timm pretrained_cfg vit_large_patch16_dinov3.lvd1689m
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:
+  full:
+    burn_scars: {lr: 6.82e-5, batch: 16}      # = SAT (C4); x1/3 and x3 arms via overrides.lr_mult
+    flair2: {lr: 2.017e-5, batch: 32}
+    sen1floods11: {lr: 6.82e-5, batch: 16}
+  frozen:
+    burn_scars: {lr: 1.32e-4, batch: 32}
+    flair2: {lr: 4.49e-4, batch: 8}
+    sen1floods11: {lr: 1.32e-4, batch: 32}
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: false

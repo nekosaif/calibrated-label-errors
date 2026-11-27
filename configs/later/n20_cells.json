@@ -1,0 +1,4124 @@
+{
+ "block": "N20",
+ "title": "Layer ablation (partial freezing and per-layer diagnostics)",
+ "depth": 24,
+ "models": [
+  "dinov3_sat",
+  "dinov3_lvd"
+ ],
+ "datasets": [
+  "burn_scars",
+  "flair2"
+ ],
+ "conditions": {
+  "burn_scars": [
+   [
+    "clean",
+    "clean"
+   ],
+   [
+    "shift",
+    "L2"
+   ],
+   [
+    "coarse",
+    "L2"
+   ]
+  ],
+  "flair2": [
+   [
+    "clean",
+    "clean"
+   ],
+   [
+    "shift",
+    "L2"
+   ],
+   [
+    "omission",
+    "L2"
+   ]
+  ]
+ },
+ "arms": {
+  "t06": {
+   "trainable_blocks": 6,
+   "freeze_blocks": 18,
+   "frozen_encoder": false,
+   "lr_mult": 0.3333,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "t12": {
+   "trainable_blocks": 12,
+   "freeze_blocks": 12,
+   "frozen_encoder": false,
+   "lr_mult": 0.3333,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "t24": {
+   "trainable_blocks": 24,
+   "freeze_blocks": null,
+   "frozen_encoder": false,
+   "lr_mult": 0.3333,
+   "seeds": [
+    1,
+    2,
+    3
+   ]
+  },
+  "t00": {
+   "trainable_blocks": 0,
+   "freeze_blocks": null,
+   "frozen_encoder": true,
+   "lr_mult": 1.0,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "rates": {
+  "dinov3_sat/burn_scars/t06": {
+   "lr": 2.273106e-05,
+   "batch": 16
+  },
+  "dinov3_sat/burn_scars/t12": {
+   "lr": 2.273106e-05,
+   "batch": 16
+  },
+  "dinov3_sat/burn_scars/t24": {
+   "lr": 2.273106e-05,
+   "batch": 16
+  },
+  "dinov3_sat/burn_scars/t00": {
+   "lr": 0.000132,
+   "batch": 32
+  },
+  "dinov3_sat/flair2/t06": {
+   "lr": 6.722660999999999e-06,
+   "batch": 32
+  },
+  "dinov3_sat/flair2/t12": {
+   "lr": 6.722660999999999e-06,
+   "batch": 32
+  },
+  "dinov3_sat/flair2/t24": {
+   "lr": 6.722660999999999e-06,
+   "batch": 32
+  },
+  "dinov3_sat/flair2/t00": {
+   "lr": 0.000449,
+   "batch": 8
+  },
+  "dinov3_lvd/burn_scars/t06": {
+   "lr": 2.273106e-05,
+   "batch": 16
+  },
+  "dinov3_lvd/burn_scars/t12": {
+   "lr": 2.273106e-05,
+   "batch": 16
+  },
+  "dinov3_lvd/burn_scars/t24": {
+   "lr": 2.273106e-05,
+   "batch": 16
+  },
+  "dinov3_lvd/burn_scars/t00": {
+   "lr": 0.000132,
+   "batch": 32
+  },
+  "dinov3_lvd/flair2/t06": {
+   "lr": 6.722660999999999e-06,
+   "batch": 32
+  },
+  "dinov3_lvd/flair2/t12": {
+   "lr": 6.722660999999999e-06,
+   "batch": 32
+  },
+  "dinov3_lvd/flair2/t24": {
+   "lr": 6.722660999999999e-06,
+   "batch": 32
+  },
+  "dinov3_lvd/flair2/t00": {
+   "lr": 0.000449,
+   "batch": 8
+  }
+ },
+ "metrics_key": "layer_diag",
+ "jobs": [
+  {
+   "job_id": "n20-sat-burn-clean-s1-t06",
+   "run_id": "533111f7ed111b19d1bf8d7ec9be3f77d95458e6",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n1-sat-burn-clean-s1-lr0.33",
+    "run_id": "e424d8fd8a1a62eab88d86accb17be7b5ceebc11",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s1-frozen",
+    "run_id": "809c930eb1508bdab45c4c375b81eb24fd12a89f",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s1-t06",
+   "run_id": "95a71e1293c0d23c7ef9d3e3ab8e73dd169f55c4",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s1-lr0.33",
+    "run_id": "2fc4413fbbbc67bff778f93b983f1e2dc386bb8b",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s1-t06",
+   "run_id": "526bedbf5271db9aba3fed6e5a1c692734b0301a",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s1-lr0.33",
+    "run_id": "f7542ab79a50b810bffc0caa7cc5c17217f351d0",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s1-frozen",
+    "run_id": "9261439f69561f06649da30eb09f40560cac817e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s1-t06",
+   "run_id": "d0ec8e3c31b543019b67e195b62913a46dda0677",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a2-lvd-burn-clean-s1-lr0.33",
+    "run_id": "78d550a3de06ade502d3182c382c562e3ab70ad5",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s1-t06",
+   "run_id": "aaec411f0d212153020a0fcba2d7bf50d7c541da",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s1",
+    "run_id": "492a48a8c43f8c8f210269508aa6a7740aa96dfb",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s1-t06",
+   "run_id": "84e1e177bd234279e9e70e68092fd437eefb1839",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s1",
+    "run_id": "1cf5586f186871ad575e5d110c2f71e24cd78131",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s1-t06",
+   "run_id": "f084540a1996e85cc2ab96158f564f7b20be699b",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n1-sat-flair-clean-s1-lr0.33",
+    "run_id": "6a8367cf900a463eb8b3265527126323d7a62d2e",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s1-frozen",
+    "run_id": "00ee4e418dcef912c977aba84c16327469a9cbb9",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s1-t06",
+   "run_id": "b0c70aab1d7050c2a8afdab0439e9063b10bc9bf",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s1-lr0.33",
+    "run_id": "bb41247452893342d872dcd40d36749d1e6aa636",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s1-t06",
+   "run_id": "d656d6407f1ec068ffa04b028eff5e285a657238",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s1-lr0.33",
+    "run_id": "9056c52d9876e04ac3948e99b36fe75bb34af0eb",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s1-frozen",
+    "run_id": "2542210b043985adebb9495cdede89fe10e15f00",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s1-t06",
+   "run_id": "4875fdf05a48eb9c4bddf269b54a55f6555671aa",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a2-lvd-flair-clean-s1-lr0.33",
+    "run_id": "3a03b7b6644f8cf1d76063b6fa946a8ecfecc254",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s1-t06",
+   "run_id": "194a876ab29c9f82c7dd7af3bd81ca3accc614e1",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s1",
+    "run_id": "a5f582a2dfa17b3dda9c0211454b2e54c6231da9",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s1-t06",
+   "run_id": "90c7a4dac9b89ef79efeb095b94ff55ed7b96e29",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s1",
+    "run_id": "cb39c5bb3bf7278b962223aaebf6b046c8d9a01e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s1-t12",
+   "run_id": "cd03bd1beb7b61009ccb64b438fff21d844b31c2",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n1-sat-burn-clean-s1-lr0.33",
+    "run_id": "e424d8fd8a1a62eab88d86accb17be7b5ceebc11",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s1-frozen",
+    "run_id": "809c930eb1508bdab45c4c375b81eb24fd12a89f",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s1-t12",
+   "run_id": "e12737190404d8ac1a508f11d87187253e691097",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s1-lr0.33",
+    "run_id": "2fc4413fbbbc67bff778f93b983f1e2dc386bb8b",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s1-t12",
+   "run_id": "16ab5dc62bd7f37e91bfb8ab84b7b270ed7a43ef",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s1-lr0.33",
+    "run_id": "f7542ab79a50b810bffc0caa7cc5c17217f351d0",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s1-frozen",
+    "run_id": "9261439f69561f06649da30eb09f40560cac817e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s1-t12",
+   "run_id": "4b7b576510b24acb33046a392fa850be71a8ee6c",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a2-lvd-burn-clean-s1-lr0.33",
+    "run_id": "78d550a3de06ade502d3182c382c562e3ab70ad5",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s1-t12",
+   "run_id": "63f047b70e75c331cc42712219805ba2b46a4dc8",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s1",
+    "run_id": "492a48a8c43f8c8f210269508aa6a7740aa96dfb",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s1-t12",
+   "run_id": "3fdccb89bc6e8618be96087aaaf0ad1bf98036ff",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s1",
+    "run_id": "1cf5586f186871ad575e5d110c2f71e24cd78131",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s1-t12",
+   "run_id": "cffaaa15e233f209e21e42fb4eb444849c638f3b",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n1-sat-flair-clean-s1-lr0.33",
+    "run_id": "6a8367cf900a463eb8b3265527126323d7a62d2e",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s1-frozen",
+    "run_id": "00ee4e418dcef912c977aba84c16327469a9cbb9",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s1-t12",
+   "run_id": "dd048a94c7fd0aadb84f4673df9d6189873d3c5d",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s1-lr0.33",
+    "run_id": "bb41247452893342d872dcd40d36749d1e6aa636",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s1-t12",
+   "run_id": "cb4be77b560e87da1490f4f0061bd47bf509e71c",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s1-lr0.33",
+    "run_id": "9056c52d9876e04ac3948e99b36fe75bb34af0eb",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s1-frozen",
+    "run_id": "2542210b043985adebb9495cdede89fe10e15f00",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s1-t12",
+   "run_id": "79433b161722f76116319249500c9cea43d75106",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a2-lvd-flair-clean-s1-lr0.33",
+    "run_id": "3a03b7b6644f8cf1d76063b6fa946a8ecfecc254",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s1-t12",
+   "run_id": "49f2a57db44ddddd08c2f1bc3b63278984091254",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s1",
+    "run_id": "a5f582a2dfa17b3dda9c0211454b2e54c6231da9",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s1-t12",
+   "run_id": "e0703c6aeceb1e1d7293e5e518edb1c46682a1ba",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s1",
+    "run_id": "cb39c5bb3bf7278b962223aaebf6b046c8d9a01e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s1-t24",
+   "run_id": "d7a58334f1960653a3216513c137742342e149e7",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n1-sat-burn-clean-s1-lr0.33",
+    "run_id": "e424d8fd8a1a62eab88d86accb17be7b5ceebc11",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s1-frozen",
+    "run_id": "809c930eb1508bdab45c4c375b81eb24fd12a89f",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s1-t24",
+   "run_id": "97e0cabad8f5c5713d7cd6a06c96cd2214ee7f74",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s1-lr0.33",
+    "run_id": "2fc4413fbbbc67bff778f93b983f1e2dc386bb8b",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s1-t24",
+   "run_id": "09a9c586fc1ab8359a1c5e7c219ce1a43fcfffe1",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s1-lr0.33",
+    "run_id": "f7542ab79a50b810bffc0caa7cc5c17217f351d0",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s1-frozen",
+    "run_id": "9261439f69561f06649da30eb09f40560cac817e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s1-t24",
+   "run_id": "d2391c460d926f170cddd5f709ca2cb6756564a7",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a2-lvd-burn-clean-s1-lr0.33",
+    "run_id": "78d550a3de06ade502d3182c382c562e3ab70ad5",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s1-t24",
+   "run_id": "03539fe31d1ccc47be74b432a922afeca036679c",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s1",
+    "run_id": "492a48a8c43f8c8f210269508aa6a7740aa96dfb",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s1-t24",
+   "run_id": "4503d42a8fa0f0e877ecca8e0460e3261e188092",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s1",
+    "run_id": "1cf5586f186871ad575e5d110c2f71e24cd78131",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s1-t24",
+   "run_id": "ad53ff45b2ffcfec70fa2325f496f4cf46dce6bb",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n1-sat-flair-clean-s1-lr0.33",
+    "run_id": "6a8367cf900a463eb8b3265527126323d7a62d2e",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s1-frozen",
+    "run_id": "00ee4e418dcef912c977aba84c16327469a9cbb9",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s1-t24",
+   "run_id": "cfa94cca9284cdd2bfcf316dc1b1f87068a77103",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s1-lr0.33",
+    "run_id": "bb41247452893342d872dcd40d36749d1e6aa636",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s1-t24",
+   "run_id": "4f584e6335053d0f57775ff39d9bab16167769f9",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s1-lr0.33",
+    "run_id": "9056c52d9876e04ac3948e99b36fe75bb34af0eb",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s1-frozen",
+    "run_id": "2542210b043985adebb9495cdede89fe10e15f00",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s1-t24",
+   "run_id": "06d187aa553ef7f1ceaf4b1df1941399f5b32d24",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a2-lvd-flair-clean-s1-lr0.33",
+    "run_id": "3a03b7b6644f8cf1d76063b6fa946a8ecfecc254",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s1-t24",
+   "run_id": "ce833668da240e998f02d099f574fca9c0a6693f",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s1",
+    "run_id": "a5f582a2dfa17b3dda9c0211454b2e54c6231da9",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s1-t24",
+   "run_id": "51645ddcddbae621434582065222a959ce84add6",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s1",
+    "run_id": "cb39c5bb3bf7278b962223aaebf6b046c8d9a01e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s1-t00",
+   "run_id": "662fb440c6a767e67a4b93526b202096544e4f9a",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n1-sat-burn-clean-s1-lr0.33",
+    "run_id": "e424d8fd8a1a62eab88d86accb17be7b5ceebc11",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s1-frozen",
+    "run_id": "809c930eb1508bdab45c4c375b81eb24fd12a89f",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s1-t00",
+   "run_id": "014f6da4319d6a08bc16c7f1f8ba404346759dc3",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s1-lr0.33",
+    "run_id": "2fc4413fbbbc67bff778f93b983f1e2dc386bb8b",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s1-t00",
+   "run_id": "60da392b77c200f4abd6f8ad9f0d6a3cf42d9fa0",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s1-lr0.33",
+    "run_id": "f7542ab79a50b810bffc0caa7cc5c17217f351d0",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s1-frozen",
+    "run_id": "9261439f69561f06649da30eb09f40560cac817e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s1-t00",
+   "run_id": "234fa0694a1f25a281c9fcc1c8516aeca9803374",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a2-lvd-burn-clean-s1-lr0.33",
+    "run_id": "78d550a3de06ade502d3182c382c562e3ab70ad5",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s1-t00",
+   "run_id": "2863a26d076d432f038732f5cb07e01174c9bcd5",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s1",
+    "run_id": "492a48a8c43f8c8f210269508aa6a7740aa96dfb",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s1-t00",
+   "run_id": "e53469b96f9235de43bba4ab37c93df5a6ba8648",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s1",
+    "run_id": "1cf5586f186871ad575e5d110c2f71e24cd78131",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s1-t00",
+   "run_id": "b33d5645be676e2c0c9be28b0a77438fc57a9b5d",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n1-sat-flair-clean-s1-lr0.33",
+    "run_id": "6a8367cf900a463eb8b3265527126323d7a62d2e",
+    "block": "N1"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s1-frozen",
+    "run_id": "00ee4e418dcef912c977aba84c16327469a9cbb9",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s1-t00",
+   "run_id": "c59959d3335e1b5cf2e4368f825542868d357c49",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s1-lr0.33",
+    "run_id": "bb41247452893342d872dcd40d36749d1e6aa636",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s1-t00",
+   "run_id": "61a464f8729560ad6d1a13b016634fcd747b3bed",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s1-lr0.33",
+    "run_id": "9056c52d9876e04ac3948e99b36fe75bb34af0eb",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s1-frozen",
+    "run_id": "2542210b043985adebb9495cdede89fe10e15f00",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s1-t00",
+   "run_id": "854e3a1d60806868eb7f14351dac513608828ba0",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a2-lvd-flair-clean-s1-lr0.33",
+    "run_id": "3a03b7b6644f8cf1d76063b6fa946a8ecfecc254",
+    "block": "A2"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s1-t00",
+   "run_id": "678a03f7d4339a1463575b4bdca8801742315a87",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s1",
+    "run_id": "a5f582a2dfa17b3dda9c0211454b2e54c6231da9",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s1-t00",
+   "run_id": "bea39dfd75adabf337828526a80dec18e20a7c5d",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 1,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s1",
+    "run_id": "cb39c5bb3bf7278b962223aaebf6b046c8d9a01e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s2-t06",
+   "run_id": "882db1f558f1d9ed69cd224062f7b709d2c8b197",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s2-lr0.33",
+    "run_id": "557d354c18c6eb7b0ccad74136d7f4fb21b9d634",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s2-frozen",
+    "run_id": "af5fee0abc0acf8bb1186b5297a664354b07abc8",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s2-t06",
+   "run_id": "333e701ab8b06d161426d303595f2944e8cb8127",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s2-lr0.33",
+    "run_id": "3f46f0d0a2f0fa95fa55928819c2d88002e188bb",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s2-t06",
+   "run_id": "ab533dfb1e712a4d90903e09cd68c64c9bb221ca",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s2-lr0.33",
+    "run_id": "d6f5e246063473a477682d7bf7ad73b8d7fbb364",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s2-frozen",
+    "run_id": "4273b3b34b88c0bf6836c6b371fa234e0ba0edcc",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s2-t06",
+   "run_id": "6b6c37bac37255f793055b7c129a997d2790bad1",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s2",
+    "run_id": "841e976f35a8189c4e99961b4f9ff72bf04bc185",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s2-t06",
+   "run_id": "c6cb0bc478c226098f70289afed531bbe3f63632",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s2",
+    "run_id": "2730644a11c012e20d6b915b382b7b07dd66657e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s2-t06",
+   "run_id": "ef2cf8a854944d8974999b7396561fd49bf5b798",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s2",
+    "run_id": "b47ff31d7ebc042a925e4310a6974569e7f0c73a",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s2-t06",
+   "run_id": "7aab8e351138f545ca7da68a795cf17362e5fbc1",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s2-lr0.33",
+    "run_id": "14c73902640251ba609d9f7d2d33ae5f9d4061b5",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s2-frozen",
+    "run_id": "8f928b6a87a6c153702ee7f1d9acf7583e158999",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s2-t06",
+   "run_id": "1ebc308853d4946db457ab2ddba2742643f7235f",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s2-lr0.33",
+    "run_id": "a4d360c7d2fff4d68440fa234740380a3ca3ab72",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s2-t06",
+   "run_id": "12f0b19cc222a6dc343b1ff285e3aa7eb0c69dd9",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s2-lr0.33",
+    "run_id": "35c5ce4208bd755759e31e8369443e537392a043",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s2-frozen",
+    "run_id": "0df48931f9e1eb055883fb53f9d9b1601d993a2b",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s2-t06",
+   "run_id": "110a3dd26d8b972a3768addb5c595e11c99f2574",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s2",
+    "run_id": "45343531efebcc408157aa7722dd9bfbd44f5fd4",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s2-t06",
+   "run_id": "f83d477ffe28a008be940fa348269bc2657902f3",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s2",
+    "run_id": "4d5ff9742e484a93515189f8eb1868d3c92ffa99",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s2-t06",
+   "run_id": "1e15cde2c6d2f8c627ea0aeeb050c2d67d2187b8",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s2",
+    "run_id": "2d55ae951c7f7be08d5476000ace97e147018fc5",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s2-t12",
+   "run_id": "e7a56b0477daedbbcbf61a5f5b04549977a25565",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s2-lr0.33",
+    "run_id": "557d354c18c6eb7b0ccad74136d7f4fb21b9d634",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s2-frozen",
+    "run_id": "af5fee0abc0acf8bb1186b5297a664354b07abc8",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s2-t12",
+   "run_id": "42cc298b7fba3f1715499a8366a91ea7c6126beb",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s2-lr0.33",
+    "run_id": "3f46f0d0a2f0fa95fa55928819c2d88002e188bb",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s2-t12",
+   "run_id": "c02e4bf95392938e538b3b7a6e07c9e9e951fea5",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s2-lr0.33",
+    "run_id": "d6f5e246063473a477682d7bf7ad73b8d7fbb364",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s2-frozen",
+    "run_id": "4273b3b34b88c0bf6836c6b371fa234e0ba0edcc",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s2-t12",
+   "run_id": "98a24ef8c1dae46aa2696142ee57354d621e4bcc",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s2",
+    "run_id": "841e976f35a8189c4e99961b4f9ff72bf04bc185",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s2-t12",
+   "run_id": "593847fa9cf168567e43c8b8aa6758cba2673c61",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s2",
+    "run_id": "2730644a11c012e20d6b915b382b7b07dd66657e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s2-t12",
+   "run_id": "6a5dadeff21c92b46423f109e23e7f3e237fc676",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s2",
+    "run_id": "b47ff31d7ebc042a925e4310a6974569e7f0c73a",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s2-t12",
+   "run_id": "0855f62e8bc3ee5336d1c1e33d2211654e331d79",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s2-lr0.33",
+    "run_id": "14c73902640251ba609d9f7d2d33ae5f9d4061b5",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s2-frozen",
+    "run_id": "8f928b6a87a6c153702ee7f1d9acf7583e158999",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s2-t12",
+   "run_id": "81d8b512b2020e6fe92ab6858fa6c765701599d9",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s2-lr0.33",
+    "run_id": "a4d360c7d2fff4d68440fa234740380a3ca3ab72",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s2-t12",
+   "run_id": "53119e77f57f7e6568840711914b2c548bdac6cd",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s2-lr0.33",
+    "run_id": "35c5ce4208bd755759e31e8369443e537392a043",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s2-frozen",
+    "run_id": "0df48931f9e1eb055883fb53f9d9b1601d993a2b",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s2-t12",
+   "run_id": "7d25576e58d337b95c5de553030b86b68175402c",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s2",
+    "run_id": "45343531efebcc408157aa7722dd9bfbd44f5fd4",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s2-t12",
+   "run_id": "db0af477e7b6ccbbb51ed33a6d50fb3a05ad2c26",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s2",
+    "run_id": "4d5ff9742e484a93515189f8eb1868d3c92ffa99",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s2-t12",
+   "run_id": "8798e1f3d83e1ced3f3e77e750adf54f46395e85",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s2",
+    "run_id": "2d55ae951c7f7be08d5476000ace97e147018fc5",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s2-t24",
+   "run_id": "f8e014a4130fe9f16de1f10377c173574d66ecfb",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s2-lr0.33",
+    "run_id": "557d354c18c6eb7b0ccad74136d7f4fb21b9d634",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s2-frozen",
+    "run_id": "af5fee0abc0acf8bb1186b5297a664354b07abc8",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s2-t24",
+   "run_id": "422fd36394ab4638b9e5fb7c481e2e0aee7300a8",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s2-lr0.33",
+    "run_id": "3f46f0d0a2f0fa95fa55928819c2d88002e188bb",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s2-t24",
+   "run_id": "178032a64ede93f63274eb9bb5d11df3514fa865",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s2-lr0.33",
+    "run_id": "d6f5e246063473a477682d7bf7ad73b8d7fbb364",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s2-frozen",
+    "run_id": "4273b3b34b88c0bf6836c6b371fa234e0ba0edcc",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s2-t24",
+   "run_id": "8428ac42744767ad03da8f2cc3e44139aacd58f6",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s2",
+    "run_id": "841e976f35a8189c4e99961b4f9ff72bf04bc185",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s2-t24",
+   "run_id": "794b9208b2909b8b4dcc93ed85711117a33923d2",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s2",
+    "run_id": "2730644a11c012e20d6b915b382b7b07dd66657e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s2-t24",
+   "run_id": "ae96cda93075aa59609b5ef0b1b2fb98fc1175a6",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s2",
+    "run_id": "b47ff31d7ebc042a925e4310a6974569e7f0c73a",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s2-t24",
+   "run_id": "1c2674942ba1be0d946fea097b836627b16a7c33",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s2-lr0.33",
+    "run_id": "14c73902640251ba609d9f7d2d33ae5f9d4061b5",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s2-frozen",
+    "run_id": "8f928b6a87a6c153702ee7f1d9acf7583e158999",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s2-t24",
+   "run_id": "f474ec8bdf38ba6e4178894158432093b4db5aec",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s2-lr0.33",
+    "run_id": "a4d360c7d2fff4d68440fa234740380a3ca3ab72",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s2-t24",
+   "run_id": "312dbfd915ef111d6556f3236151790ee0b1214f",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s2-lr0.33",
+    "run_id": "35c5ce4208bd755759e31e8369443e537392a043",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s2-frozen",
+    "run_id": "0df48931f9e1eb055883fb53f9d9b1601d993a2b",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s2-t24",
+   "run_id": "c5b8514e28483cc6049637ade9deab6b49806760",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s2",
+    "run_id": "45343531efebcc408157aa7722dd9bfbd44f5fd4",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s2-t24",
+   "run_id": "cfaa154454c0eac32dabacb08be6dc7e2bca4fb2",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s2",
+    "run_id": "4d5ff9742e484a93515189f8eb1868d3c92ffa99",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s2-t24",
+   "run_id": "21a7139fa7024fdb0644a8816661da335510f316",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s2",
+    "run_id": "2d55ae951c7f7be08d5476000ace97e147018fc5",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s2-t00",
+   "run_id": "475e5ee97cebc185e0ed8583cd016362f125e81c",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s2-lr0.33",
+    "run_id": "557d354c18c6eb7b0ccad74136d7f4fb21b9d634",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s2-frozen",
+    "run_id": "af5fee0abc0acf8bb1186b5297a664354b07abc8",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s2-t00",
+   "run_id": "8dd121b1d4bab12bcb4a06fe1c8df9245839ffe2",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s2-lr0.33",
+    "run_id": "3f46f0d0a2f0fa95fa55928819c2d88002e188bb",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s2-t00",
+   "run_id": "3a7dd5aed3b6b88735c97db2b6804fbffbc8d998",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n2-sat-burn-worst-L2-s2-lr0.33",
+    "run_id": "d6f5e246063473a477682d7bf7ad73b8d7fbb364",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s2-frozen",
+    "run_id": "4273b3b34b88c0bf6836c6b371fa234e0ba0edcc",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s2-t00",
+   "run_id": "51d205f4095cf5b047120dbde760429c5d4eede0",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s2",
+    "run_id": "841e976f35a8189c4e99961b4f9ff72bf04bc185",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s2-t00",
+   "run_id": "ec8940aea3e2dbb52b3acc770aeeec41778a1992",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s2",
+    "run_id": "2730644a11c012e20d6b915b382b7b07dd66657e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s2-t00",
+   "run_id": "50a1d154d2787c309aa87f99520fff1f91a05634",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s2",
+    "run_id": "b47ff31d7ebc042a925e4310a6974569e7f0c73a",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s2-t00",
+   "run_id": "f008612fa41328c1e97acabc1655dea983b615fe",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s2-lr0.33",
+    "run_id": "14c73902640251ba609d9f7d2d33ae5f9d4061b5",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s2-frozen",
+    "run_id": "8f928b6a87a6c153702ee7f1d9acf7583e158999",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s2-t00",
+   "run_id": "2d0e3cc4f60634b08f53a10c7655147b2f8ba4cc",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s2-lr0.33",
+    "run_id": "a4d360c7d2fff4d68440fa234740380a3ca3ab72",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s2-t00",
+   "run_id": "99589cd00b10359c65e72ef02810099e93a8707b",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n2-sat-flair-worst-L2-s2-lr0.33",
+    "run_id": "35c5ce4208bd755759e31e8369443e537392a043",
+    "block": "N2"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s2-frozen",
+    "run_id": "0df48931f9e1eb055883fb53f9d9b1601d993a2b",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s2-t00",
+   "run_id": "95ad6fb1531adbd64fad8afa0537cd86700bf446",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s2",
+    "run_id": "45343531efebcc408157aa7722dd9bfbd44f5fd4",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s2-t00",
+   "run_id": "35d2f8b7d28144fefc5404a0916eea3138c229f3",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s2",
+    "run_id": "4d5ff9742e484a93515189f8eb1868d3c92ffa99",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s2-t00",
+   "run_id": "1c1b6d8584764a05a356f885e8d7bdca86a394fb",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 2,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s2",
+    "run_id": "2d55ae951c7f7be08d5476000ace97e147018fc5",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s3-t06",
+   "run_id": "3de4f84ad0b855eb7bf4c4d3025b794dd0c8e43d",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s3-lr0.33",
+    "run_id": "525d2be67459a09f3d282f779ca7ae7bb2175d05",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s3-frozen",
+    "run_id": "2991a5ca60757df18dbcc3787804d2c2423db6de",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s3-t06",
+   "run_id": "400fa914bb42dc7a82ae02dabd0a7c1b50803590",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s3-lr0.33",
+    "run_id": "141a8b185389919f0ecbcd8ccf0715789ad85235",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s3-t06",
+   "run_id": "f5e6949dad4081e002e0bb11ef7dee4a55683553",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s3-lr0.33",
+    "run_id": "5c72fbd83d5e05876a3581805ca1b9cf089b2816",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s3-frozen",
+    "run_id": "9cd19ee160c42a42e3a0fefeef1abbbbfdbf897e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s3-t06",
+   "run_id": "9336c97a1687a8cb3f66eae74156aa381e062c91",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s3",
+    "run_id": "82b63f19e90f67e9c8408fdb3ea11b185c100575",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s3-t06",
+   "run_id": "4b596de4b587427cf0b9ce8ab8ef458e6babfec4",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s3",
+    "run_id": "e1712b865bbdd653fa6f5ae8a0fb3ebb3998de75",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s3-t06",
+   "run_id": "b64b32e2f36721ce7fcc5f08c8062ff952e4186d",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s3",
+    "run_id": "6b83f0fac3cf280d5477bfb0330882df485cee21",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s3-t06",
+   "run_id": "2682d88d39328ea90468a261bfc3dffa992710b0",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s3-lr0.33",
+    "run_id": "3f28f7d9ec858b1ae25387f7e2fa36f560afeb70",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s3-frozen",
+    "run_id": "f7364fd51a01037b60b06473bea0d62ba916127c",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s3-t06",
+   "run_id": "15d8cf4c5991958a7eb2f31dd5ee17c47470ae43",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s3-lr0.33",
+    "run_id": "99862361b67979e8a1db23b32bab59df6fa322a3",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s3-t06",
+   "run_id": "f93a75d97db1f7de8d5dff004e3f49c8c7a438b9",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s3-lr0.33",
+    "run_id": "3b3ab4234884a15a5edf42f0b1fdd0590b84fda7",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s3-frozen",
+    "run_id": "5a295d25beeaed8567d90eb21536153de57667eb",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s3-t06",
+   "run_id": "bd90bd0335f59a5585344c352a91f5f8f0c38b2f",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s3",
+    "run_id": "67bba107a7b23a91d5107f8ec4d7a367818dc061",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s3-t06",
+   "run_id": "25899fdfaf9aa845c42c6dcd3775da79b5c3a368",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s3",
+    "run_id": "c3e95bfe376e394a1f1db0bf3690a05d9aaafc0f",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s3-t06",
+   "run_id": "6f48f3a2d533df4252b7f62c6ed39b27959efd39",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s3",
+    "run_id": "65b3af646feec1255e7a01e1a0851c73f0826658",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s3-t12",
+   "run_id": "8ee020ed841149ebe8df1751bfb54f9fa640fc93",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s3-lr0.33",
+    "run_id": "525d2be67459a09f3d282f779ca7ae7bb2175d05",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s3-frozen",
+    "run_id": "2991a5ca60757df18dbcc3787804d2c2423db6de",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s3-t12",
+   "run_id": "8c7a20e3fad4e2c34ad95237957ea6695515440d",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s3-lr0.33",
+    "run_id": "141a8b185389919f0ecbcd8ccf0715789ad85235",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s3-t12",
+   "run_id": "3b14947f3339213c376800176fd8b96e25adf14f",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s3-lr0.33",
+    "run_id": "5c72fbd83d5e05876a3581805ca1b9cf089b2816",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s3-frozen",
+    "run_id": "9cd19ee160c42a42e3a0fefeef1abbbbfdbf897e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s3-t12",
+   "run_id": "d6f08b77eb5aa913ceab16ffd7bff5d78b9a2ebe",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s3",
+    "run_id": "82b63f19e90f67e9c8408fdb3ea11b185c100575",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s3-t12",
+   "run_id": "552e6fa8bd2c6459fe309e9fd60e81a2121f4512",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s3",
+    "run_id": "e1712b865bbdd653fa6f5ae8a0fb3ebb3998de75",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s3-t12",
+   "run_id": "5903c3ad15e0aa808252851d4ec4cb91fabde016",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s3",
+    "run_id": "6b83f0fac3cf280d5477bfb0330882df485cee21",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s3-t12",
+   "run_id": "3b7ef166c36cb94112e28807f49f693d86f548e2",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s3-lr0.33",
+    "run_id": "3f28f7d9ec858b1ae25387f7e2fa36f560afeb70",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s3-frozen",
+    "run_id": "f7364fd51a01037b60b06473bea0d62ba916127c",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s3-t12",
+   "run_id": "193ffe193961a19efefc0f3bf7fe5e168c051346",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s3-lr0.33",
+    "run_id": "99862361b67979e8a1db23b32bab59df6fa322a3",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s3-t12",
+   "run_id": "e83daf64224584642ac6df0797bfa8c51acdee4b",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s3-lr0.33",
+    "run_id": "3b3ab4234884a15a5edf42f0b1fdd0590b84fda7",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s3-frozen",
+    "run_id": "5a295d25beeaed8567d90eb21536153de57667eb",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s3-t12",
+   "run_id": "4005810a81c0a839aa95222063d4e3cb80b7d439",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s3",
+    "run_id": "67bba107a7b23a91d5107f8ec4d7a367818dc061",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s3-t12",
+   "run_id": "94a93aa294b71c2b6d6600f3de7e39c6fbc5bf82",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s3",
+    "run_id": "c3e95bfe376e394a1f1db0bf3690a05d9aaafc0f",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s3-t12",
+   "run_id": "d2145ea6e00509dd7794c632ec857f219d2e4664",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s3",
+    "run_id": "65b3af646feec1255e7a01e1a0851c73f0826658",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s3-t24",
+   "run_id": "d52f55c6b054961b53600ec6a10958c84111a862",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s3-lr0.33",
+    "run_id": "525d2be67459a09f3d282f779ca7ae7bb2175d05",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s3-frozen",
+    "run_id": "2991a5ca60757df18dbcc3787804d2c2423db6de",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s3-t24",
+   "run_id": "3b091d3330c8dda838510599a8ce48768d1e2ca0",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s3-lr0.33",
+    "run_id": "141a8b185389919f0ecbcd8ccf0715789ad85235",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s3-t24",
+   "run_id": "199881a5462c08b9bb347b12104cfd49fde65b93",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s3-lr0.33",
+    "run_id": "5c72fbd83d5e05876a3581805ca1b9cf089b2816",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s3-frozen",
+    "run_id": "9cd19ee160c42a42e3a0fefeef1abbbbfdbf897e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s3-t24",
+   "run_id": "f94aae796024a55362257b17dfb532ab99968122",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s3",
+    "run_id": "82b63f19e90f67e9c8408fdb3ea11b185c100575",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s3-t24",
+   "run_id": "3fb452b713e23513f7427ba255094cfee5c843db",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s3",
+    "run_id": "e1712b865bbdd653fa6f5ae8a0fb3ebb3998de75",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s3-t24",
+   "run_id": "8246adca4127b3b64454b4400778209b1dcfb1d9",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s3",
+    "run_id": "6b83f0fac3cf280d5477bfb0330882df485cee21",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s3-t24",
+   "run_id": "19e52d31ccfbd66e17d81fbe5e06ff924087c23d",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s3-lr0.33",
+    "run_id": "3f28f7d9ec858b1ae25387f7e2fa36f560afeb70",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s3-frozen",
+    "run_id": "f7364fd51a01037b60b06473bea0d62ba916127c",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s3-t24",
+   "run_id": "c10d5e969849aeb1ea446eff1178c48f736d81ea",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s3-lr0.33",
+    "run_id": "99862361b67979e8a1db23b32bab59df6fa322a3",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s3-t24",
+   "run_id": "e4a1f25e676ac02e7474f19f968f97547950368c",
+   "arm": "t24",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s3-lr0.33",
+    "run_id": "3b3ab4234884a15a5edf42f0b1fdd0590b84fda7",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s3-frozen",
+    "run_id": "5a295d25beeaed8567d90eb21536153de57667eb",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s3-t24",
+   "run_id": "10eab875871643b66163b9d55c4cc378472c7f7b",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s3",
+    "run_id": "67bba107a7b23a91d5107f8ec4d7a367818dc061",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s3-t24",
+   "run_id": "993bf05d96fb97629d85802db96877a818cb3416",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s3",
+    "run_id": "c3e95bfe376e394a1f1db0bf3690a05d9aaafc0f",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s3-t24",
+   "run_id": "a6e361a0d7562bcd63aea5cb0002195efb2b1bb1",
+   "arm": "t24",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 24,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s3",
+    "run_id": "65b3af646feec1255e7a01e1a0851c73f0826658",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s3-t00",
+   "run_id": "95558d7acc4d4cc11c69ccc5dac5b91100b3a99b",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s3-lr0.33",
+    "run_id": "525d2be67459a09f3d282f779ca7ae7bb2175d05",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s3-frozen",
+    "run_id": "2991a5ca60757df18dbcc3787804d2c2423db6de",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s3-t00",
+   "run_id": "a0da998bb1d3ec9a1c76a5483590a904f9f681ba",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s3-lr0.33",
+    "run_id": "141a8b185389919f0ecbcd8ccf0715789ad85235",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s3-t00",
+   "run_id": "47bfc18cf6ed2297f436d11fe943b9f57bfd93d7",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s3-lr0.33",
+    "run_id": "5c72fbd83d5e05876a3581805ca1b9cf089b2816",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s3-frozen",
+    "run_id": "9cd19ee160c42a42e3a0fefeef1abbbbfdbf897e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s3-t00",
+   "run_id": "691796771aed773c3e8b9758d5e851f186f1f625",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s3",
+    "run_id": "82b63f19e90f67e9c8408fdb3ea11b185c100575",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s3-t00",
+   "run_id": "09e44264b788ca591a38e26cfb8d0c1d7d8d92b3",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s3",
+    "run_id": "e1712b865bbdd653fa6f5ae8a0fb3ebb3998de75",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s3-t00",
+   "run_id": "14ea50ceb90b8b073915282c0692c07d097d691b",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s3",
+    "run_id": "6b83f0fac3cf280d5477bfb0330882df485cee21",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s3-t00",
+   "run_id": "8923eafbe03b65fc8b264e75d02a0a8f1eba4814",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s3-lr0.33",
+    "run_id": "3f28f7d9ec858b1ae25387f7e2fa36f560afeb70",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s3-frozen",
+    "run_id": "f7364fd51a01037b60b06473bea0d62ba916127c",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s3-t00",
+   "run_id": "6b7726a4bf2a372e5c96546280bbd4615b4921d6",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s3-lr0.33",
+    "run_id": "99862361b67979e8a1db23b32bab59df6fa322a3",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s3-t00",
+   "run_id": "469edf0816e511b81ffe0f6ad410f748bf23592e",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s3-lr0.33",
+    "run_id": "3b3ab4234884a15a5edf42f0b1fdd0590b84fda7",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s3-frozen",
+    "run_id": "5a295d25beeaed8567d90eb21536153de57667eb",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s3-t00",
+   "run_id": "ce3d1ab16c3c06da39f901e48076d92f99f0548a",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s3",
+    "run_id": "67bba107a7b23a91d5107f8ec4d7a367818dc061",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s3-t00",
+   "run_id": "6b78f5bc2320aa0bed2e11419496e788002cc14f",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s3",
+    "run_id": "c3e95bfe376e394a1f1db0bf3690a05d9aaafc0f",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s3-t00",
+   "run_id": "ed43db7cbc94c9d67d8464c9f275c6eca9ad17bc",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 3,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s3",
+    "run_id": "65b3af646feec1255e7a01e1a0851c73f0826658",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s4-t06",
+   "run_id": "640a294663ef06eefc393e1b06e35c15a469c95a",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s4-lr0.33",
+    "run_id": "063ebff8e84e091f59180ae36f2d5d1fef661665",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s4-frozen",
+    "run_id": "31b6445774e387afad639c80826da5a2a93b3b1e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s4-t06",
+   "run_id": "a521fc13d27ce4ca4ae6b60cee0208b31bbe10bb",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s4-lr0.33",
+    "run_id": "32443a78363ebe6c5c4d076d17c93fa18c7df589",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s4-t06",
+   "run_id": "875f371a15e160c4c4b48be04f9229b61e96ef4a",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s4-lr0.33",
+    "run_id": "7312b0bd07a404220a117ed7926157d7c96a5035",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s4-frozen",
+    "run_id": "2b1f05976e176001cd6fa8fbfb6f0e370770cfa8",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s4-t06",
+   "run_id": "c01c3ed94a0d2e1d1cbc49f6204fa5fda9cdd069",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s4",
+    "run_id": "a52d93d8d42418a0b8a6dcf06e0c36a54e693721",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s4-t06",
+   "run_id": "80fe4368cb2b4bf0b5702fa1fd57480730278fad",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s4",
+    "run_id": "0fd9fa19f77d215a688ff8995e8b72fc47d4ac57",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s4-t06",
+   "run_id": "8ac9395aee310c65487f677430e8de149a8367d7",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s4",
+    "run_id": "423f02b9ce412ad8dbe02e504ea55f81bf9350d5",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s4-t06",
+   "run_id": "3a45f4682a4458cc94ff8d3e0f79ed3ae27fc198",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s4-lr0.33",
+    "run_id": "70698140893f02111844e7f2b7dc84ca37d0aa81",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s4-frozen",
+    "run_id": "b4d980774e65871d6debc29b1185cd82216c2e27",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s4-t06",
+   "run_id": "9ddde3ab739cc915df4c234df5e3e349b5587506",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s4-lr0.33",
+    "run_id": "8aca6e95f3fb78523e50977e7ddaed7581206fe1",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s4-t06",
+   "run_id": "e967fd6a8957c5b2288a5d4d8bd2f672e072acac",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s4-lr0.33",
+    "run_id": "9aa0e1ee2effd9539d0375ee9143711c6b5f2009",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s4-frozen",
+    "run_id": "a37c26bbcb323c25371d1710dac8fea7682406de",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s4-t06",
+   "run_id": "d45daf954c41a8c2a963363c348b25a5583be3ac",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s4",
+    "run_id": "499b4b3390631d308f539da570cfc052065a0a26",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s4-t06",
+   "run_id": "6a61663c31e100f5ff6da7a9e0d27e95b5c94583",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s4",
+    "run_id": "f49a2e8e798516729e02f79bf0454ab595fdf629",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s4-t06",
+   "run_id": "a1d7b0b4b748f13f40c01c8af1c7971bf5e63e0c",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s4",
+    "run_id": "f3df6587c34fd0d5f98f4bc8717443347cd26bd2",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s4-t12",
+   "run_id": "7671e317b79caf25316292f1b7cd9a5c4c2d6285",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s4-lr0.33",
+    "run_id": "063ebff8e84e091f59180ae36f2d5d1fef661665",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s4-frozen",
+    "run_id": "31b6445774e387afad639c80826da5a2a93b3b1e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s4-t12",
+   "run_id": "6f1bf59ad83503d4ca94122ab3cbadc3ab9573cd",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s4-lr0.33",
+    "run_id": "32443a78363ebe6c5c4d076d17c93fa18c7df589",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s4-t12",
+   "run_id": "7ee693999e86c8eb7c09e3dbd9550e7947e3be47",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s4-lr0.33",
+    "run_id": "7312b0bd07a404220a117ed7926157d7c96a5035",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s4-frozen",
+    "run_id": "2b1f05976e176001cd6fa8fbfb6f0e370770cfa8",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s4-t12",
+   "run_id": "7f746e87bb959c94e50b5ddf884e329d4054e702",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s4",
+    "run_id": "a52d93d8d42418a0b8a6dcf06e0c36a54e693721",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s4-t12",
+   "run_id": "d1f889312a090f36a8f5deed35c4124b482b3645",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s4",
+    "run_id": "0fd9fa19f77d215a688ff8995e8b72fc47d4ac57",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s4-t12",
+   "run_id": "a049697cf284ac19f76c70882adda2e93bf8ad63",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s4",
+    "run_id": "423f02b9ce412ad8dbe02e504ea55f81bf9350d5",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s4-t12",
+   "run_id": "59cf6125f7d6a8c65a0c7f4fcd93585d78795c09",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s4-lr0.33",
+    "run_id": "70698140893f02111844e7f2b7dc84ca37d0aa81",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s4-frozen",
+    "run_id": "b4d980774e65871d6debc29b1185cd82216c2e27",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s4-t12",
+   "run_id": "d1199c0b18c6f58207633da55046405f7f332903",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s4-lr0.33",
+    "run_id": "8aca6e95f3fb78523e50977e7ddaed7581206fe1",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s4-t12",
+   "run_id": "cbe3465cf803eede2610c10738eca4d0b9fc4be6",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s4-lr0.33",
+    "run_id": "9aa0e1ee2effd9539d0375ee9143711c6b5f2009",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s4-frozen",
+    "run_id": "a37c26bbcb323c25371d1710dac8fea7682406de",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s4-t12",
+   "run_id": "7ce6cb5e6913baea29d82a58323f1ac4a952db3c",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s4",
+    "run_id": "499b4b3390631d308f539da570cfc052065a0a26",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s4-t12",
+   "run_id": "36c03ef54b2ad94d8055e5dcebc023f5f23c18d9",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s4",
+    "run_id": "f49a2e8e798516729e02f79bf0454ab595fdf629",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s4-t12",
+   "run_id": "6c9abc5adb7a509e4fcb2b5534fc58bcccd26eb7",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s4",
+    "run_id": "f3df6587c34fd0d5f98f4bc8717443347cd26bd2",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s4-t00",
+   "run_id": "1491ab59dc849f9be63930b4c36aee0260cd6643",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s4-lr0.33",
+    "run_id": "063ebff8e84e091f59180ae36f2d5d1fef661665",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s4-frozen",
+    "run_id": "31b6445774e387afad639c80826da5a2a93b3b1e",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s4-t00",
+   "run_id": "2c6ffea5aa64efe4b34c9df5ef943c02e30d6c1f",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s4-lr0.33",
+    "run_id": "32443a78363ebe6c5c4d076d17c93fa18c7df589",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s4-t00",
+   "run_id": "a3ccaa248fe1d444dea9a2e6507068c51a28013a",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s4-lr0.33",
+    "run_id": "7312b0bd07a404220a117ed7926157d7c96a5035",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s4-frozen",
+    "run_id": "2b1f05976e176001cd6fa8fbfb6f0e370770cfa8",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s4-t00",
+   "run_id": "9f034944583f91279e0703643d357de9ee71c1bd",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s4",
+    "run_id": "a52d93d8d42418a0b8a6dcf06e0c36a54e693721",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s4-t00",
+   "run_id": "72b7b9e408452fb7c2a28f26d9b172e00ff40a6e",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s4",
+    "run_id": "0fd9fa19f77d215a688ff8995e8b72fc47d4ac57",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s4-t00",
+   "run_id": "4b416844165d550fbaf598a98942e0bc898650e0",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s4",
+    "run_id": "423f02b9ce412ad8dbe02e504ea55f81bf9350d5",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s4-t00",
+   "run_id": "ed8a90112ba488e85acda4578fd56fd98b13a0b1",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s4-lr0.33",
+    "run_id": "70698140893f02111844e7f2b7dc84ca37d0aa81",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s4-frozen",
+    "run_id": "b4d980774e65871d6debc29b1185cd82216c2e27",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s4-t00",
+   "run_id": "4e9c14211bc2285fceca050c836e367001360eda",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s4-lr0.33",
+    "run_id": "8aca6e95f3fb78523e50977e7ddaed7581206fe1",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s4-t00",
+   "run_id": "d0aa63b085313cd9cdee2f7e262c48aca4503e04",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s4-lr0.33",
+    "run_id": "9aa0e1ee2effd9539d0375ee9143711c6b5f2009",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s4-frozen",
+    "run_id": "a37c26bbcb323c25371d1710dac8fea7682406de",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s4-t00",
+   "run_id": "b5515273d05aa37f25abcc4651dc3cae27448a77",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s4",
+    "run_id": "499b4b3390631d308f539da570cfc052065a0a26",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s4-t00",
+   "run_id": "384b8bd8bbc48a5a66ebc92d67b5419f39bc06a9",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s4",
+    "run_id": "f49a2e8e798516729e02f79bf0454ab595fdf629",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s4-t00",
+   "run_id": "e3038978b54b5ba8b76d65897f4ceb8e66a7549e",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 4,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s4",
+    "run_id": "f3df6587c34fd0d5f98f4bc8717443347cd26bd2",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s5-t06",
+   "run_id": "069cbb538a0923c6afbdf561142a026683f062b9",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s5-lr0.33",
+    "run_id": "5f76dfba0be35ee4cc178ba6b20748025da1630a",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s5-frozen",
+    "run_id": "0cb66e0bce2ab28ff0cdada9377fc80c563d86fd",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s5-t06",
+   "run_id": "515ff76a25c7a4cfa7ffa8514b9b630ee7166005",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s5-lr0.33",
+    "run_id": "45ae53e9ee74e20e7b1e448542a8fb8403d38e88",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s5-t06",
+   "run_id": "6ceec5731f8302b6c4273f847fd4a7c04c773ea3",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s5-lr0.33",
+    "run_id": "0a923161931cb1cfee9b905ed632ae88e02650b9",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s5-frozen",
+    "run_id": "497e31bf7a86aa39da61218320cce689e591f8ff",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s5-t06",
+   "run_id": "2af34b90145b54980c9b8475367e486a3a1fe565",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s5",
+    "run_id": "057a23ca597246b466332d77bd058deeaabed8aa",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s5-t06",
+   "run_id": "39c86e3119921a9448111c6decd57e4bb65d0665",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s5",
+    "run_id": "5a0e3c322bee1e8468743cb343c8019cee4f3a60",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s5-t06",
+   "run_id": "ec955a29ba138cd683743ad0d79e7986acabf855",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s5",
+    "run_id": "928a47cfb513d693960482170f7b2a98b587fd1f",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s5-t06",
+   "run_id": "e41e922fdec314a8093cf1ec0b9e4f774f959fba",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s5-lr0.33",
+    "run_id": "9230aae925e3cc7c7d4d5484a30af3e2b53551a8",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s5-frozen",
+    "run_id": "0024157b25521deb02231a645535873521288fe5",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s5-t06",
+   "run_id": "22362812b8cc30b03d935b48e1403880d8688cc1",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s5-lr0.33",
+    "run_id": "f1e23e3cd4af6f4712ae7ddea0a7ee96ff5c7a10",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s5-t06",
+   "run_id": "2b3930ac2debb6be4dd988141dffaa137bafd184",
+   "arm": "t06",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s5-lr0.33",
+    "run_id": "874b414cb2f8a39d2f3b5c11d890da72b52bee6c",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s5-frozen",
+    "run_id": "45b8a4f7c570b31065a53e4a511ee18b62cf2d86",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s5-t06",
+   "run_id": "7a35d03d6cf6c7a5e4f731ef0faef61def61c2ef",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s5",
+    "run_id": "93e2a1b7b1e4aad91c770b2b8c42a2e1fcc535f3",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s5-t06",
+   "run_id": "9345782b9e910f14f0368f868c2017ade1a00dda",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s5",
+    "run_id": "d06b57f4f815fdb3b72dec34b52dd6d335f6c23e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s5-t06",
+   "run_id": "a8030445e75189973711176bcf42e2d5cb39532a",
+   "arm": "t06",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 6,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s5",
+    "run_id": "5af5027939ea4808f4d68baecae689a3614a6a75",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s5-t12",
+   "run_id": "21dd57fec951f8fa61363b74abde80cbe37808d8",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s5-lr0.33",
+    "run_id": "5f76dfba0be35ee4cc178ba6b20748025da1630a",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s5-frozen",
+    "run_id": "0cb66e0bce2ab28ff0cdada9377fc80c563d86fd",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s5-t12",
+   "run_id": "c6ffd789ab8e9e9226622c668dda5cbfa4cd839a",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s5-lr0.33",
+    "run_id": "45ae53e9ee74e20e7b1e448542a8fb8403d38e88",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s5-t12",
+   "run_id": "3bcd0091a89c7cc1c1658bba643c3819b498f575",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s5-lr0.33",
+    "run_id": "0a923161931cb1cfee9b905ed632ae88e02650b9",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s5-frozen",
+    "run_id": "497e31bf7a86aa39da61218320cce689e591f8ff",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s5-t12",
+   "run_id": "468ea0c420d63b822ede520852200d1703b3d727",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s5",
+    "run_id": "057a23ca597246b466332d77bd058deeaabed8aa",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s5-t12",
+   "run_id": "374297ef65f015c98e2e596410d13c9669c540af",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s5",
+    "run_id": "5a0e3c322bee1e8468743cb343c8019cee4f3a60",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s5-t12",
+   "run_id": "7c5dbd81d58489a15535e7726b3936eeb23d7878",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s5",
+    "run_id": "928a47cfb513d693960482170f7b2a98b587fd1f",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s5-t12",
+   "run_id": "5a2049a98fc6886506d92fa3cc0d58fda28a01b2",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s5-lr0.33",
+    "run_id": "9230aae925e3cc7c7d4d5484a30af3e2b53551a8",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s5-frozen",
+    "run_id": "0024157b25521deb02231a645535873521288fe5",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s5-t12",
+   "run_id": "ddc80a95cfe4c47c60c9a9a0a98e83478c86f5cf",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s5-lr0.33",
+    "run_id": "f1e23e3cd4af6f4712ae7ddea0a7ee96ff5c7a10",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s5-t12",
+   "run_id": "64d498091e800666d079bb706fc49ad20f20fc7d",
+   "arm": "t12",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s5-lr0.33",
+    "run_id": "874b414cb2f8a39d2f3b5c11d890da72b52bee6c",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s5-frozen",
+    "run_id": "45b8a4f7c570b31065a53e4a511ee18b62cf2d86",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s5-t12",
+   "run_id": "71f0ee20af2ed844ee8eb28ccad7b1e850905df7",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s5",
+    "run_id": "93e2a1b7b1e4aad91c770b2b8c42a2e1fcc535f3",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s5-t12",
+   "run_id": "250f09d34d90ba7f8011dacc3504b9a86767addd",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s5",
+    "run_id": "d06b57f4f815fdb3b72dec34b52dd6d335f6c23e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s5-t12",
+   "run_id": "4e301eb945e49fdfdac48f54c45956360c16cb5e",
+   "arm": "t12",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 12,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s5",
+    "run_id": "5af5027939ea4808f4d68baecae689a3614a6a75",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-clean-s5-t00",
+   "run_id": "268a705126a46269a776756105a55cb0eda2044c",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-clean-s5-lr0.33",
+    "run_id": "5f76dfba0be35ee4cc178ba6b20748025da1630a",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-clean-s5-frozen",
+    "run_id": "0cb66e0bce2ab28ff0cdada9377fc80c563d86fd",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-burn-shift-L2-s5-t00",
+   "run_id": "baebb5beaa5fef63ab74a5abcccc4b4cd4780163",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-shift-L2-s5-lr0.33",
+    "run_id": "45ae53e9ee74e20e7b1e448542a8fb8403d38e88",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-burn-coarse-L2-s5-t00",
+   "run_id": "8633946598004a31cfad4708a3d52239290d80af",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-burn-coarse-L2-s5-lr0.33",
+    "run_id": "0a923161931cb1cfee9b905ed632ae88e02650b9",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-burn-worst-L2-s5-frozen",
+    "run_id": "497e31bf7a86aa39da61218320cce689e591f8ff",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-burn-clean-s5-t00",
+   "run_id": "2eb9f97e3e30db1a17388ea32a8c3bf23876d337",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-clean-s5",
+    "run_id": "057a23ca597246b466332d77bd058deeaabed8aa",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-shift-L2-s5-t00",
+   "run_id": "3dea0aec5c7a9bebdcd0d1ce28ee49334e09b653",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-shift-L2-s5",
+    "run_id": "5a0e3c322bee1e8468743cb343c8019cee4f3a60",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-burn-coarse-L2-s5-t00",
+   "run_id": "b6875b462d2027fff99708ecb748220bab801166",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "burn_scars",
+   "condition": "coarse",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-burn-coarse-L2-s5",
+    "run_id": "928a47cfb513d693960482170f7b2a98b587fd1f",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-clean-s5-t00",
+   "run_id": "89d43f914075bfcae2f14d868c889611320536bc",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-clean-s5-lr0.33",
+    "run_id": "9230aae925e3cc7c7d4d5484a30af3e2b53551a8",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-clean-s5-frozen",
+    "run_id": "0024157b25521deb02231a645535873521288fe5",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-sat-flair-shift-L2-s5-t00",
+   "run_id": "6ca1605c2b0300fdbde58f6bc92a6db0ffdeff81",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-shift-L2-s5-lr0.33",
+    "run_id": "f1e23e3cd4af6f4712ae7ddea0a7ee96ff5c7a10",
+    "block": "N6"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-sat-flair-omission-L2-s5-t00",
+   "run_id": "15ab88717bb765ce88bb040173384e3b24b858f3",
+   "arm": "t00",
+   "model": "dinov3_sat",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "n6-sat-flair-omission-L2-s5-lr0.33",
+    "run_id": "874b414cb2f8a39d2f3b5c11d890da72b52bee6c",
+    "block": "N6"
+   },
+   "frozen": {
+    "job_id": "a3-sat-flair-worst-L2-s5-frozen",
+    "run_id": "45b8a4f7c570b31065a53e4a511ee18b62cf2d86",
+    "block": "A3"
+   }
+  },
+  {
+   "job_id": "n20-lvd-flair-clean-s5-t00",
+   "run_id": "ae1bc494cfa03e424e8463f19f4ef33053d1aef8",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "clean",
+   "level": "clean",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-clean-s5",
+    "run_id": "93e2a1b7b1e4aad91c770b2b8c42a2e1fcc535f3",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-shift-L2-s5-t00",
+   "run_id": "eb3e07aa804a0c9a01771069fd5ff5bf4d1cfa9d",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "shift",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-shift-L2-s5",
+    "run_id": "d06b57f4f815fdb3b72dec34b52dd6d335f6c23e",
+    "block": "A1"
+   },
+   "frozen": null
+  },
+  {
+   "job_id": "n20-lvd-flair-omission-L2-s5-t00",
+   "run_id": "af9a336dc98d42440e88138cd61e4dd95123c3b9",
+   "arm": "t00",
+   "model": "dinov3_lvd",
+   "dataset": "flair2",
+   "condition": "omission",
+   "level": "L2",
+   "seed": 5,
+   "trainable_blocks": 0,
+   "all_trainable": {
+    "job_id": "a1-lvd-flair-omission-L2-s5",
+    "run_id": "5af5027939ea4808f4d68baecae689a3614a6a75",
+    "block": "A1"
+   },
+   "frozen": null
+  }
+ ]
+}

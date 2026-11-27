@@ -1,0 +1,328 @@
+{
+ "dataset": "toy",
+ "seed": 0,
+ "tile_size": 64,
+ "crop_size": 32,
+ "crops": [
+  {
+   "tile_id": "toy_train_0020",
+   "y": 28,
+   "x": 29
+  },
+  {
+   "tile_id": "toy_train_0015",
+   "y": 4,
+   "x": 9
+  },
+  {
+   "tile_id": "toy_train_0012",
+   "y": 19,
+   "x": 29
+  },
+  {
+   "tile_id": "toy_train_0006",
+   "y": 23,
+   "x": 22
+  },
+  {
+   "tile_id": "toy_train_0007",
+   "y": 27,
+   "x": 29
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 17,
+   "x": 6
+  },
+  {
+   "tile_id": "toy_train_0001",
+   "y": 12,
+   "x": 25
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 10,
+   "x": 31
+  },
+  {
+   "tile_id": "toy_train_0004",
+   "y": 13,
+   "x": 1
+  },
+  {
+   "tile_id": "toy_train_0019",
+   "y": 16,
+   "x": 12
+  },
+  {
+   "tile_id": "toy_train_0015",
+   "y": 23,
+   "x": 21
+  },
+  {
+   "tile_id": "toy_train_0021",
+   "y": 29,
+   "x": 3
+  },
+  {
+   "tile_id": "toy_train_0012",
+   "y": 2,
+   "x": 16
+  },
+  {
+   "tile_id": "toy_train_0014",
+   "y": 30,
+   "x": 20
+  },
+  {
+   "tile_id": "toy_train_0023",
+   "y": 17,
+   "x": 25
+  },
+  {
+   "tile_id": "toy_train_0017",
+   "y": 11,
+   "x": 30
+  },
+  {
+   "tile_id": "toy_train_0015",
+   "y": 22,
+   "x": 13
+  },
+  {
+   "tile_id": "toy_train_0013",
+   "y": 18,
+   "x": 14
+  },
+  {
+   "tile_id": "toy_train_0013",
+   "y": 8,
+   "x": 15
+  },
+  {
+   "tile_id": "toy_train_0022",
+   "y": 10,
+   "x": 31
+  },
+  {
+   "tile_id": "toy_train_0006",
+   "y": 23,
+   "x": 6
+  },
+  {
+   "tile_id": "toy_train_0019",
+   "y": 19,
+   "x": 16
+  },
+  {
+   "tile_id": "toy_train_0016",
+   "y": 16,
+   "x": 1
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 11,
+   "x": 14
+  },
+  {
+   "tile_id": "toy_train_0009",
+   "y": 25,
+   "x": 31
+  },
+  {
+   "tile_id": "toy_train_0020",
+   "y": 12,
+   "x": 20
+  },
+  {
+   "tile_id": "toy_train_0013",
+   "y": 10,
+   "x": 11
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 29,
+   "x": 32
+  },
+  {
+   "tile_id": "toy_train_0018",
+   "y": 8,
+   "x": 19
+  },
+  {
+   "tile_id": "toy_train_0017",
+   "y": 7,
+   "x": 31
+  },
+  {
+   "tile_id": "toy_train_0020",
+   "y": 23,
+   "x": 0
+  },
+  {
+   "tile_id": "toy_train_0004",
+   "y": 20,
+   "x": 15
+  },
+  {
+   "tile_id": "toy_train_0002",
+   "y": 1,
+   "x": 27
+  },
+  {
+   "tile_id": "toy_train_0020",
+   "y": 2,
+   "x": 25
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 12,
+   "x": 13
+  },
+  {
+   "tile_id": "toy_train_0012",
+   "y": 27,
+   "x": 16
+  },
+  {
+   "tile_id": "toy_train_0001",
+   "y": 13,
+   "x": 13
+  },
+  {
+   "tile_id": "toy_train_0007",
+   "y": 25,
+   "x": 17
+  },
+  {
+   "tile_id": "toy_train_0011",
+   "y": 10,
+   "x": 7
+  },
+  {
+   "tile_id": "toy_train_0010",
+   "y": 7,
+   "x": 25
+  },
+  {
+   "tile_id": "toy_train_0009",
+   "y": 26,
+   "x": 2
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 28,
+   "x": 13
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 2,
+   "x": 9
+  },
+  {
+   "tile_id": "toy_train_0002",
+   "y": 1,
+   "x": 24
+  },
+  {
+   "tile_id": "toy_train_0000",
+   "y": 22,
+   "x": 24
+  },
+  {
+   "tile_id": "toy_train_0016",
+   "y": 11,
+   "x": 23
+  },
+  {
+   "tile_id": "toy_train_0012",
+   "y": 18,
+   "x": 30
+  },
+  {
+   "tile_id": "toy_train_0015",
+   "y": 4,
+   "x": 30
+  },
+  {
+   "tile_id": "toy_train_0006",
+   "y": 28,
+   "x": 6
+  },
+  {
+   "tile_id": "toy_train_0014",
+   "y": 14,
+   "x": 3
+  },
+  {
+   "tile_id": "toy_train_0018",
+   "y": 29,
+   "x": 4
+  },
+  {
+   "tile_id": "toy_train_0009",
+   "y": 26,
+   "x": 24
+  },
+  {
+   "tile_id": "toy_train_0011",
+   "y": 23,
+   "x": 32
+  },
+  {
+   "tile_id": "toy_train_0023",
+   "y": 7,
+   "x": 30
+  },
+  {
+   "tile_id": "toy_train_0019",
+   "y": 25,
+   "x": 22
+  },
+  {
+   "tile_id": "toy_train_0023",
+   "y": 1,
+   "x": 31
+  },
+  {
+   "tile_id": "toy_train_0009",
+   "y": 18,
+   "x": 28
+  },
+  {
+   "tile_id": "toy_train_0016",
+   "y": 13,
+   "x": 0
+  },
+  {
+   "tile_id": "toy_train_0022",
+   "y": 32,
+   "x": 3
+  },
+  {
+   "tile_id": "toy_train_0015",
+   "y": 6,
+   "x": 28
+  },
+  {
+   "tile_id": "toy_train_0020",
+   "y": 31,
+   "x": 2
+  },
+  {
+   "tile_id": "toy_train_0016",
+   "y": 2,
+   "x": 32
+  },
+  {
+   "tile_id": "toy_train_0016",
+   "y": 20,
+   "x": 27
+  },
+  {
+   "tile_id": "toy_train_0009",
+   "y": 19,
+   "x": 31
+  }
+ ]
+}

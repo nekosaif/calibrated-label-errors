@@ -1,0 +1,50 @@
+# GEO-Bench-2 FLAIR-2 aerial (geobench_v2.datasets.GeoBenchFLAIR2). Read by src/geocv/config.py.
+name: flair2
+source: geobench_v2
+root: ${GEOCV_DATA}/flair2              # holds geobench_flair2.tortilla (read in place)
+num_classes: 13
+ignore_index: 255                       # FLAIR-2 has no no-data class after GB-2's remap (values >13 -> "other", shifted to 0..12)
+class_names: [building, previous_surface, impervious_surface, bare_soil, water, coniferous, deciduous,
+              brushwood, vineyard, herbaceous_vegetation, agricultural_land, plowed_land, other]
+tile_size: 512
+crop_size: 224
+n_tiles_per_axis: 3
+resolution_m: 0.2
+boundary_d_px: 3                        # C21: d_px = max(3, w_L2); filled in after calibration.
+eval_batch_size: 8
+num_workers: 4
+
+# GB-2 canonical names: modalities aerial [red, green, blue, nir] and elevation [elevation]; a flat
+# band list makes the dataset return one stacked "image" tensor (data_util.rearrange_bands, list case).
+all_bands: [red, green, blue, nir, elevation]
+rgb_bands: [red, green, blue]
+
+# C23 band table (checked against the GB-2 FLAIR-2 configs):
+bands_per_model:
+  dinov3_sat: [red, green, blue]
+  dinov3_lvd: [red, green, blue]
+  dofa_l: [red, green, blue, nir]                   # wavelength-conditioned: RGBN (elevation has no wavelength)
+  terramind_l: [blue, green, red, nir]              # S2 modality band subset (BLUE, GREEN, RED, NIR_BROAD); elevation not used
+  resnet50: [red, green, blue, nir, elevation]      # GB-2 band set, first conv adapted (in_chans=5)
+  prithvi_300m_tl: [blue, green, red, nir]          # HLS band subset; aerial NIR mapped to NIR_NARROW weights.
+
+model_band_names:
+  red: RED
+  green: GREEN
+  blue: BLUE
+  nir: NIR_BROAD                        # 0.842 um aerial NIR; Prithvi re-maps it to NIR_NARROW in configs/models/prithvi_300m_tl.yaml
+  elevation: elevation
+
+# From geobench_v2 ds_flair2.py normalization_stats (8-bit aerial counts, elevation in metres).
+dataset_stats:
+  mean: {red: 110.30502319335938, green: 114.79083251953125, blue: 105.6126937866211,
+         nir: 104.3409194946289, elevation: 17.69650650024414}
+  std:  {red: 50.71001052856445, green: 44.31645584106445, blue: 43.294822692871094,
+         nir: 39.049617767333984, elevation: 29.94267463684082}
+# Divisor applied before checkpoint-native statistics: 8-bit aerial counts -> [0, 1].
+band_divisor: {red: 255.0, green: 255.0, blue: 255.0, nir: 255.0, elevation: 1.0}
+
+subsets:
+  train_val: configs/datasets/flair2_subset_1000_250.json    # fixed 1000 train / 250 val ids, seed-0 shuffle of the GB-2 train split
+  clean25: configs/datasets/subsets/flair2_clean25.txt        # A4: 25% of the 1000 train tiles (seed 0)
+  memcrops: configs/datasets/subsets/flair2_memcrops64.json

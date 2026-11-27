@@ -1,0 +1,397 @@
+# GeoCV RUN-GRID parameters (plan sections §B4/§B7 and §7).
+# Consumed by src/geocv/grid.py. Block enumeration lives in grid.py; this file holds
+# every parameter the enumeration needs plus the lane and timing tables.
+
+version: "2.1"
+
+# Placeholder config hash hashed into run_id until the harness config is frozen.
+# Replace with `grid.py bind-masks ... --config-hash auto` (one sha per model/dataset pair from
+# `python -m geocv.config --hash --model M --dataset D`, so a toy/stretch YAML edit never re-keys
+# core jobs) or a single `--config-hash <sha>` (recomputes every run_id).
+config_hash: cfg-v1
+
+models:
+  core: [dinov3_sat, dinov3_lvd, dofa_l, terramind_l, resnet50]
+  stretch: [prithvi_300m_tl, resnet50_ssl4eo, vitl_random, dinov3_convnext_l]   # S4, S5, S6
+  short:                      # used in job_id
+    dinov3_sat: sat
+    dinov3_lvd: lvd
+    dofa_l: dofa
+    terramind_l: tm
+    resnet50: r50
+    prithvi_300m_tl: prithvi
+    resnet50_ssl4eo: r50ssl
+    vitl_random: vitr
+    dinov3_convnext_l: cnxl
+
+datasets:
+  core: [burn_scars, flair2]
+  stretch: [sen1floods11]
+  # Extension datasets, one D block each (blocks.d_blocks).
+  extension: [chesapeake, cloudsen12, dfc2020, enviroatlas, spacenet2, kuro_siwo, openearthmap]
+  short:
+    burn_scars: burn
+    flair2: flair
+    sen1floods11: s1f
+    chesapeake: ches
+    cloudsen12: cs12
+    dfc2020: dfc
+    enviroatlas: enva
+    spacenet2: sn2
+    kuro_siwo: kuro
+    openearthmap: oem
+
+noise_types: [shift, coarse, boundary, omission]   # four simulated error types
+levels: [L2, L1]                                    # queue order: L2 before L1
+seeds: [1, 2, 3, 4, 5]                              # fixed seeds; noise_seed = seed (D-7)
+n5_seeds: [6, 7, 8]                                 # conditional N5 seeds (DINOv3 pair)
+
+# Placeholder conditions for the worst-noise pick (C11). Jobs carrying them are
+# generated with status 'held' and rewritten by `grid.py resolve-worst`.
+placeholders:
+  worst: WORST       # C11 rank 1 ("worst")
+  worst2: WORST2     # C11 rank 2 (A6 "two worst" = ranks 1-2)
+
+# lr multipliers are exact fractions of the GB-2 lr (C4); written as floats (4 dp) in jobs.
+lr_mults:
+  pick: ["1/3", "3"]        # LVD lr pick and N1 SAT sensitivity, beyond the x1 run
+  a6_pick: ["1", "3"]       # A6 R50 random-init lr pick (C29)
+  n2: ["1/3", "3"]          # N2 noisy-lr sensitivity
+  s5_pick: ["1", "3", "10"] # S5lr: random-init ViT-L lr pick (x dinov3_sat's C4 lr)
+  n6: "1/3"                 # N6 matched-lr SAT: = the LVD pick (results/decisions/lr_dinov3_lvd.json,
+                            # both datasets "1/3"); written 0.3333 exactly like N1/N2's x1/3 arms. Fixed, never re-resolved.
+
+# Block of the DINOv3-LVD lr-pick runs. They are the "lr" row of A2 (RQ1);
+# the block enum has no "LR" value, so they are filed under A2.
+lr_pick_block: A2
+
+blocks:
+  a3_models: [dinov3_sat, dofa_l, terramind_l]      # frozen encoder
+  a5_model: dinov3_sat                               # clean-val-labels arm
+  a6_model: resnet50                                 # random init
+  a7_model: dofa_l                                   # RGB-only band control
+  a7_dataset: burn_scars
+  n1_model: dinov3_sat
+  n2_models: [dinov3_sat, dinov3_lvd]
+  n2_seeds: [1, 2]
+  n3_model: dinov3_sat
+  n3_seeds: [1, 2]
+  n3_max_epochs: 50
+  n4_model: resnet50                                 # mirrors A7 for R50
+  n4_dataset: burn_scars
+  n5_models: [dinov3_sat, dinov3_lvd]
+  s1_models: [dinov3_sat, dinov3_lvd, dofa_l, terramind_l, resnet50]
+  s1_dataset: sen1floods11
+  s1_otsu_level: L2      # the level enum is clean|L1|L2; the real-noise Otsu arm is filed at L2 (open question)
+  s2_models: [dinov3_sat, resnet50]
+  s2_dataset: flair2
+  s2_noise_type: omission
+  s3_model: prithvi_300m_tl
+  s4_model: resnet50_ssl4eo                          # S4: SSL4EO-S12 MoCo R50 vs ImageNet R50
+  s5_model: vitl_random                              # S5: random-init ViT-L (DINOv3 architecture); lr pick block S5lr
+  s6_model: dinov3_convnext_l                        # S6: DINOv3 ConvNeXt-L LVD-1689M (GB-2 web baseline)
+  # N6 matched-lr SAT (core, never cut): dinov3_sat at lr_mult x1/3 (lr_mults.n6), clean + the four
+  # L2 types (explicit, no WORST placeholder), seeds 1-5, both core datasets = 50 cells. Matched-learning-rate
+  # control for RQ1: LVD runs at its picked lr x1/3 while SAT kept the GB-2 lr, so N6 compares SAT
+  # vs LVD at the same relative lr next to the pre-registered F1. Sensitivity analysis: NOT part of the F1
+  # family. Cells whose run is already an N1/N2 job (SAT x1/3 clean s1 = N1; SAT x1/3 worst-L2 s1-s2 = N2 once
+  # resolve-worst has run) are not generated again (same run_id); the analysis takes them from N1/N2.
+  n6_model: dinov3_sat
+  # N7 second-decoder re-grid (core, never cut): every core model
+  # with overrides.decoder = n7_decoder (SegFormer all-MLP head), GB-2 recipe otherwise.
+  # (a) the A1 re-grid: n7_models x 2 datasets x (clean + 4 types x L1 + 4 types x L2) x 5 seeds = 450, LVD at the
+  # fixed A1 rate n7_regrid_lr (the x1/3 pick, as N6: never re-resolved); (b) the matched-rate arm of the DINOv3
+  # pair, n7_matched (SAT x1/3, LVD x1) x 2 datasets x (clean + 4 L2 types) x 5 seeds = 100. 550 cells, no aliases.
+  n7_models: [dinov3_sat, dinov3_lvd, dofa_l, terramind_l, resnet50]
+  n7_decoder: segformer_mlp
+  n7_regrid_lr: {dinov3_lvd: "1/3"}
+  n7_matched: {dinov3_sat: "1/3", dinov3_lvd: "1"}
+  # N9 / N10 (the other two heads; core, never cut): the N7
+  # layout (n7_models, n7_regrid_lr, n7_matched: 450 + 100 = 550 cells each, no aliases) with overrides.decoder =
+  # n9_decoder (Mask2Former-lite, the semantic reduction of Mask2Former, tag m2f) and n10_decoder (SAM-lite, the
+  # prompt-free SAM mask decoder, tag sam). grid.py DECODER_BLOCKS. Queued after N7 (queue.tails N9, N10).
+  n9_decoder: mask2former_lite
+  n10_decoder: sam_lite
+  # N8 matched learning rate for every core model (core, never cut): the N6
+  # pattern for the four models with one rate only, at the rate each does not have yet: clean + 4 L2 types x 2
+  # datasets x 5 seeds = 200 cells. LVD x1 clean s1 is the A1 x1 pick arm and LVD x1 at the worst L2 type s1-2 is
+  # the N2 x3 arm (x3 of the x1/3 pick): 6 aliases with the live resolutions (grid.py Grid.n8_aliases), 194 jobs.
+  n8_rates: {dinov3_lvd: "1", dofa_l: "1/3", terramind_l: "1/3", resnet50: "1/3"}
+  # D1..D7 extension blocks (grid.py gen_d). One block per
+  # dataset, four sub-blocks, every cell at the GB-2 recipe with the UNet decoder unless the sub-block says otherwise:
+  #   core   d_models x (clean + 4 types x {L2, L1}) x 5 seeds = 225 (LVD at the fixed d_regrid_lr rate, as N7)
+  #   real   d_models x the dataset's real-pair condition (d_real, level REAL, noise_seed 0) x 5 seeds = 25 (pairs only)
+  #   mlr    the matched-rate arm of the DINOv3 pair, d_matched (SAT x1/3, LVD x1) x (clean + 4 L2) x 5 seeds = 50
+  #   dec    the decoder set for the DINOv3 pair only, d_decoders x d_decoder_models x (clean + 4 L2) x 5 seeds = 150
+  # 450 cells for a pair dataset, 425 without a pair. Job tags: none / real / lr<mult> / <decoder tag>.
+  d_blocks: {D1: chesapeake, D2: cloudsen12, D3: dfc2020, D4: enviroatlas, D5: spacenet2, D6: kuro_siwo, D7: openearthmap}
+  d_real: {chesapeake: nlcd, cloudsen12: s2cloudless, dfc2020: modis, enviroatlas: nlcd, kuro_siwo: cems}
+  d_real_level: REAL
+  # datasets whose real pair covers only part of the 1000/250 subset. Their REAL arm trains and validates on
+  # the covered tiles (overrides.train_subset = realcov, list subsets.realcov) and gets a clean baseline on the same
+  # tiles (tag realcov, 25 cells). Kuro Siwo: CEMS activations exist for 480 of the 1,250 subset tiles.
+  d_realcov: [kuro_siwo, dfc2020]   # dfc2020: 71 of 986 tiles have an all-ignore MODIS label (savanna, snow)
+  d_models: [dinov3_sat, dinov3_lvd, dofa_l, terramind_l, resnet50]
+  d_regrid_lr: {dinov3_lvd: "1/3"}
+  d_matched: {dinov3_sat: "1/3", dinov3_lvd: "1"}
+  d_decoder_models: [dinov3_sat, dinov3_lvd]
+  d_decoders: {segformer_mlp: segf, mask2former_lite: m2f, sam_lite: sam}
+  # N11: the N7 layout (550 cells, both current datasets) with the full Mask2Former head, Hungarian matching
+  # set loss and deep supervision (decoder impl mask2former_full, harness decoder_m2f_full.py), tag m2ff.
+  n11_decoder: mask2former_full
+  # N15: the N7 layout with SAM's own mask decoder (ViT-B weights)
+  n15_decoder: sam_pretrained
+  # N12: the realistic level LR on the two current datasets. LR is calibrated to the measured label mIoU of
+  # the real pairs (configs/noise/lr_level.json, median over D1 / D2 / D3 / D4 / D6 and the S1 Otsu pair; Otsu at 0.69
+  # is already L2, so LR sits between L2 and the NLCD / MODIS agreement). n12_models x 2 datasets x 4 types x LR x 5 seeds
+  # = 200 cells, plus the matched-rate arm of the DINOv3 pair at LR (n12_matched x 2 datasets x 4 types x 5 seeds = 80).
+  n12_level: LR
+  n12_models: [dinov3_sat, dinov3_lvd, dofa_l, terramind_l, resnet50]
+  n12_regrid_lr: {dinov3_lvd: "1/3"}
+  n12_matched: {dinov3_sat: "1/3", dinov3_lvd: "1"}
+  # N13: F2 seed extension, the three non-DINOv3 core models on HLS Burn Scars at
+  # seeds 6-8 (clean + 4 types at L2), A1 settings; with N5 every core model has 8 seeds there. 45 cells.
+  n13_models: [dofa_l, terramind_l, resnet50]
+  n13_dataset: burn_scars
+  n13_seeds: [6, 7, 8]
+  # N14: noisy-label mitigation baselines on the A1 setting (geocv.losses),
+  # 5 models x 2 datasets x (clean + 4 L2 types) x 5 seeds per loss = 250 each; loss -> job tag.
+  n14_losses: {gce: gce, bootstrap: boot}
+  n14_models: [dinov3_sat, dinov3_lvd, dofa_l, terramind_l, resnet50]
+  n14_regrid_lr: {dinov3_lvd: "1/3"}
+
+# Blocks whose jobs are generated 'held' regardless of placeholders (conditional work, cut order X0).
+held_blocks: [N5]
+
+# Expected block sizes (asserted by `grid.py summary` and tests/grid).
+expected_counts:
+  A1: 450
+  A2: 4
+  A3: 60
+  A4: 50
+  A5: 10
+  A6: 32
+  A7: 10
+  N1: 4
+  N2: 16
+  N3: 8
+  N4: 10
+  N5: 60
+  S1: 50
+  S2: 20
+  S3: 100
+  S4: 100          # resnet50_ssl4eo x 2 datasets x 9 conditions x 5 seeds (90) + 25% clean arm (10)
+  S5lr: 6          # vitl_random lr pick x1/x3/x10, clean seed 1, 2 datasets
+  S5: 98           # vitl_random, S4 layout (90 + 10) minus clean s1 x 2 datasets = the picked S5lr arms (as A6); all depend_on S5lr
+  S6: 100          # dinov3_convnext_l, S4 layout (90 + 10)
+  N6: 50           # N6 CELLS (SAT x1/3 x 2 datasets x (clean + 4 L2 types) x 5 seeds). Jobs = 50 minus
+                   # the cells that already are N1/N2 runs (same run_id): 48 before resolve-worst, 44 after it.
+                   # grid.py check_counts subtracts them (Grid.n6_aliases).
+  N7: 550          # 450 re-grid cells + 100 matched-rate cells, SegFormer head (no aliases)
+  N8: 200          # 4 models x 2 datasets x (clean + 4 L2 types) x 5 seeds. Jobs = 200 minus the cells
+                   # that already are A1 / N2 runs (Grid.n8_aliases): 198 unresolved, 194 with the live resolutions.
+  N9: 550          # the N7 layout with the Mask2Former-lite head (no aliases)
+  N10: 550         # the N7 layout with the SAM-lite head (no aliases)
+  N11: 550         # the N7 layout with the full Mask2Former head (matching loss, deep supervision)
+  N12: 280         # 5 models x 2 datasets x 4 types x LR x 5 seeds (200) + DINOv3 matched arm at LR (80)
+  D1: 450          # chesapeake, core 225 (5 models x 9 conditions x 5 seeds) + real 25 + mlr 50 + dec 150
+  D2: 450          # cloudsen12
+  D3: 475          # dfc2020; + 25 realcov clean baseline
+  D4: 450          # enviroatlas
+  D5: 425          # spacenet2 (no real pair)
+  D6: 475          # kuro_siwo; + 25 realcov clean baseline
+  D7: 425          # openearthmap (no real pair)
+  N13: 45          # F2 seed extension (DOFA-L, TerraMind-L, ResNet-50 x HLS x 5 conditions x seeds 6-8)
+  N14: 500         # mitigation losses GCE + soft bootstrapping x 5 models x 2 datasets x 5 conditions x 5 seeds
+  N15: 550         # the N7 layout with the SAM-pretrained mask decoder (no aliases)
+expected_totals:
+  core: 4479       # + N13 45 + N14 500 + N15 550; A1-A7 + N1-N4 + N6 + N7 + N8 + N9 + N10 + N11 + N12 = 2554 + 550 + 280 cells (2554 before the change,
+                   # 1454 before the change, 704 before the change); jobs = 3384 - N6/N8 aliases
+  stretch: 474     # S1 + S2 + S3 + S4 + S5lr + S5 + S6 (170 before S4, 270 before S5/S6; all added later)
+  conditional: 60  # N5
+  extension: 3150  # D1..D7: 5 x 450 + 2 x 425, + D6 realcov 25, + D3 realcov 25
+
+# Default overrides (job schema) plus two documented extensions:
+#   early_stopping (N3 fixed-length control) and keep_checkpoint (the 20 kept runs).
+overrides_default:
+  frozen_encoder: false
+  train_subset: null         # null = full training split (flair2: the fixed 1000-tile list); "clean25" = A4 subset
+  val_labels: noisy          # noisy | clean (A5)
+  lr_mult: 1.0
+  bands: null                # null = GB-2 band set of the model; "rgb" = A7 / N4
+  max_epochs: 50
+  class_weighted: false      # S2
+  init: pretrained           # pretrained | random (A6)
+  early_stopping: true       # false only for N3
+  keep_checkpoint: false     # true for clean s1 and worst-L2 s1 of 5 models x 2 datasets (20 runs)
+  loss: null                 # null = cross-entropy; "gce" / "bootstrap" = N14 (enters run_id only when set)
+  decoder: null              # null = the model YAML's UNet; "segformer_mlp" = N7, "mask2former_lite" = N9, "sam_lite" = N10, "mask2former_full" = N11 (enters run_id only when set)
+                             # (grid.py Grid.ov drops the key when null, so every pre-N7 job dict is byte-stable)
+
+# Keys of `overrides` that enter the run_id hash. keep_checkpoint does not change training.
+run_id_override_keys: [frozen_encoder, train_subset, val_labels, lr_mult, bands, max_epochs, class_weighted, init, early_stopping]
+
+lanes:
+  # Scenario 3b default: every core model on the PRO 6000 class, Prithvi (S3) on the GB10.
+  # `grid.py generate --lane model=lane` here.
+  default: pro6000-bf16
+  by_model:
+    prithvi_300m_tl: gb10-bf16
+    resnet50_ssl4eo: gb10-bf16      # S4; same lane as resnet50
+    vitl_random: pro6000-bf16       # S5 (incl. S5lr); same lane as the DINOv3 pair
+    dinov3_convnext_l: rtx4090-bf16 # S6; 24 GB card, peak 9.9 GB at GB-2's burn batch 32 (GB10 smoke)
+  # models a lane must never receive (memory). The 12 GB cards ran out of memory on the DINOv3 ViT-L FLAIR-2
+  # probe (13.1 GB peak) and on TerraMind-L burn scars, so those three models stay on pro6000-bf16. Read by
+  # the scheduler and by grid.py validate (a job on an excluded lane
+  # is a schema error, so such a file is never enqueued).
+  exclude_models:
+    rtx3080ti-bf16: [dinov3_sat, dinov3_lvd, terramind_l, vitl_random, dinov3_convnext_l, prithvi_300m_tl]   # dofa_l burn_scars: GPU fits with GEOCV_ACCUMULATE=2, but test-time tiled inference on the 6-band HLS tiles exceeds the
+    # 14 GB host RAM of the 12 GB-card hosts (kernel OOM-killer, 2026-11-08), so its HLS cells are pinned to pro6000 by job lane
+    rtx3080-bf16: [dinov3_sat, dinov3_lvd, terramind_l, vitl_random, dinov3_convnext_l, prithvi_300m_tl]
+  # Effective ViT-L full-fine-tune minutes per run, incl. startup.
+  # sen1floods11 is derived from §B4's S1 row (~7 T4-h / 50 runs = 0.14 T4-h) with the §B4 lane formulas.
+  # `min` = floor per run (startup-bound; §B4 "ResNet-50 about 2-4 min/run", GB10 startup 2-3 min).
+  minutes:
+    pro6000-bf16: {burn_scars: 4, flair2: 7, sen1floods11: 2, min: 2}
+    # the cluster lane, 2 x H100 NVL 96 GB (docker/worker). Planning minutes = pro6000 rows until the
+    # Q0 probe lands (timing run on the h100-bf16 lane); no model exclusions, 4 slots (2 per card).
+    h100-bf16: {burn_scars: 4, flair2: 7, sen1floods11: 2, min: 2}
+    gb10-bf16: {burn_scars: 12, flair2: 22, sen1floods11: 6, min: 3}
+    rtx4090-bf16: {burn_scars: 6, flair2: 10, sen1floods11: 3, min: 2}
+    # the two later worker lanes (RTX 5060 Ti 16 GB, RTX 3080 Ti 12 GB), Q0 probes of 2026-11-07
+    # (configs/timing_measured.yaml). The 3080 Ti FLAIR-2 ViT-L probe ran out of memory (13.1 GB peak on a 12 GB card,
+    # also TerraMind-L on burn scars), so its FLAIR-2 minutes are derived from its DOFA-L FLAIR-2 probe
+    # (24.4 s/epoch against 31.2 on the 5060 Ti: 22.6 x 24.4 / 31.2 = 17.7).
+    rtx5060ti-bf16: {burn_scars: 10, flair2: 23, sen1floods11: 5, min: 2}
+    rtx3080ti-bf16: {burn_scars: 9, flair2: 18, sen1floods11: 4, min: 2}
+    rtx3080-bf16: {burn_scars: 9, flair2: 18, sen1floods11: 4, min: 2}   # same card class as the 3080 Ti (12 GB); its own Q0 probe replaces this row
+  # Extension datasets (D1..D7): ViT-L minutes per run and lane from the two measured points of each lane
+  # (configs/timing_measured.yaml effective single-job minutes on burn scars and FLAIR-2) with the cost model
+  # minutes = overhead + b x train tiles + c x test crops (train cost is one 224 px crop per tile and epoch, test cost
+  # is n_tiles_per_axis^2 crops per tile): a linear fit.
+  # Tile counts: chesapeake 1000 / 1000 x 4, cloudsen12 1000 / 975 x 9, dfc2020 886 / 5128 x 4, enviroatlas 1000 / 1000 x 4,
+  # spacenet2 1000 / 2961 x 9, kuro_siwo 1000 / 2000 x 1, openearthmap 1000 / 2000 x 9. Replaced by Q0 probes when they land.
+  extension_minutes:
+    pro6000-bf16: {chesapeake: 4.9, cloudsen12: 6.0, dfc2020: 8.29, enviroatlas: 4.9, spacenet2: 10.1, kuro_siwo: 4.44, openearthmap: 8.12}
+    h100-bf16: {chesapeake: 4.9, cloudsen12: 6.0, dfc2020: 8.29, enviroatlas: 4.9, spacenet2: 10.1, kuro_siwo: 4.44, openearthmap: 8.12}
+    rtx4090-bf16: {chesapeake: 7.57, cloudsen12: 8.04, dfc2020: 8.39, enviroatlas: 7.57, spacenet2: 9.78, kuro_siwo: 7.38, openearthmap: 8.93}
+    gb10-bf16: {chesapeake: 26.25, cloudsen12: 26.98, dfc2020: 25.97, enviroatlas: 26.25, spacenet2: 29.7, kuro_siwo: 25.95, openearthmap: 28.38}
+    rtx5060ti-bf16: {chesapeake: 19.08, cloudsen12: 19.81, dfc2020: 19.54, enviroatlas: 19.08, spacenet2: 22.52, kuro_siwo: 18.78, openearthmap: 21.2}
+    rtx3080ti-bf16: {chesapeake: 15.95, cloudsen12: 16.31, dfc2020: 15.48, enviroatlas: 15.95, spacenet2: 17.66, kuro_siwo: 15.8, openearthmap: 17.01}
+    rtx3080-bf16: {chesapeake: 15.95, cloudsen12: 16.31, dfc2020: 15.48, enviroatlas: 15.95, spacenet2: 17.66, kuro_siwo: 15.8, openearthmap: 17.01}
+  # S5/S6: measured single-job ViT-L minutes per lane (fleet timing: pro6000 burn 2.8 /
+  # FLAIR-2 6.5; RTX 4090 burn 4.0 / FLAIR-2 9.8). They replace the dataset rows above ONLY for the models
+  # in measured_models (times their `factors` entry); every other job keeps the default rows, so no
+  # existing est_minutes / priority moves. `min` still comes from the row above.
+  measured_minutes:
+    pro6000-bf16: {burn_scars: 2.8, flair2: 6.5}
+    h100-bf16: {burn_scars: 2.8, flair2: 6.5}   # copied from pro6000 until the H100 Q0 probe
+    rtx4090-bf16: {burn_scars: 4.0, flair2: 9.8}
+    gb10-bf16: {burn_scars: 14.16, flair2: 29.78}   # effective single-slot minutes (timing_measured.yaml); used by N7/N8 only
+    rtx5060ti-bf16: {burn_scars: 10.1, flair2: 22.6}   # Q0 probes
+    rtx3080ti-bf16: {burn_scars: 8.55, flair2: 17.7}   # Q0 probes; flair2 derived (see lanes.minutes)
+    rtx3080-bf16: {burn_scars: 8.55, flair2: 17.7}     # = rtx3080ti-bf16 until its Q0 probe lands
+  measured_models: [vitl_random, dinov3_convnext_l]
+  # N6: its dinov3_sat jobs use measured_minutes too (pro6000 burn 2.8 -> 3, FLAIR-2 6.5 -> 6 min).
+  # Keyed by block, so the existing dinov3_sat jobs keep their default est_minutes / priorities.
+  # N7 / N8: their jobs use measured_minutes and, per lane, the measured per-model factors below.
+  measured_blocks: [N6, N7, N8, N9, N10, N11, N12, D1, D2, D3, D4, D5, D6, D7]   # N9 / N10: decoder cost assumed as N7's until their Q0 probe
+  # Decoder cost factors for the jobs of a decoder block (grid.py DECODER_BLOCKS and the D-block decoder set):
+  # the Hungarian matching loss of mask2former_full runs on the CPU per image, 1.3 x until the N11 Q0 probe lands.
+  decoder_factors: {mask2former_full: 1.3, sam_pretrained: 1.1}
+  # Measured per-model factors per lane (configs/timing_measured.yaml factors_measured, Q0 probes), used for the
+  # jobs of measured_blocks only: a block of a model with a measured factor on its lane takes it instead of
+  # `factors` (DINOv3 pair 1.0). Every pre-existing job keeps the default `factors` row, so no est_minutes moves.
+  measured_factors:
+    pro6000-bf16: {dofa_l: 1.179, terramind_l: 1.088, resnet50: 1.027}
+    h100-bf16: {dofa_l: 1.179, terramind_l: 1.088, resnet50: 1.027}
+    rtx4090-bf16: {dofa_l: 1.128, terramind_l: 0.973, resnet50: 0.704}
+    gb10-bf16: {dofa_l: 1.129, terramind_l: 0.808, resnet50: 0.413}
+    rtx5060ti-bf16: {dofa_l: 1.077, terramind_l: 0.917, resnet50: 0.451}
+    rtx3080ti-bf16: {dofa_l: 1.077, resnet50: 0.626}   # dofa_l taken from the 5060 Ti; terramind_l and the DINOv3 pair on FLAIR-2 do not fit (OOM)
+    rtx3080-bf16: {dofa_l: 1.077, resnet50: 0.626}     # = rtx3080ti-bf16 until its Q0 probe lands
+  # Multiplicative cost factors (§B4 notes; N3 "~2x run cost").
+  factors:
+    resnet50: 0.1
+    # S4: measured, not inherited from resnet50. Acceptance check: R50 on the GB10 takes
+    # ~6.3 min (burn, batch 32) and ~16.7 min (FLAIR-2) per run; S4 uses batch 8 / 16, so 0.75 x the
+    # gb10-bf16 row (burn 9, FLAIR-2 16.5, S1F 4.5 min). est_minutes is not a run_id input.
+    resnet50_ssl4eo: 0.75
+    vitl_random: 1.0          # S5: same ViT-L/16 compute as the DINOv3 pair (x measured_minutes)
+    dinov3_convnext_l: 1.0    # S6: ~x1.0 of ViT-L (smoke: 0.87 vs 1.15 min for 2 batches + eval on the GB10)
+    frozen: 0.45
+    subset25: 0.5
+    subset_realcov: 0.5
+    fixed_epochs: 2.0
+
+# Queue priorities (lower runs first). priority = tier base + (seed - first seed of the tier) * seed_step
+# + (99 - min(est_minutes, 99)), so inside a tier the longest jobs come first (§B7 "longest jobs first").
+# Tiers:
+#   T0 clean s1 (+ lr picks)            | T1 L2 s1, then clean s2-s5
+#   T2 L2 s2-s3, then ablations (A3-A6, N1/N2; all seeds), then L1 s1-s3 (most-harmful; before
+#      resolve-worst every L1 cell sits here, i.e. after everything never-cut of T1/T2)
+#   T3 (= X7) L2 s4-s5, then L1 s4-s5
+# Tails follow the reverse cut order (§B7): X6 < X5 < X4 < X3 < X2 < X1 < X0 (N5) < X00 (S4) < X000 (S5lr, S5)
+# < X0000 (S6). S4/S5/S6 were added later; the cut order is S6 first, then S5, then S4.
+# N6 is core and never cut. It is queued right after the A1 work (the X6 tail, A1 L1 of the two
+# least-harmful types, seed 5 ends at 6499) and before A7/N4 (X5), N3, every stretch block and N5: 6500-6999.
+queue:
+  seed_step: 100
+  tiers:
+    T0_clean: 0          # clean seed 1 (22 P0 runs incl. lr picks)
+    T1_L2: 1000          # L2 seed 1
+    T1_clean: 1100       # clean seeds 2-5 -> 1100..1400
+    T2_L2: 2000          # L2 seeds 2-3 -> 2000, 2100
+    T2_ablation: 2200    # ablations seeds 1-5 -> 2200..2600
+    T2_L1: 2700          # L1 seeds 1-3 -> 2700..2900
+    T3_L2: 3000          # L2 seeds 4-5 -> 3000, 3100 (X7, sign-off)
+    T3_L1: 3200          # L1 seeds 4-5 -> 3200, 3300 (X7)
+  tails:
+    X6: 6000    # L1 of the two least-harmful types (known only after resolve-worst with a full ranking)
+    N6: 6500    # N6 matched-lr SAT: core, NOT a cut item; seed s -> 6500 + (s-1)*100 (6593..6996)
+    X5: 7000    # A7 + N4
+    X4: 8000    # N3
+    X3: 9000    # S1
+    X2: 10000   # S2
+    X1: 11000   # S3 (its own lane under 3b; the number only orders it within that lane)
+    X0: 14000   # N5
+    X00: 15000  # S4: queued after S3 and the held N5 (15000-16999); cut third (after S6, S5)
+    X000: 17000   # S5lr + S5 (17000-19499, S5lr at the head); cut second
+    X0000: 20000  # S6 (20000-21999); first to cut
+    # Later blocks, core, never cut, queued after every earlier block. Index tails: priority =
+    # base + position in the block's enumeration order (seed, model, dataset, condition). N8 runs before N7 (it is
+    # shorter).
+    N8: 22000   # N8 matched rates (22000-22199)
+    N7: 23000   # N7 SegFormer re-grid (23000-23549)
+    N9: 24000   # N9 Mask2Former-lite re-grid (24000-24549), added later, after N7
+    N10: 25000  # N10 SAM-lite re-grid (25000-25549), added later, after N9
+    # Extension blocks: one tail per dataset in priority order of the plan (real-noise datasets first), then the
+    # two blocks on the current datasets. Index tails as N7: priority = base + position in the block's enumeration.
+    D1: 26000   # chesapeake (26000-26674)
+    D3: 27000   # dfc2020
+    D2: 28000   # cloudsen12
+    D4: 29000   # enviroatlas
+    D6: 30000   # kuro_siwo
+    D5: 31000   # spacenet2
+    D7: 32000   # openearthmap
+    N12: 33000  # realistic level LR on the current datasets (33000-33279)
+    N11: 34000  # full Mask2Former head (34000-34549)
+    N13: 21000  # F2 seed extension (21000-21044), added later: small, runs first
+    N14: 21100  # mitigation losses (21100-21599), added later: runs early
+    N15: 35000  # SAM-pretrained decoder re-grid (35000-35549), added later, after N11
+
+# Artefact naming used by `grid.py bind-masks configs/hashes.txt` (P6). hashes.txt is in
+# `sha256sum` format: "<sha256>  <path relative to configs/>". The paths are exactly the files the
+# harness hashes (configs/datasets/*.yaml `subsets.train_val` / `subsets.clean25`, config.py) and
+# that `python -m geocv.noise.calibrate` / `python -m geocv.data.subsets` append to hashes.txt.
+artefacts:
+  mask_path: "masks/{dataset}_{type}_{level}_r{noise_seed}.npz"
+  subset_paths:
+    clean25: "datasets/subsets/{dataset}_clean25.txt"
+    realcov: "datasets/subsets/{dataset}_realcov.json"      # real-pair coverage train/val list
+    flair2_full: "datasets/flair2_subset_1000_250.json"
+    # Extension datasets with a fixed 1000/250 train/val list drawn from a GB-2 train split (`subsets trainval`).
+    full_by_dataset:
+      cloudsen12: "datasets/cloudsen12_subset_1000_250.json"
+      spacenet2: "datasets/spacenet2_subset_1000_250.json"
+      kuro_siwo: "datasets/kuro_siwo_subset_1000_250.json"

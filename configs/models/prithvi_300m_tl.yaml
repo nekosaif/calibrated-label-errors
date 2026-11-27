@@ -1,0 +1,30 @@
+# Prithvi-EO-2.0 300M-TL via TerraTorch prithvi_eo_v2_300_tl with the 6 HLS pretraining bands (stretch block S3).
+name: prithvi_300m_tl
+encoder:
+  registry: terratorch
+  id: prithvi_eo_v2_300_tl
+  kwargs:
+    pretrained: true                   # ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL from the HF cache
+    img_size: 224
+    num_frames: 1
+  feature_format: tokens_cls           # PrithviViT returns (B, 1+N, D) per block, cls token first
+  forward_method: forward_features     # PrithviViT.forward applies MAE random masking; forward_features returns all blocks
+  embed_dims: [1024, 1024, 1024, 1024]
+  pyramid: learned
+  select_indices: [5, 11, 17, 23]      # PrithviViT returns all 24 blocks
+  band_kwarg:
+    style: prithvi                     # bands=[HLSBands names]
+    rename: {NIR_BROAD: NIR_NARROW}    # FLAIR-2 aerial NIR reuses the NIR_NARROW patch-embed weights.
+  fixed_rgb: false
+normalisation:
+  scheme: dataset_zscore               #
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:
+  full:
+    burn_scars: {lr: 8.08e-6, batch: 8}
+    flair2: {lr: 2.734e-5, batch: 8}
+    sen1floods11: {lr: 8.08e-6, batch: 8}     # no GB-2 value: burn_scars reused. VERIFY
+  frozen: {}
+weight_decay: 0.01
+lr_schedule: {type: constant}
+allow_random_init: false

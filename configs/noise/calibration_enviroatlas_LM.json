@@ -1,0 +1,326 @@
+{
+  "dataset": "enviroatlas",
+  "n_classes": 4,
+  "ignore_index": 255,
+  "n_tiles": 1250,
+  "tile_shape": [
+    256,
+    256
+  ],
+  "boundary_d_px": 7,
+  "targets": {
+    "LM": 0.4834
+  },
+  "tolerance": 0.01,
+  "calibrated_on_noise_seed": 1,
+  "realisations": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "clean_mask_sha": "34892fa5716ef3ce900f5303d17adb360925993a4b8c53a122ad9195fe00b6ef",
+  "type_params": {},
+  "knob_max": {
+    "coarse": 256.0
+  },
+  "entries": [
+    {
+      "type": "coarse",
+      "target": 0.4834,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 256.0,
+      "params": {},
+      "achieved_miou": 0.48451880831831584,
+      "converged": true,
+      "bisection_iters": 5,
+      "history": [
+        {
+          "knob": 1.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 256.0,
+          "miou": 0.48451880831831584
+        },
+        {
+          "knob": 128.5,
+          "miou": 0.5352127346338773
+        },
+        {
+          "knob": 192.25,
+          "miou": 0.5104099124304031
+        },
+        {
+          "knob": 224.125,
+          "miou": 0.4943034455137952
+        },
+        {
+          "knob": 240.0625,
+          "miou": 0.49253774623394697
+        },
+        {
+          "knob": 248.03125,
+          "miou": 0.4879296078114032
+        }
+      ],
+      "level": "LM",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.48451880831831584,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.6536265470762138,
+            "1": 0.62932726858621,
+            "2": 0.25765092421990066,
+            "3": 0.39747049339093904
+          },
+          "pixel_change_rate": 0.33663155517578125,
+          "boundary_miou": 0.1624395326110376,
+          "boundary_miou_drop": 0.8375604673889624,
+          "mask_sha": "2973bc4e94f6e1aca3bbce819a27200af6c970919ab85f19d1791cb3f7fd6dcf",
+          "file": "dac78de6fde88b33c5e6a0585384ea79f212f2ca88df0690960e7226f6b1dd04.npz",
+          "alias": "enviroatlas_coarse_LM_r1.npz",
+          "file_sha256": "dac78de6fde88b33c5e6a0585384ea79f212f2ca88df0690960e7226f6b1dd04"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.48725024282661644,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.6621957540070533,
+            "1": 0.6275382293145221,
+            "2": 0.2587497576620483,
+            "3": 0.4005172303228421
+          },
+          "pixel_change_rate": 0.33661116943359376,
+          "boundary_miou": 0.1629965525991213,
+          "boundary_miou_drop": 0.8370034474008787,
+          "mask_sha": "8a996c3db0f660439161bbc1680ebb41a54b3ab8c74b15b6a137405e5b165c30",
+          "file": "b9325d40754dcd8cfeede001c38c245b930c8423995f5c4aa24f06f4e30a9021.npz",
+          "alias": "enviroatlas_coarse_LM_r2.npz",
+          "file_sha256": "b9325d40754dcd8cfeede001c38c245b930c8423995f5c4aa24f06f4e30a9021"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.48296993763560964,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.6441977539805318,
+            "1": 0.6287144299128696,
+            "2": 0.2611605359216525,
+            "3": 0.3978070307273847
+          },
+          "pixel_change_rate": 0.3363468994140625,
+          "boundary_miou": 0.16076865380641336,
+          "boundary_miou_drop": 0.8392313461935866,
+          "mask_sha": "6c483cbca8d69d2144d061e2e19c24244430742ec383e9b982ebcb4acd883291",
+          "file": "5d489474ebf6887e4e617d79b8a0198bf5951255cc44d1232ffca64a1a33d693.npz",
+          "alias": "enviroatlas_coarse_LM_r3.npz",
+          "file_sha256": "5d489474ebf6887e4e617d79b8a0198bf5951255cc44d1232ffca64a1a33d693"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.4887406566841762,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.6628583720029178,
+            "1": 0.6290695284992748,
+            "2": 0.2646825436221976,
+            "3": 0.39835218261231453
+          },
+          "pixel_change_rate": 0.33628076171875,
+          "boundary_miou": 0.16216348818210943,
+          "boundary_miou_drop": 0.8378365118178905,
+          "mask_sha": "c8fe78eede0610e5cf0dbfe904b676109afdf3a5b789cc1fffe16c4af4dc4577",
+          "file": "2471223623d82cc44ff7261d832ac2073e48b7daef5d5416f6fa5d74630cb604.npz",
+          "alias": "enviroatlas_coarse_LM_r4.npz",
+          "file_sha256": "2471223623d82cc44ff7261d832ac2073e48b7daef5d5416f6fa5d74630cb604"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.4832775754523195,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.6490109127366676,
+            "1": 0.6288406924259335,
+            "2": 0.2548461852250221,
+            "3": 0.40041251142165474
+          },
+          "pixel_change_rate": 0.3363260620117188,
+          "boundary_miou": 0.1615608623822123,
+          "boundary_miou_drop": 0.8384391376177878,
+          "mask_sha": "8e6d439c23b49fb8436efb1976d8291c08bae7492f6276093417965e5657445b",
+          "file": "0ec54acd75acb0d4a4a87a3986a1e490a43715772c43425338a418781f7e1b3e.npz",
+          "alias": "enviroatlas_coarse_LM_r5.npz",
+          "file_sha256": "0ec54acd75acb0d4a4a87a3986a1e490a43715772c43425338a418781f7e1b3e"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.6536265470762138,
+        "1": 0.62932726858621,
+        "2": 0.25765092421990066,
+        "3": 0.39747049339093904
+      },
+      "pixel_change_rate": 0.33663155517578125,
+      "boundary_miou": 0.1624395326110376,
+      "boundary_miou_drop": 0.8375604673889624,
+      "all_realisations_within_tolerance": true
+    },
+    {
+      "type": "shift",
+      "target": 0.4834,
+      "tolerance": 0.01,
+      "calibrated_on_noise_seed": 1,
+      "knob": 38.0,
+      "params": {},
+      "achieved_miou": 0.4828203300075675,
+      "converged": true,
+      "bisection_iters": 6,
+      "history": [
+        {
+          "knob": 0.0,
+          "miou": 1.0
+        },
+        {
+          "knob": 128.0,
+          "miou": 0.3681578942936335
+        },
+        {
+          "knob": 64.0,
+          "miou": 0.4297249105717277
+        },
+        {
+          "knob": 32.0,
+          "miou": 0.5009263634257117
+        },
+        {
+          "knob": 48.0,
+          "miou": 0.4589707708266796
+        },
+        {
+          "knob": 40.0,
+          "miou": 0.4775464882725703
+        },
+        {
+          "knob": 36.0,
+          "miou": 0.48843726586796793
+        },
+        {
+          "knob": 38.0,
+          "miou": 0.4828203300075675
+        }
+      ],
+      "level": "LM",
+      "knob_unit": "px",
+      "realisations": [
+        {
+          "noise_seed": 1,
+          "miou": 0.4828203300075675,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7170872641116469,
+            "1": 0.5861372977060136,
+            "2": 0.2724752915994128,
+            "3": 0.3555814666131967
+          },
+          "pixel_change_rate": 0.37884273681640623,
+          "boundary_miou": 0.23174203825292522,
+          "boundary_miou_drop": 0.7682579617470748,
+          "mask_sha": "c0c1bdcf777aab3a4e617ea1b4b47c03686a0d85e1fdc45759486e0c04c705b7",
+          "file": "c99f7d0fe1bde6f2f2dd3a3c6cbdb2d686d5c49bb5b25f6d7c445c96eb2418a3.npz",
+          "alias": "enviroatlas_shift_LM_r1.npz",
+          "file_sha256": "c99f7d0fe1bde6f2f2dd3a3c6cbdb2d686d5c49bb5b25f6d7c445c96eb2418a3"
+        },
+        {
+          "noise_seed": 2,
+          "miou": 0.48702907368666404,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7300019455966074,
+            "1": 0.5876336758496115,
+            "2": 0.2749584233577418,
+            "3": 0.3555222499426956
+          },
+          "pixel_change_rate": 0.3774767944335938,
+          "boundary_miou": 0.23261423316165442,
+          "boundary_miou_drop": 0.7673857668383456,
+          "mask_sha": "457a222a1b92a44d3ad96de4e66dd3e9198ffd34a9e510ab223ca60bff9b9f92",
+          "file": "157e686e904eab41849dc9ce17e86ecba738d13b9eac34273b040254a0a88f02.npz",
+          "alias": "enviroatlas_shift_LM_r2.npz",
+          "file_sha256": "157e686e904eab41849dc9ce17e86ecba738d13b9eac34273b040254a0a88f02"
+        },
+        {
+          "noise_seed": 3,
+          "miou": 0.48701319926758757,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7379107966092228,
+            "1": 0.5861101487407772,
+            "2": 0.27024425909501465,
+            "3": 0.35378759262533555
+          },
+          "pixel_change_rate": 0.379884814453125,
+          "boundary_miou": 0.23273209494895067,
+          "boundary_miou_drop": 0.7672679050510494,
+          "mask_sha": "2d56afa91fd7a0acadd8499468d7698a6ffc2abcd75ad47ff8078030e2747662",
+          "file": "c98c5761bf828c54ef4e804bf712f8d6ef97033af3558986e4ff48a076ea3095.npz",
+          "alias": "enviroatlas_shift_LM_r3.npz",
+          "file_sha256": "c98c5761bf828c54ef4e804bf712f8d6ef97033af3558986e4ff48a076ea3095"
+        },
+        {
+          "noise_seed": 4,
+          "miou": 0.48725373484777945,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7268304896293079,
+            "1": 0.5900173028954969,
+            "2": 0.2733530422322727,
+            "3": 0.3588141046340402
+          },
+          "pixel_change_rate": 0.37609346923828124,
+          "boundary_miou": 0.23460124182091868,
+          "boundary_miou_drop": 0.7653987581790813,
+          "mask_sha": "13a78cdc1e237a0342892313d403c418843947993cee96362dbe1be85a1c46be",
+          "file": "bb9d5433c6e8d58495dbbacab25d809463e36641120e5948b57eaad1e4efbce2.npz",
+          "alias": "enviroatlas_shift_LM_r4.npz",
+          "file_sha256": "bb9d5433c6e8d58495dbbacab25d809463e36641120e5948b57eaad1e4efbce2"
+        },
+        {
+          "noise_seed": 5,
+          "miou": 0.48446909900117524,
+          "within_tolerance": true,
+          "per_class_iou": {
+            "0": 0.7237622215151384,
+            "1": 0.5872418614308325,
+            "2": 0.2735714011114954,
+            "3": 0.35330091194723484
+          },
+          "pixel_change_rate": 0.378690234375,
+          "boundary_miou": 0.23045365686368363,
+          "boundary_miou_drop": 0.7695463431363163,
+          "mask_sha": "fabe5d6faf1fc9b365e1bba703c07e363b6f2919461e88f0d8c7f5c87cb60a8b",
+          "file": "30ea6400589497b61bb401213b8f82859c68cd71bf59d5a070ee981b13860b81.npz",
+          "alias": "enviroatlas_shift_LM_r5.npz",
+          "file_sha256": "30ea6400589497b61bb401213b8f82859c68cd71bf59d5a070ee981b13860b81"
+        }
+      ],
+      "per_class_iou": {
+        "0": 0.7170872641116469,
+        "1": 0.5861372977060136,
+        "2": 0.2724752915994128,
+        "3": 0.3555814666131967
+      },
+      "pixel_change_rate": 0.37884273681640623,
+      "boundary_miou": 0.23174203825292522,
+      "boundary_miou_drop": 0.7682579617470748,
+      "all_realisations_within_tolerance": true
+    }
+  ],
+  "failed": [],
+  "wall_s": 59.610302448272705
+}

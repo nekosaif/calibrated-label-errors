@@ -1,0 +1,74 @@
+# GEO-Bench-2 CloudSEN12 (geobench_v2.datasets.GeoBenchCloudSen12; Aybar et al. 2022 / 2024, CC0), block D2.
+# S2 L2A, 12 bands (no B10) at 10 m. VERIFIED: the GB-2 tortilla ships the CloudSEN12 L2A item ('s2l2a', 14 bands:
+# B01..B12 without B10, then AOT and WVP, which are dropped), byte-identical to the release's L2A image; geobench_v2 reads
+# the same item. GB-2 split 4,000 / 535 / 975 patches, stored at 512 px: the 509 px ROI plus a 3 px zero pad at the
+# bottom and right whose label is 0 (clear), so 1.2 % of every tile is pad scored as clear in every condition alike. Train on the fixed seed-0 subset of 1,000 train / 250 validation ids drawn from the GB-2
+# train split (configs/datasets/cloudsen12_subset_1000_250.json, `subsets trainval`), test on the 975 GB-2 test patches.
+# Real pair: the expert high-quality mask (clean) against the s2cloudless mask the CloudSEN12 release ships for the same
+# ROIs (condition 's2cloudless', level REAL, masks/cloudsen12_s2cloudless_REAL_r0.npz, aligned by ROI id from
+# hf:tacofoundation/cloudsen12; the other seven algorithmic masks are the optional dose-response extension of the plan).
+name: cloudsen12
+source: geobench_v2
+root: ${GEOCV_DATA}/cloudsen12              # geobench_cloudsen12.tortilla (9.9 GB)
+num_classes: 4
+ignore_index: 255                           # the four classes cover every pixel (the 3 px pad is labelled clear)
+class_names: [clear, thick_cloud, thin_cloud, cloud_shadow]
+real_conditions: [s2cloudless]
+real_sources: {s2cloudless: "CloudSEN12 release s2cloudless mask (hf:tacofoundation/cloudsen12, same ROI ids)"}
+tile_size: 512
+crop_size: 224
+n_tiles_per_axis: 3
+resolution_m: 10.0
+boundary_d_px: 3
+eval_batch_size: 8
+num_workers: 4
+
+all_bands: [B01, B02, B03, B04, B05, B06, B07, B08, B8A, B09, B11, B12]   # GB-2 canonical ids (DatasetBandRegistry.CLOUDSEN12)
+rgb_bands: [B04, B03, B02]
+bands_per_model:                            # burn_scars / sen1floods11 choices on the GB-2 names
+  dinov3_sat: [B04, B03, B02]
+  dinov3_lvd: [B04, B03, B02]
+  dofa_l: [B02, B03, B04, B8A, B11, B12]
+  terramind_l: [B01, B02, B03, B04, B05, B06, B07, B08, B8A, B09, B11, B12]   # S2L2A modality: exactly its 12 pretrained bands
+  resnet50: [B02, B03, B04, B8A, B11, B12]
+model_band_names:
+  B01: COASTAL_AEROSOL
+  B02: BLUE
+  B03: GREEN
+  B04: RED
+  B05: RED_EDGE_1
+  B06: RED_EDGE_2
+  B07: RED_EDGE_3
+  B08: NIR_BROAD
+  B8A: NIR_NARROW
+  B09: WATER_VAPOR
+  B11: SWIR_1
+  B12: SWIR_2
+# geobench_v2 GeoBenchCloudSen12.normalization_stats (computed on these L2A tiles, reflectance x 10000).
+dataset_stats:
+  mean: {B01: 2030.244384765625, B02: 2074.817138671875, B03: 2209.807373046875, B04: 2247.927490234375,
+         B05: 2589.593505859375, B06: 3103.521240234375, B07: 3277.909423828125, B08: 3331.6318359375,
+         B8A: 3377.544677734375, B09: 4038.193115234375, B11: 2448.748046875, B12: 1907.728515625}
+  std: {B01: 2723.43603515625, B02: 2691.302734375, B03: 2539.91357421875, B04: 2538.520751953125,
+        B05: 2504.328369140625, B06: 2241.74462890625, B07: 2145.667724609375, B08: 2176.997802734375,
+        B8A: 2066.763671875, B09: 3083.179931640625, B11: 1595.065185546875, B12: 1474.11767578125}
+band_divisor: {B01: 10000.0, B02: 10000.0, B03: 10000.0, B04: 10000.0, B05: 10000.0, B06: 10000.0, B07: 10000.0,
+               B08: 10000.0, B8A: 10000.0, B09: 10000.0, B11: 10000.0, B12: 10000.0}
+hparams:                                    # GB-2 publishes CloudSEN12 rates per backbone (leaderboard); until read from
+  full:                                     # the GB-2 config the burn_scars (S2-like) rates are reused. VERIFY_GB2
+    dinov3_sat: {lr: 6.82e-5, batch: 16}
+    dinov3_lvd: {lr: 6.82e-5, batch: 16}
+    dofa_l: {lr: 1.861e-5, batch: 32}
+    terramind_l: {lr: 7.45e-5, batch: 32}
+    resnet50: {lr: 9.22e-4, batch: 32}
+  frozen:
+    dinov3_sat: {lr: 1.32e-4, batch: 32}
+    dinov3_lvd: {lr: 1.32e-4, batch: 32}
+    dofa_l: {lr: 3.63e-5, batch: 16}
+    terramind_l: {lr: 1.07e-4, batch: 16}
+subsets:
+  train_val: configs/datasets/cloudsen12_subset_1000_250.json   # python -I -m geocv.data.subsets trainval --dataset cloudsen12
+  clean25: configs/datasets/subsets/cloudsen12_clean25.txt
+  memcrops: configs/datasets/subsets/cloudsen12_memcrops64.json
+encoder_band_kwarg:                         # TerraMind: S2 L2A modality (the data is L2A; changed from S2L1C,
+  terramind_l: {modality: S2L2A}            # before any D2 run started)

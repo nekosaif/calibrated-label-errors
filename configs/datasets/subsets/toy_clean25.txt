@@ -1,0 +1,7 @@
+# toy 25% train subset (A4): 6 of 24 tiles, seed 0
+toy_train_0018
+toy_train_0004
+toy_train_0021
+toy_train_0010
+toy_train_0011
+toy_train_0002

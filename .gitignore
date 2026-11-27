@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+configs/masks/
+results/runs/
+results/analysis/figures/
+results/analysis/stats_*.md
+job.json
+# credentials: never commit tokens or keys
+.env
+.env.*
+*.token
+token
+hf_token*
+stored_tokens
+.huggingface/
+.cache/

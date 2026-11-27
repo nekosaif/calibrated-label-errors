@@ -1,0 +1,37 @@
+# DINOv3 ViT-L/16 SAT-493M via timm (TerraTorch registry prefix "timm_"), RGB only, UNet decoder.
+name: dinov3_sat
+encoder:
+  registry: timm
+  id: vit_large_patch16_dinov3.sat493m
+  kwargs:
+    features_only: true
+    out_indices: [5, 11, 17, 23]       # 4 evenly spaced blocks of 24 (TerraTorch ViT-L convention).
+    in_chans: 3
+    img_size: 224
+    dynamic_img_size: true             # 512 px val/test tiles are cut into 224 crops; this only guards odd sizes
+  feature_format: nchw                 # timm features_only returns NCHW maps at stride 16
+  embed_dims: [1024, 1024, 1024, 1024]
+  pyramid: learned                     # TerraTorch LearnedInterpolateToPyramidal -> strides 4/8/16/32
+  band_kwarg: {style: none}
+  fixed_rgb: true                      # RGB regardless of the dataset band set (C23)
+normalisation:
+  # D-6: checkpoint-native statistics (timm pretrained_cfg of vit_large_patch16_dinov3.sat493m).
+  # If GB-2's DINOv3-SAT config uses the per-band train-split z-score instead, set scheme: dataset_zscore
+  # here AND in dinov3_lvd.yaml (never a third scheme).
+  scheme: checkpoint_native
+  mean: [0.43, 0.411, 0.296]
+  std: [0.213, 0.156, 0.143]
+  source: timm pretrained_cfg vit_large_patch16_dinov3.sat493m
+decoder: {impl: terratorch_unet, channels: [512, 256, 128, 64]}
+hparams:                               # unrounded GB-2 values
+  full:
+    burn_scars: {lr: 6.82e-5, batch: 16}
+    flair2: {lr: 2.017e-5, batch: 32}
+    sen1floods11: {lr: 6.82e-5, batch: 16}   # no GB-2 value exists (S1F is not a GB-2 dataset): burn_scars values reused. VERIFY
+  frozen:
+    burn_scars: {lr: 1.32e-4, batch: 32}
+    flair2: {lr: 4.49e-4, batch: 8}
+    sen1floods11: {lr: 1.32e-4, batch: 32}
+weight_decay: 0.01
+lr_schedule: {type: constant}          # TerraTorch default (scheduler=None).
+allow_random_init: false

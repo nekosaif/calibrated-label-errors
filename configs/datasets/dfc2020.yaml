@@ -1,0 +1,64 @@
+# SEN12MS + IEEE GRSS DFC2020 (Schmitt et al. 2019, 2020; IEEE DataPort 10.21227/rha7-m332), block D3.
+# S2 L1C 13 bands + S1 VV/VH at 10 m, 256 px patches. Train 886 / validation 100 = the 986 DFC2020 validation patches
+# (seeded split, geocv.data.dfc2020 build), test = the 5,128 DFC2020 test patches. Real pair: the 10 m semi-manual DFC2020
+# label (clean) against the MODIS IGBP 500 m label of SEN12MS resampled to 10 m (condition 'modis', level REAL,
+# masks/dfc2020_modis_REAL_r0.npz; published weak-label accuracy 37.2 %, Schmitt 2020 Table 3). Eight DFC2020 classes
+# (forest, shrubland, grassland, wetlands, croplands, urban, barren, water); savanna and snow never occur.
+name: dfc2020
+source: chips
+root: ${GEOCV_DATA}/dfc2020
+num_classes: 8
+ignore_index: 255
+class_names: [forest, shrubland, grassland, wetlands, croplands, urban, barren, water]
+real_conditions: [modis]
+real_sources: {modis: "SEN12MS MODIS IGBP 500 m land-cover label resampled to 10 m (DFC2020 lc_* raster)"}
+tile_size: 256
+crop_size: 224
+n_tiles_per_axis: 2
+resolution_m: 10.0
+boundary_d_px: 3
+eval_batch_size: 16
+num_workers: 4
+
+# TerraTorch S2 L1C names (sen1floods11.yaml) followed by the two S1 bands.
+all_bands: [COASTAL_AEROSOL, BLUE, GREEN, RED, RED_EDGE_1, RED_EDGE_2, RED_EDGE_3, NIR_BROAD, NIR_NARROW,
+            WATER_VAPOR, CIRRUS, SWIR_1, SWIR_2, VV, VH]
+rgb_bands: [RED, GREEN, BLUE]
+bands_per_model:                        # sen1floods11 band table (S2 L1C); SAR not used by the optical encoders
+  dinov3_sat: [RED, GREEN, BLUE]
+  dinov3_lvd: [RED, GREEN, BLUE]
+  dofa_l: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+  terramind_l: [COASTAL_AEROSOL, BLUE, GREEN, RED, RED_EDGE_1, RED_EDGE_2, RED_EDGE_3, NIR_BROAD, NIR_NARROW,
+                WATER_VAPOR, CIRRUS, SWIR_1, SWIR_2]
+  resnet50: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2, VV, VH]   # S2 six bands + SAR (first conv in_chans=8)
+model_band_names: {}
+# Per-band stats: PLACEHOLDER (the Sen1Floods11 S2 L1C statistics x 1e4, DN units, and SEN12MS S1 dB means) until
+# `python -I -m geocv.data.dfc2020 stats --root $GEOCV_DATA/dfc2020` runs on the master build. VERIFY on data
+dataset_stats:
+  mean: {COASTAL_AEROSOL: 1645.0, BLUE: 1413.0, GREEN: 1380.0, RED: 1235.0, RED_EDGE_1: 1481.0, RED_EDGE_2: 2399.0,
+         RED_EDGE_3: 2859.0, NIR_BROAD: 2635.0, NIR_NARROW: 3090.0, WATER_VAPOR: 491.0, CIRRUS: 65.0, SWIR_1: 2045.0,
+         SWIR_2: 1191.0, VV: -11.76, VH: -18.29}
+  std: {COASTAL_AEROSOL: 698.0, BLUE: 741.0, GREEN: 737.0, RED: 869.0, RED_EDGE_1: 778.0, RED_EDGE_2: 911.0,
+        RED_EDGE_3: 1069.0, NIR_BROAD: 1010.0, NIR_NARROW: 1180.0, WATER_VAPOR: 338.0, CIRRUS: 146.0, SWIR_1: 977.0,
+        SWIR_2: 766.0, VV: 4.52, VH: 4.37}
+band_divisor: {COASTAL_AEROSOL: 10000.0, BLUE: 10000.0, GREEN: 10000.0, RED: 10000.0, RED_EDGE_1: 10000.0,
+               RED_EDGE_2: 10000.0, RED_EDGE_3: 10000.0, NIR_BROAD: 10000.0, NIR_NARROW: 10000.0, WATER_VAPOR: 10000.0,
+               CIRRUS: 10000.0, SWIR_1: 10000.0, SWIR_2: 10000.0, VV: 1.0, VH: 1.0}
+hparams:                                # burn_scars (S2-like multispectral) rates of each model YAML reused
+  full:
+    dinov3_sat: {lr: 6.82e-5, batch: 16}
+    dinov3_lvd: {lr: 6.82e-5, batch: 16}
+    dofa_l: {lr: 1.861e-5, batch: 32}
+    terramind_l: {lr: 7.45e-5, batch: 32}
+    resnet50: {lr: 9.22e-4, batch: 32}
+  frozen:
+    dinov3_sat: {lr: 1.32e-4, batch: 32}
+    dinov3_lvd: {lr: 1.32e-4, batch: 32}
+    dofa_l: {lr: 3.63e-5, batch: 16}
+    terramind_l: {lr: 1.07e-4, batch: 16}
+subsets:
+  train_val: null
+  clean25: configs/datasets/subsets/dfc2020_clean25.txt
+  memcrops: configs/datasets/subsets/dfc2020_memcrops64.json
+encoder_band_kwarg:                         # TerraMind: S2 L1C modality (as sen1floods11)
+  terramind_l: {modality: S2L1C}

@@ -1,0 +1,252 @@
+{
+ "n17-lvd-burn-boundary-L2-s3-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-boundary-L2-s3",
+  "run_id": "68b35bad8a6cc07e6e128f843def0b1c680817bc"
+ },
+ "n17-lvd-burn-boundary-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-boundary-L2-s4",
+  "run_id": "8ae68480a0966c7741fb059eab383be739b92c85"
+ },
+ "n17-lvd-burn-boundary-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-boundary-L2-s5",
+  "run_id": "e59705e90f93095dea8e95e49f378b31e2e0a880"
+ },
+ "n17-lvd-burn-clean-s3-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-clean-s3",
+  "run_id": "82b63f19e90f67e9c8408fdb3ea11b185c100575"
+ },
+ "n17-lvd-burn-clean-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-clean-s4",
+  "run_id": "a52d93d8d42418a0b8a6dcf06e0c36a54e693721"
+ },
+ "n17-lvd-burn-clean-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-clean-s5",
+  "run_id": "057a23ca597246b466332d77bd058deeaabed8aa"
+ },
+ "n17-lvd-burn-coarse-L2-s3-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-coarse-L2-s3",
+  "run_id": "6b83f0fac3cf280d5477bfb0330882df485cee21"
+ },
+ "n17-lvd-burn-coarse-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-coarse-L2-s4",
+  "run_id": "423f02b9ce412ad8dbe02e504ea55f81bf9350d5"
+ },
+ "n17-lvd-burn-coarse-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-coarse-L2-s5",
+  "run_id": "928a47cfb513d693960482170f7b2a98b587fd1f"
+ },
+ "n17-lvd-burn-omission-L2-s3-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-omission-L2-s3",
+  "run_id": "fe167ccfa627e732c728ad7b8ed1aba5268b1776"
+ },
+ "n17-lvd-burn-omission-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-omission-L2-s4",
+  "run_id": "34885d7fcc87a2afd5ac77debae2dfcde17c1a7c"
+ },
+ "n17-lvd-burn-omission-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-omission-L2-s5",
+  "run_id": "365aee0086ebd3f3b25440817d3f86738e2a7881"
+ },
+ "n17-lvd-burn-shift-L2-s3-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-shift-L2-s3",
+  "run_id": "e1712b865bbdd653fa6f5ae8a0fb3ebb3998de75"
+ },
+ "n17-lvd-burn-shift-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-shift-L2-s4",
+  "run_id": "0fd9fa19f77d215a688ff8995e8b72fc47d4ac57"
+ },
+ "n17-lvd-burn-shift-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-burn-shift-L2-s5",
+  "run_id": "5a0e3c322bee1e8468743cb343c8019cee4f3a60"
+ },
+ "n17-lvd-flair-boundary-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-boundary-L2-s4",
+  "run_id": "8a939d40c196dac1caa5258c8a65b9cf41f84bf0"
+ },
+ "n17-lvd-flair-boundary-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-boundary-L2-s5",
+  "run_id": "245dda7a1fa061da483c3350ac96ca13621a696e"
+ },
+ "n17-lvd-flair-clean-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-clean-s4",
+  "run_id": "499b4b3390631d308f539da570cfc052065a0a26"
+ },
+ "n17-lvd-flair-clean-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-clean-s5",
+  "run_id": "93e2a1b7b1e4aad91c770b2b8c42a2e1fcc535f3"
+ },
+ "n17-lvd-flair-coarse-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-coarse-L2-s4",
+  "run_id": "bb5708891c7bece6c28b69278209df96c0719cfb"
+ },
+ "n17-lvd-flair-coarse-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-coarse-L2-s5",
+  "run_id": "6d5cc2f8de7bedca1cacd83e3dd86fa2719490ab"
+ },
+ "n17-lvd-flair-omission-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-omission-L2-s4",
+  "run_id": "f3df6587c34fd0d5f98f4bc8717443347cd26bd2"
+ },
+ "n17-lvd-flair-omission-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-omission-L2-s5",
+  "run_id": "5af5027939ea4808f4d68baecae689a3614a6a75"
+ },
+ "n17-lvd-flair-shift-L2-s4-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-shift-L2-s4",
+  "run_id": "f49a2e8e798516729e02f79bf0454ab595fdf629"
+ },
+ "n17-lvd-flair-shift-L2-s5-lr0.33-rep-h100": {
+  "block": "A1",
+  "job_id": "a1-lvd-flair-shift-L2-s5",
+  "run_id": "d06b57f4f815fdb3b72dec34b52dd6d335f6c23e"
+ },
+ "n17-sat-burn-boundary-L2-s3-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-boundary-L2-s3-lr0.33",
+  "run_id": "8903b3c8731f24662184fe4dc7559136e3a7fffa"
+ },
+ "n17-sat-burn-boundary-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-boundary-L2-s4-lr0.33",
+  "run_id": "628e612d0d33d0d28308ad9d6985d4825b798337"
+ },
+ "n17-sat-burn-boundary-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-boundary-L2-s5-lr0.33",
+  "run_id": "b375d730df4b73288505f7681b44c9ada11ff197"
+ },
+ "n17-sat-burn-clean-s3-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-clean-s3-lr0.33",
+  "run_id": "525d2be67459a09f3d282f779ca7ae7bb2175d05"
+ },
+ "n17-sat-burn-clean-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-clean-s4-lr0.33",
+  "run_id": "063ebff8e84e091f59180ae36f2d5d1fef661665"
+ },
+ "n17-sat-burn-clean-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-clean-s5-lr0.33",
+  "run_id": "5f76dfba0be35ee4cc178ba6b20748025da1630a"
+ },
+ "n17-sat-burn-coarse-L2-s3-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-coarse-L2-s3-lr0.33",
+  "run_id": "5c72fbd83d5e05876a3581805ca1b9cf089b2816"
+ },
+ "n17-sat-burn-coarse-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-coarse-L2-s4-lr0.33",
+  "run_id": "7312b0bd07a404220a117ed7926157d7c96a5035"
+ },
+ "n17-sat-burn-coarse-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-coarse-L2-s5-lr0.33",
+  "run_id": "0a923161931cb1cfee9b905ed632ae88e02650b9"
+ },
+ "n17-sat-burn-omission-L2-s3-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-omission-L2-s3-lr0.33",
+  "run_id": "99ef642540c1effff16ba395eba94c79803ac33e"
+ },
+ "n17-sat-burn-omission-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-omission-L2-s4-lr0.33",
+  "run_id": "32773925cad07f5b44746ab1faa3e57de321e940"
+ },
+ "n17-sat-burn-omission-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-omission-L2-s5-lr0.33",
+  "run_id": "1f655406d1ad754fd9300a1e7e5f17eb0a271c3a"
+ },
+ "n17-sat-burn-shift-L2-s3-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-shift-L2-s3-lr0.33",
+  "run_id": "141a8b185389919f0ecbcd8ccf0715789ad85235"
+ },
+ "n17-sat-burn-shift-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-shift-L2-s4-lr0.33",
+  "run_id": "32443a78363ebe6c5c4d076d17c93fa18c7df589"
+ },
+ "n17-sat-burn-shift-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-burn-shift-L2-s5-lr0.33",
+  "run_id": "45ae53e9ee74e20e7b1e448542a8fb8403d38e88"
+ },
+ "n17-sat-flair-boundary-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-boundary-L2-s4-lr0.33",
+  "run_id": "b88182dcd0a0379baf13df1f7e9931d9be71c7c6"
+ },
+ "n17-sat-flair-boundary-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-boundary-L2-s5-lr0.33",
+  "run_id": "24ac1e95fd159bac5ac7ec11620888e431046ef7"
+ },
+ "n17-sat-flair-clean-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-clean-s4-lr0.33",
+  "run_id": "70698140893f02111844e7f2b7dc84ca37d0aa81"
+ },
+ "n17-sat-flair-clean-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-clean-s5-lr0.33",
+  "run_id": "9230aae925e3cc7c7d4d5484a30af3e2b53551a8"
+ },
+ "n17-sat-flair-coarse-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-coarse-L2-s4-lr0.33",
+  "run_id": "2c9a6e5544d9a047d3c158c5a66b8c5f8579d734"
+ },
+ "n17-sat-flair-coarse-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-coarse-L2-s5-lr0.33",
+  "run_id": "2b9731cd1286a90289dcfaaca137ddb2b82b8044"
+ },
+ "n17-sat-flair-omission-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-omission-L2-s4-lr0.33",
+  "run_id": "9aa0e1ee2effd9539d0375ee9143711c6b5f2009"
+ },
+ "n17-sat-flair-omission-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-omission-L2-s5-lr0.33",
+  "run_id": "874b414cb2f8a39d2f3b5c11d890da72b52bee6c"
+ },
+ "n17-sat-flair-shift-L2-s4-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-shift-L2-s4-lr0.33",
+  "run_id": "8aca6e95f3fb78523e50977e7ddaed7581206fe1"
+ },
+ "n17-sat-flair-shift-L2-s5-lr0.33-rep-h100": {
+  "block": "N6",
+  "job_id": "n6-sat-flair-shift-L2-s5-lr0.33",
+  "run_id": "f1e23e3cd4af6f4712ae7ddea0a7ee96ff5c7a10"
+ }
+}

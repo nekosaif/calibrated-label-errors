@@ -1,0 +1,15 @@
+model,dataset,variant,block,job_id,miou,val_miou_clean_at_best
+dinov3_lvd,burn_scars,,A2,a2-lvd-burn-clean-s1-lr0.33,82.0527792865535,82.1388109253935
+dinov3_lvd,burn_scars,lr_mult=1,A1,a1-lvd-burn-clean-s1,80.86213212478236,79.62011914804292
+dinov3_lvd,burn_scars,lr_mult=3,A2,a2-lvd-burn-clean-s1-lr3,53.09577830269772,51.871254587963854
+dinov3_lvd,flair2,,A2,a2-lvd-flair-clean-s1-lr0.33,51.5983646151049,61.98675426450655
+dinov3_lvd,flair2,lr_mult=1,A1,a1-lvd-flair-clean-s1,50.451306598798176,60.85951007588364
+dinov3_lvd,flair2,lr_mult=3,A2,a2-lvd-flair-clean-s1-lr3,49.93214992866042,58.256465963606516
+dinov3_lvd,sen1floods11,,S1,s1-lvd-s1f-clean-s1,72.02218264886582,74.35619572757916
+dinov3_sat,burn_scars,,A1,a1-sat-burn-clean-s1,77.2214418394588,77.53452548913836
+dinov3_sat,burn_scars,lr_mult=0.3333,N1,n1-sat-burn-clean-s1-lr0.33,82.96496385538134,81.90681803856366
+dinov3_sat,burn_scars,lr_mult=3,N1,n1-sat-burn-clean-s1-lr3,57.15947674623746,63.95113944435917
+dinov3_sat,flair2,,A1,a1-sat-flair-clean-s1,52.33188800974238,60.90710213219872
+dinov3_sat,flair2,lr_mult=0.3333,N1,n1-sat-flair-clean-s1-lr0.33,51.11033654890827,56.743272753963005
+dinov3_sat,flair2,lr_mult=3,N1,n1-sat-flair-clean-s1-lr3,52.95997793032989,61.51039105768255
+dinov3_sat,sen1floods11,,S1,s1-sat-s1f-clean-s1,71.17132419269088,74.4920455005911
