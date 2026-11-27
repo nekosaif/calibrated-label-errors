@@ -86,6 +86,8 @@ New run directories are aggregated first. The aggregation writes `cells.csv` and
 python -m analysis.aggregate --results results/runs --tables results/analysis/tables
 ```
 
+The per-run results of the study are on Hugging Face at [nekosaif/calibrated-label-errors-runs](https://huggingface.co/datasets/nekosaif/calibrated-label-errors-runs). Its card shows how to aggregate them into the same tables.
+
 ## 7. Figures
 
 ```

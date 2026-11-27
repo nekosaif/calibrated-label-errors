@@ -33,6 +33,10 @@ The nine encoders are DINOv3-SAT, DINOv3-LVD, DOFA-L, TerraMind-L, ResNet-50, Pr
 
 The two core datasets are HLS Burn Scars and FLAIR-2 from GEO-Bench-2. The extension datasets are Chesapeake, CloudSEN12, DFC2020, EnviroAtlas, SpaceNet 2, Kuro Siwo and OpenEarthMap. Sen1Floods11 serves a hand-label against Otsu-label comparison.
 
+## Run Results
+
+The per-run results of all 10,127 runs are on Hugging Face at [nekosaif/calibrated-label-errors-runs](https://huggingface.co/datasets/nekosaif/calibrated-label-errors-runs). Each run folder holds its metrics, per-class IoU, training curves and resolved configuration. The tables in `results/` are built from these runs.
+
 ## Reproducing the Study
 
 [INSTRUCTIONS.md](INSTRUCTIONS.md) covers the setup, the data, the label corruption, single runs, the full grid, the statistics and the figures.
